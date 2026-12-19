@@ -13,6 +13,11 @@
     padding: 0 1.875em;
 }
 
+.cbp-hrmenu summary,
+.cbp-hrsub a {
+    touch-action: manipulation;
+}
+
 .cbp-hrmenu summary::-webkit-details-marker {
     display: none;
 }
@@ -83,7 +88,13 @@
     color: #fff;
 }
 
-.cbp-hrsub a:hover,
+@media (hover: hover) {
+    .cbp-hrsub a:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+}
+
 .cbp-hrsub a:focus {
     color: #fff;
     text-decoration: underline;

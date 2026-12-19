@@ -24,7 +24,7 @@
 
     // Keep the latest language selection if two requests finish out of order.
     var currentLink;
-    function showPage(link) {
+    function showPage(link, fromMenu) {
         currentLink = link;
         fetch(link.href, { cache: 'no-cache' })
             .then(function (response) {
@@ -34,23 +34,31 @@
             .then(function (html) {
                 if (currentLink !== link) return;
                 var page = new DOMParser().parseFromString(html, 'text/html');
-                content.replaceChildren(page.querySelector('.fullscreen'), page.querySelector('.sections-wrapper'));
+                var banner = page.querySelector('.fullscreen');
+                var sections = page.querySelector('.sections-wrapper');
+                if (!banner || !sections) throw new Error('Página incompleta');
+                content.replaceChildren(banner, sections);
                 window.dispatchEvent(new Event('resize'));
+                if (fromMenu && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches) {
+                    content.scrollIntoView({ block: 'start' });
+                }
             })
             .catch(function () {
                 if (currentLink === link) window.location.assign(link.href);
             });
     }
 
-    menu.addEventListener('click', function (event) {
-        var link = event.target.closest('a');
-        if (!link) return;
-        closeMenu();
-        if (!link.hasAttribute('data-content') || location.protocol === 'file:' ||
-            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        showPage(link);
+    if (location.protocol === 'file:' || !window.fetch) return;
+
+    var links = menu.querySelectorAll('a[data-content]');
+    links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+            event.preventDefault();
+            showPage(link, true);
+            closeMenu();
+        });
     });
 
-    if (location.protocol !== 'file:') showPage(menu.querySelector('a[data-content]'));
+    showPage(links[0], false);
 })();
