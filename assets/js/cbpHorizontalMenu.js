@@ -1,43 +1,56 @@
-var cbpHorizontalMenu = (function() {
+(function () {
+    var menu = document.getElementById('cbp-hrmenu');
+    var content = document.getElementById('content');
+    if (!menu || !content) return;
 
-	var $listItems = $( '#cbp-hrmenu > ul > li' ),
-		$menuItems = $listItems.children( 'a' ),
-		$body = $( 'body' ),
-		current = -1;
+    function closeMenu() {
+        var open = menu.querySelector('details[open]');
+        if (open) open.open = false;
+    }
 
-	function init() {
-		$menuItems.on( 'click', open );
-		$listItems.on( 'click', function( event ) { event.stopPropagation(); } );
-	}
+    menu.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        var summary = menu.querySelector('details[open] > summary');
+        if (summary) summary.focus();
+        closeMenu();
+    });
 
-	function open( event ) {
+    function closeOutside(event) {
+        if (!menu.contains(event.target)) closeMenu();
+    }
 
-		if( current !== -1 ) {
-			$listItems.eq( current ).removeClass( 'cbp-hropen' );
-		}
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
 
-		var $item = $( event.currentTarget ).parent( 'li' ),
-			idx = $item.index();
+    // Keep the latest language selection if two requests finish out of order.
+    var currentLink;
+    function showPage(link) {
+        currentLink = link;
+        fetch(link.href, { cache: 'no-cache' })
+            .then(function (response) {
+                if (!response.ok) throw new Error(response.status);
+                return response.text();
+            })
+            .then(function (html) {
+                if (currentLink !== link) return;
+                var page = new DOMParser().parseFromString(html, 'text/html');
+                content.replaceChildren(page.querySelector('.fullscreen'), page.querySelector('.sections-wrapper'));
+                window.dispatchEvent(new Event('resize'));
+            })
+            .catch(function () {
+                if (currentLink === link) window.location.assign(link.href);
+            });
+    }
 
-		if( current === idx ) {
-			$item.removeClass( 'cbp-hropen' );
-			current = -1;
-		}
-		else {
-			$item.addClass( 'cbp-hropen' );
-			current = idx;
-			$body.off( 'click' ).on( 'click', close );
-		}
+    menu.addEventListener('click', function (event) {
+        var link = event.target.closest('a');
+        if (!link) return;
+        closeMenu();
+        if (!link.hasAttribute('data-content') || location.protocol === 'file:' ||
+            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        showPage(link);
+    });
 
-		return false;
-
-	}
-
-	function close( event ) {
-		$listItems.eq( current ).removeClass( 'cbp-hropen' );
-		current = -1;
-	}
-
-	return { init : init };
-
+    if (location.protocol !== 'file:') showPage(menu.querySelector('a[data-content]'));
 })();

@@ -1,0 +1,174 @@
+<link id="theme-style" rel="stylesheet" href="../../../../assets/css/styles.css">
+<link id="table-style" rel="stylesheet" href="../../../../assets/css/resposiveTable.css">
+<script type="text/javascript" src="../../../../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="../../../../assets/plugins/jquery-rss/dist/jquery.rss.min.js"></script>
+
+<!-- custom js -->
+<script type="text/javascript" src="../../../../assets/js/parallax.js"></script>
+<div class="fullscreen background" style="background-color: #465d87; background-image:url('../../../../assets/images/banners/banner_arboles.jpeg');" data-img-width="1696" data-img-height="606">
+    <div class="content-a">
+        <div class="content-b" lang="es" style="padding: 1em 0.6em">
+            <h1 style="color: inherit; font-size: clamp(1em, 4vw, 1.5em); margin: 0 0 0.4em">Introducción al Aprendizaje Máquina</h1>
+            <p style="font-size: 0.7em; margin: 0"><em>Modelos basados en árboles</em></p>
+        </div>
+    </div>
+</div>
+<div class="container sections-wrapper book-page" lang="es">
+<div class="row">
+  <section class="about section">
+      <div class="section-inner">
+          <h2 class="heading"><i class="fa fa-graduation-cap"></i> Acerca de este material</h2>
+          <div class="content academic-prose">
+              <p><em>Introducción al Aprendizaje Máquina: Modelos Basados en Árboles</em> tiene su origen en los apuntes, ejercicios, ejemplos y fragmentos de código que he reunido a lo largo de mis años de docencia en la Facultad de Ciencias de la UNAM. Durante mis estudios de maestría, surgió, junto con mi tutora, Francisca Irene Soler Anguiano, la iniciativa de transformar estos materiales en un proyecto académico. A partir de este trabajo conjunto, los contenidos fueron revisados, ampliados y reorganizados hasta dar forma a la presente obra.</p>
+              <p>Su propósito es proporcionar al lector las herramientas matemáticas, estadísticas y computacionales necesarias para comprender, construir, evaluar e interpretar modelos de aprendizaje supervisado basados en árboles, tanto para problemas de regresión como de clasificación.</p>
+          </div><!--//content-->
+      </div><!--//section-inner-->
+  </section><!--//section-->
+  <section class="about section">
+      <div class="section-inner book-volume">
+            <div class="book-cover">
+                <button type="button" popovertarget="portada-arboles" aria-label="Ampliar portada de Modelos basados en árboles">
+                    <img src="../../../../assets/images/portadas/MODELOS_ARBOLES.webp" alt="Introducción al Aprendizaje Máquina: Modelos basados en árboles" width="900" height="1191" loading="lazy">
+                    <span><i class="fa fa-search-plus" aria-hidden="true"></i> Ampliar portada</span>
+                </button>
+                <div id="portada-arboles" class="cover-preview" popover>
+                    <button type="button" popovertarget="portada-arboles" popovertargetaction="hide" aria-label="Cerrar portada">
+                        <img src="../../../../assets/images/portadas/MODELOS_ARBOLES.webp" width="900" height="1191" alt="Portada de Modelos basados en árboles">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+            </div>
+            <div class="content academic-prose">
+            <h2 class="heading"><em>MODELOS BASADOS EN ÁRBOLES</em></h2>
+            <p>La presente obra aborda el estudio de los modelos de aprendizaje supervisado basados en árboles, desde los fundamentos matemáticos y estadísticos de los árboles de decisión hasta los métodos de ensamble, como Bagging, Random Forest y Boosting. A lo largo de su desarrollo se estudian los criterios de construcción de estos modelos, las técnicas de regularización, la selección de variables, la optimización de hiperparámetros y la evaluación de su capacidad predictiva y de generalización.</p>
+            <h3>Objetivo</h3>
+            <p>Su objetivo es proporcionar al lector las herramientas teóricas y computacionales necesarias para comprender, construir, evaluar e interpretar modelos basados en árboles, tanto para problemas de regresión como de clasificación, promoviendo un criterio analítico que le permita identificar las ventajas, limitaciones y condiciones de aplicación de cada metodología.</p>
+        </div>
+      </div>
+    </section>
+  <section class="about section" id="antes-de-comenzar">
+      <div class="section-inner">
+          <h2 class="heading"><i class="fa fa-book" aria-hidden="true"></i> Antes de comenzar</h2>
+          <div class="content academic-prose">
+              <p>Partiremos de un modelo fundamental en aprendizaje supervisado: la regresión lineal simple. Este modelo nos permite comprender cómo una variable explicativa se relaciona con una variable respuesta bajo el supuesto de una relación lineal. Sin embargo, muchos fenómenos reales presentan comportamientos más complejos que no pueden ser capturados adecuadamente mediante una estructura lineal.</p>
+              <p>Los árboles de regresión nos recuerdan precisamente que no todos los fenómenos siguen relaciones lineales. Cuando la realidad es compleja, irregular o no lineal, en lugar de imponer una estructura rígida, podemos dividir el problema en regiones más simples y comprenderlo paso a paso.</p>
+              <p>Estudiar árboles de regresión es aprender a descomponer la complejidad en decisiones claras, interpretables y estructuradas. Cada partición representa una pregunta; cada hoja, una conclusión fundamentada en los datos. Esta estructura jerárquica permite modelar relaciones no lineales de manera flexible y transparente.</p>
+              <p>Se asume que el lector cuenta con conocimientos básicos de estadística, particularmente en conceptos como esperanza, varianza, error cuadrático medio y descomposición de la variabilidad. Estos elementos serán utilizados de manera natural en el desarrollo del contenido.</p>
+              <p style="border-left: 4px solid #465d87; padding-left: 1em; margin: 1.25em 0; color: var(--heading-color, #364c70); font-size: 1.15em"><em>El objetivo no es únicamente ajustar un modelo, sino entender cómo y por qué toma decisiones. Ese es el verdadero propósito del aprendizaje automático: transformar datos en conocimiento estructurado y fundamentado.</em></p>
+          </div>
+      </div>
+  </section>
+    <section class="about section">
+        <div class="section-inner">
+            <div class="content book-contents">
+              <h2 class="heading"><i class="fa fa-book"></i> Contenido</h2>
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr><th scope="col">Tema</th><th scope="col"><span class="sr-only">Cuaderno</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Árboles de regresión</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/01_Ajuste_arbol_regresion.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Árboles de regresión</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Estimación del error fuera de muestra en regresión</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/02_Metricas_bodad_ajuste_arbol_regresion.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Estimación del error fuera de muestra en regresión</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Sobreajuste y regularización en regresión</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/03_Poda_por_costo_complejidad_regresion.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Sobreajuste y regularización en regresión</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Árboles de clasificación</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/04_Ajuste_arbol_clasificacion.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Árboles de clasificación</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Sobreajuste y regularización en clasificación</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/05_Poda_por_costo_complejidad_clasificacion.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Sobreajuste y regularización en clasificación</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Bootstrap Aggregating</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/06_Bagging.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Bootstrap Aggregating</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>RandomForest</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/07_RandomForest.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de RandomForest</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Boosting</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/08_Boosting_xgboost.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Boosting</span></a></td>
+                  </tr>
+                  <tr>
+                    <td>Bosques de aislamiento</td>
+                    <td class="text-right"><a class="btn btn-primary btn-sm" href="../../../../contents/academy/aprendizaje/modelos-basados-en-arboles/cuaderno/09_Isolation_forest.html" target="_blank" rel="noopener">Ver cuaderno<span class="sr-only"> de Bosques de aislamiento</span></a></td>
+                  </tr>
+                </tbody>
+              </table>
+              <a class="btn btn-primary btn-lg btn-block" href="https://github.com/ErickEduardoAH/book-resources/tree/main/intro-machine-learning-trees" target="_blank" rel="noopener"><i class="fa fa-github" aria-hidden="true"></i> Ver repositorio en GitHub</a>
+            </div>
+        </div><!--//section-inner-->
+    </section><!--//section-->
+    <section class="about section" id="palabras-finales">
+        <div class="section-inner">
+            <h2 class="heading"><i class="fa fa-book" aria-hidden="true"></i> Palabras finales</h2>
+            <div class="content academic-prose">
+                <p>El aprendizaje automático es un área en constante evolución que combina conceptos de las matemáticas, la estadística, la optimización y las ciencias de la computación. Aunque la diversidad de algoritmos puede hacer que los primeros pasos resulten desafiantes, comprender sus fundamentos proporciona una base sólida para continuar explorando modelos cada vez más avanzados.</p>
+                <p>Este libro fue concebido como una introducción a los modelos basados en árboles, privilegiando la comprensión de los conceptos sobre el uso automático de bibliotecas de software. A lo largo de sus capítulos se desarrollaron los fundamentos teóricos de cada algoritmo, se construyeron ejemplos paso a paso, se realizaron ejercicios manuales y se presentaron implementaciones reproducibles mediante cuadernos de Jupyter.</p>
+                <p style="border-left: 4px solid #465d87; padding-left: 1em; margin: 1.25em 0; color: var(--heading-color, #364c70); font-size: 1.15em"><em>Espero que este material sirva como punto de partida para continuar aprendiendo y, sobre todo, para recordar que los algoritmos no deben verse como cajas negras, sino como herramientas cuyo verdadero potencial se alcanza cuando comprendemos las ideas que los hacen funcionar.</em></p>
+                <p class="text-right"><em>«Una buena decisión se basa en el conocimiento y no en los números.»<br>Platón</em></p>
+            </div>
+        </div>
+    </section>
+    <section class="about section">
+        <div class="section-inner">
+          <div class="content">
+              <h3 class="heading"><i class="fa fa-university"></i> Bibliografía</h3>
+              <ul lang="en">
+                  <li><p>Arlot, S., &amp; Celisse, A. (2010). A Survey of Cross-Validation Procedures for Model Selection. <cite>Statistics Surveys</cite>, 4, 40–79.</p></li>
+                  <li><p>Bishop, C. M. (2006). <cite>Pattern Recognition and Machine Learning</cite>. Springer.</p></li>
+                  <li><p>Breiman, L. (1996). Bagging Predictors. <cite>Machine Learning</cite>, 24(2), 123–140.</p></li>
+                  <li><p>Breiman, L. (2001). Random Forests. <cite>Machine Learning</cite>, 45(1), 5–32.</p></li>
+                  <li><p>Breiman, L., Friedman, J. H., Olshen, R. A., &amp; Stone, C. J. (1984). <cite>Classification and Regression Trees</cite>. Wadsworth International Group.</p></li>
+                  <li><p>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. In <cite>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</cite> (pp. 785–794).</p></li>
+                  <li><p>Freund, Y., &amp; Schapire, R. E. (1997). A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting. <cite>Journal of Computer and System Sciences</cite>, 55(1), 119–139.</p></li>
+                  <li><p>Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. <cite>The Annals of Statistics</cite>, 29(5), 1189–1232.</p></li>
+                  <li><p>Hastie, T., Tibshirani, R., &amp; Friedman, J. H. (2009). <cite>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</cite> (2nd ed.). Springer.</p></li>
+                  <li><p>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2021). <cite>An Introduction to Statistical Learning: with Applications in R</cite> (2nd ed.). Springer.</p></li>
+                  <li><p>Liu, F. T., Ting, K. M., &amp; Zhou, Z.-H. (2008). Isolation Forest. In <cite>Proceedings of the 2008 IEEE International Conference on Data Mining</cite> (pp. 413–422).</p></li>
+                  <li><p>Mitchell, T. M. (1997). <cite>Machine Learning</cite>. McGraw-Hill.</p></li>
+                  <li><p>Mohri, M., Rostamizadeh, A., &amp; Talwalkar, A. (2018). <cite>Foundations of Machine Learning</cite> (2nd ed.). MIT Press.</p></li>
+                  <li><p>Quinlan, J. R. (1993). <cite>C4.5: Programs for Machine Learning</cite>. Morgan Kaufmann.</p></li>
+                  <li><p>Russell, S., &amp; Norvig, P. (2021). <cite>Artificial Intelligence: A Modern Approach</cite> (4th ed.). Pearson.</p></li>
+                  <li><p>Shalev-Shwartz, S., &amp; Ben-David, S. (2014). <cite>Understanding Machine Learning: From Theory to Algorithms</cite>. Cambridge University Press.</p></li>
+              </ul>
+          </div>
+        </div>
+    </section>
+    <section class="about section" id="derechos-de-autor" lang="es">
+        <div class="section-inner">
+            <h2 class="heading">Derechos de autor y condiciones de uso</h2>
+            <div class="content">
+                <p><strong>D. R. © Erick Eduardo Aguilar Hernández. Todos los derechos reservados.</strong><br>
+                    Publicación prevista para 2027.</p>
+                <p>Puedes utilizar fragmentos de <cite>Análisis de Series de Tiempo</cite> con fines académicos, educativos y de investigación, siempre que reconozcas la autoría y cites la fuente.</p>
+                <p>El uso comercial requiere autorización previa y por escrito del autor, salvo en los casos permitidos por la legislación aplicable. Los recursos computacionales se rigen por las licencias de sus respectivos repositorios.</p>
+                <details>
+                    <summary style="display: list-item; cursor: pointer; color: var(--accent, #465d87)"><strong>Consultar las condiciones completas de uso</strong></summary>
+                    <h3>Uso de la obra</h3>
+                    <p>Esta obra y sus contenidos se encuentran protegidos por la legislación aplicable en materia de derechos de autor. La reproducción, distribución, comunicación pública, transformación o utilización total o parcial de la obra con fines comerciales requiere autorización previa y por escrito del autor, salvo en los casos expresamente permitidos por la legislación aplicable.</p>
+                    <p>Se permite la utilización de fragmentos con fines académicos, educativos y de investigación, siempre que se reconozca adecuadamente la autoría y se cite la fuente.</p>
+                    <p>El uso total o parcial de esta obra por terceros para impartir cursos, talleres u otras actividades con fines comerciales requiere autorización previa y por escrito del autor, sin perjuicio de las excepciones previstas por la ley.</p>
+                    <h3>Recursos computacionales</h3>
+                    <p>El código, los cuadernos computacionales, los conjuntos de datos y los demás recursos complementarios disponibles en el repositorio oficial de la obra están sujetos a las condiciones de licencia especificadas en dicho repositorio.</p>
+                    <h3>Reconocimiento de la autoría intelectual</h3>
+                    <p>Esta obra se elaboró atendiendo a los principios de reconocimiento y protección de la autoría intelectual establecidos en el <a href="https://case.unam.mx/assets/docs/normatividad/codigo-de-etica-unam.pdf">Código de Ética de la Universidad Nacional Autónoma de México</a>. Toda utilización académica de sus contenidos deberá reconocer apropiadamente la autoría y evitar cualquier forma de plagio o apropiación indebida.</p>
+                    <h3>Material gráfico e identidad institucional</h3>
+                    <p>Los nombres, logotipos, emblemas y demás elementos de identidad institucional que aparezcan en esta obra pertenecen a sus respectivos titulares. Su inclusión no implica la cesión de derechos sobre dichos elementos ni modifica las condiciones de uso establecidas por sus titulares.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+</div>
+</div>
+<script type="text/javascript" src="../../../../assets/plugins/jquery-1.11.3.min.js"></script>

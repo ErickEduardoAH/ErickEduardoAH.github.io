@@ -8,10 +8,16 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Erick Aguilar Data Scientist">
+    <meta name="description" content="Erick Eduardo Aguilar Hernández · Data Scientist · Engineer &amp; Mathematician · Educator">
     <link rel="shortcut icon" href="favicon.ico">
-    <link href='https://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch (error) { /* El almacenamiento puede estar desactivado. */ }
+    </script>
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Global CSS -->
     <link rel="stylesheet" href="assets/plugins/bootstrap/css/bootstrap.min.css">
     <!-- Plugins CSS -->
@@ -22,86 +28,75 @@
     <link rel="stylesheet" href="assets/plugins/github-activity/src/github-activity.css">
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/octicons/2.0.2/octicons.min.css">
     <!-- Theme CSS -->
-    <link id="theme-style" rel="stylesheet" href="assets/css/styles.css">
-    <link id="menu-style" rel="stylesheet" href="assets/css/menu.css">
+    <link id="theme-style" rel="stylesheet" href="assets/css/styles.css?v=17">
+    <link id="menu-style" rel="stylesheet" href="assets/css/menu.css?v=6">
     <link id="table-style" rel="stylesheet" href="assets/css/resposiveTable.css">
-    <script src="https://code.jquery.com/jquery-1.4.min.js" type="text/javascript"></script>
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
     </head>
 
 <body>
     <!-- ******HEADER****** -->
-    <header class="header">
-        <div class="container">
-            <img class="profile-image img-responsive pull-left" src="assets/images/profile.jpg" alt="Erick Eduardo Aguilar Hernández" />
-            <div class="profile-content pull-left">
+    <header class="header" tabindex="-1">
+        <div class="container profile-layout">
+            <img class="profile-image img-responsive" src="assets/images/profile.png" width="135" height="135" alt="Erick Eduardo Aguilar Hernández" />
+            <div class="profile-content">
                 <h1 class="name">Erick Eduardo Aguilar Hernández</h1>
-                <h2 class="desc">Data Scientist</h2>
+                <p class="desc" lang="en">Data Scientist · Engineer &amp; Mathematician · Educator</p>
                 <ul class="social list-inline">
-                    <li><a href="https://www.linkedin.com/in/erick-eduardo-aguilar-hern%C3%A1ndez-b19604114/" target="_blank"><i class="fa fa-linkedin"></i></a></li>
-                    <li><a href="https://github.com/ErickEduardoAH" target="_blank"><i class="fa fa-github-alt"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/erick-eduardo-aguilar-hern%C3%A1ndez-b19604114/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                    <li><a href="https://github.com/ErickEduardoAH" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github-alt" aria-hidden="true"></i></a></li>
+                    <li><button id="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" lang="es"><i class="fa fa-moon-o" aria-hidden="true"></i></button></li>
                 </ul>
             </div><!--//profile-->
-        </div><!--//container-->
-        <div class="container">
-    				<nav id="cbp-hrmenu" class="cbp-hrmenu">
-    					<ul>
-    						<li>
-                                <a href="#">Personal</a>
-                                <div class="cbp-hrsub">
-                                    <div class="cbp-hrsub-inner">
-                                        <div>
-                                            <!--<h4>Personal</h4>-->
-                                            <ul id="nav">
-                                                    <li><a href="contents/aboutme/acerca.html">Acerca de mí (Esp)</a></li>
-                                                    <li><a href="contents/aboutme/about.html">About me (Eng)</a></li>
-                                            </ul>
-                                        </div>
-                                    </div><!-- /cbp-hrsub-inner -->
-                                </div><!-- /cbp-hrsub -->
-                            </li>
-                            <li>
-    							<a href="#">Academia</a>
-    							<div class="cbp-hrsub">
-    								<div class="cbp-hrsub-inner">
-    									<div>
-    										<h4>Notebooks</h4>
-    										<ul id="nav">
-                                                  <li><a href="contents/academy/coursesnb/Statisticalnference/StatisticalInference.html">Satistical Inference (Coming soon)</a></li>
-                                                  <li><a href="contents/academy/coursesnb/MultivariatedAnalysis/MultivariateAnalysis.html">Multivariate analysis (In progress)</a></li>
-                                                  <li><a href="contents/academy/coursesnb/TimeSeries/TimeSeries.html">Time Series Analysis  (In progress)</a></li>
-                                                  <li><a href="contents/academy/coursesnb/ScalaFundamentals/ScalaFundamentals.html">Scala Fundamentals  (In progress)</a></li>
-                                                  <li><a href="contents/academy/coursesnb/Trainings/trainings.html">Hitchhiker's guide to data science</a></li>
-    										</ul>
-    									</div>
-                                        <div>
-                                            <h4>Tesis</h4>
-                                            <ul>
-                                              <li><a href="http://132.248.9.195/ptd2024/jul_sep/0858864/Index.html" target="_blank">Aplicación de las técnicas estadísticas multivariadas a los sistemas de recomendación.</a></li>
-                                              <li><a href="https://www.dropbox.com/scl/fi/u7a9sux55t3qq9mpj58n6/ReporteTecnicoFinal.pdf?rlkey=1jy3da9sdbbksec3w53rowx3h&e=1&st=9rx1k8i7&dl=0" target="_blank">Caracterización de un algoritmo criptográfico a través de un autómata celular.</a></li>
-                                            </ul>
-                                        </div>
-    								</div>
-    							</div>
-    						</li>
-    					</ul>
-    				</nav>
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-        		<script src="assets/js/cbpHorizontalMenu.js"></script>
-        		<script>
-        			$(function() {
-        				cbpHorizontalMenu.init();
-        			});
-        		</script>
-    		</div>
+            <nav id="cbp-hrmenu" class="cbp-hrmenu" lang="es" aria-label="Navegación principal">
+                <ul>
+                    <li><details name="main-menu">
+                        <summary aria-controls="personal">Personal</summary>
+                        <div id="personal" class="cbp-hrsub">
+                            <div class="cbp-hrsub-inner">
+                                <div>
+                                    <ul>
+                                        <li><a href="contents/aboutme/acerca.html" data-content>Acerca de mí <small>Español</small></a></li>
+                                        <li><a href="contents/aboutme/about.html?v=b494ffc9" data-content>About me <small>English</small></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </details></li>
+                    <li><details name="main-menu">
+                        <summary aria-controls="academia">Espacio de conocimiento</summary>
+                        <div id="academia" class="cbp-hrsub">
+                            <div class="cbp-hrsub-inner">
+                                <div>
+                                    <h4>Enseñanza y aprendizaje</h4>
+                                    <ul>
+                                        <li><a href="contents/academy/aprendizaje/series-de-tiempo/series-de-tiempo.html" data-content>Series de tiempo</a></li>
+                                        <li><a href="contents/academy/aprendizaje/modelos-basados-en-arboles/modelos-basados-en-arboles.html" data-content>Modelos basados en árboles</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Producción académica</h4>
+                                    <ul>
+                                        <li><a href="contents/academy/produccion_academica/tesis.html" data-content>Tesis y Publicaciones</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </details></li>
+                </ul>
+            </nav>
+        </div>
     </header><!--//header-->
 
     <div id="content"></div>
+    <progress id="reading-progress" lang="es" aria-label="Progreso de lectura" value="0" hidden></progress>
+    <button type="button" id="back-to-top" lang="es" aria-label="Volver al inicio" title="Volver al inicio" hidden><i class="fa fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="assets/js/reading.js"></script>
+    <script src="assets/js/cbpHorizontalMenu.js?v=3"></script>
 
     <!-- ******FOOTER****** -->
     <footer class="footer">
@@ -128,8 +123,7 @@
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mustache.js/0.7.2/mustache.min.js"></script>
     <script type="text/javascript" src="assets/plugins/github-activity/src/github-activity.js"></script>
     <!-- custom js -->
-    <script type="text/javascript" src="assets/js/main.js"></script>
-    <script type="text/javascript" src="assets/js/cbpHorizontalMenu.js"></script>
+    <script type="text/javascript" src="assets/js/main.js?v=3"></script>
     <script type="text/javascript" src="assets/js/parallax.js"></script>
 </body>
 </html>

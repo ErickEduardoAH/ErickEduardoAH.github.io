@@ -1,18 +1,5 @@
 jQuery(document).ready(function($) {
 
-
-
-    $('#content').load('contents/aboutme/acerca.html');
-
-    $(function() {
-        $('#nav a').on('click', function(e) {
-          e.preventDefault();
-            var page = $(this).attr('href');
-            console.log(page)
-            $('#content').load(page);
-        });
-    });
-
     /*======= Skillset *=======*/
 
     $('.level-bar-inner').css('width', '0');
