@@ -201,6 +201,8 @@ iframe {
 .header {
   padding: 0px 0;
   background: var(--outer-background);
+}
+.header .profile-layout {
   border-bottom: 4px solid var(--profile-blue);
 }
 .header .btn {
@@ -267,6 +269,12 @@ iframe {
   }
 }
 /* ======= Sections======= */
+#content.container {
+  padding-inline: 0;
+}
+#content > .sections-wrapper {
+  width: 100%;
+}
 .sections-wrapper {
   padding-top: 0px;
   padding-bottom: 0px;
