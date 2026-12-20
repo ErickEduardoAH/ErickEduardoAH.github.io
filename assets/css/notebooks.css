@@ -37,14 +37,6 @@
   background: var(--page-background);
   border: 1px solid var(--divider-color);
 }
-.notebook-viewer:not(.expanded) {
-  margin-inline: -8px;
-}
-@media (min-width: 1200px) {
-  .notebook-viewer:not(.expanded) {
-    margin-inline: -40px;
-  }
-}
 .notebook-tools {
   display: flex;
   align-items: center;
