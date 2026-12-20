@@ -51,6 +51,7 @@
 }
 
 .background {
+    background-size: cover;
     background-repeat:no-repeat;
     /* custom background-position */
     background-position:50% 50%;

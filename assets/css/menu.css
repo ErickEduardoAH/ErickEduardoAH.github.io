@@ -13,17 +13,13 @@
     padding: 0 1.875em;
 }
 
-.cbp-hrmenu summary,
+.cbp-hrmenu button,
 .cbp-hrsub a {
     touch-action: manipulation;
 }
 
-.cbp-hrmenu summary::-webkit-details-marker {
-    display: none;
-}
-
-.cbp-hrmenu summary {
-    list-style: none;
+.cbp-hrmenu button {
+    font: inherit;
     cursor: pointer;
     display: block;
     padding: .6em 2.5em;
@@ -33,7 +29,7 @@
     font-weight: 700;
 }
 
-.cbp-hrmenu summary::after {
+.cbp-hrmenu button::after {
     content: "";
     display: inline-block;
     margin: 0 0 .2em .6em;
@@ -44,19 +40,18 @@
     transform: rotate(45deg);
 }
 
-.cbp-hrmenu summary:hover,
-.cbp-hrmenu summary:focus,
-.cbp-hrmenu details[open] > summary {
+.cbp-hrmenu button:focus-visible,
+.cbp-hrmenu button[aria-expanded="true"] {
     color: #fff;
     background: #465d87;
 }
 
-.cbp-hrmenu details[open] > summary::after {
+.cbp-hrmenu button[aria-expanded="true"]::after {
     transform: rotate(225deg);
     margin-bottom: 0;
 }
 
-.cbp-hrmenu details:not([open]) > .cbp-hrsub {
+.cbp-hrmenu .cbp-hrsub[hidden] {
     display: none;
 }
 
@@ -89,6 +84,10 @@
 }
 
 @media (hover: hover) {
+    .cbp-hrmenu button:hover {
+        color: #fff;
+        background: #465d87;
+    }
     .cbp-hrsub a:hover {
         color: #fff;
         text-decoration: underline;
@@ -116,7 +115,7 @@
         padding: 0;
     }
 
-    .profile-layout .cbp-hrmenu summary {
+    .profile-layout .cbp-hrmenu button {
         padding-inline: 30px;
     }
 }
@@ -125,7 +124,7 @@
     .profile-layout .cbp-hrmenu > ul {
         margin-left: -16px;
     }
-    .profile-layout .cbp-hrmenu summary {
+    .profile-layout .cbp-hrmenu button {
         padding-inline: 16px;
     }
 }
@@ -137,7 +136,7 @@
         padding: 0;
     }
 
-    .cbp-hrmenu summary {
+    .cbp-hrmenu button {
         width: 100%;
         padding: .85em 1em;
         text-align: left;

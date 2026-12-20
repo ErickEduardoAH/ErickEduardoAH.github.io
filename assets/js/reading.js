@@ -33,11 +33,21 @@
         progress.value = end > 0 ? Math.min(1, window.scrollY / end) : 1;
     }
 
-    // El menú sustituye el contenido al navegar entre páginas.
-    new MutationObserver(function () {
+    function syncPage() {
         progress.hidden = !content.querySelector('.book-contents');
         updatePosition();
-    }).observe(content, { childList: true });
+    }
+    syncPage();
+    if (content.hasAttribute('data-home')) {
+        new MutationObserver(syncPage).observe(content, { childList: true });
+    }
+    window.addEventListener('pageshow', function () {
+        try {
+            root.dataset.theme = localStorage.getItem('theme') || 'light';
+            updateThemeButton();
+        } catch (error) { /* El almacenamiento puede estar desactivado. */ }
+        updatePosition();
+    });
     new ResizeObserver(updatePosition).observe(content);
     window.addEventListener('resize', updatePosition);
     window.addEventListener('scroll', updatePosition, { passive: true });
