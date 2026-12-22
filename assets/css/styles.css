@@ -522,6 +522,36 @@ iframe {
   }
 }
 /* About Section */
+.profile-intro {
+  display: flow-root;
+}
+.profile-signature {
+  float: left;
+  width: min(320px, 32%);
+  height: auto;
+  margin: 0 30px 12px 0;
+  border-radius: 8px;
+  box-shadow: 0 3px 14px rgba(16, 35, 65, .09);
+}
+[data-theme="dark"] .profile-signature {
+  background: #e2e8f0;
+}
+.profile-intro > p:nth-of-type(3) {
+  clear: left;
+}
+@media (max-width: 768px) {
+  .profile-intro {
+    display: flex;
+    flex-direction: column;
+  }
+  .profile-intro > p:first-of-type {
+    order: -1;
+  }
+  .profile-signature {
+    width: min(320px, 100%);
+    margin: 0 auto 20px;
+  }
+}
 /* Latest Section */
 .latest .item {
   margin-bottom: 30px;
