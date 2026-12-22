@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="es">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Métodos elementales de pronóstico</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
@@ -7813,6 +7813,21 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Licencia</strong></p>
+<p>MIT License</p>
+<hr/>
+<p>Este notebook forma parte del material computacional oficial que acompaña a la colección de libros <em>Análisis de Series de Tiempo</em>. Su objetivo es reproducir y ampliar los ejemplos desarrollados en el texto mediante implementaciones en Python, facilitando la comprensión y aplicación de los métodos estadísticos y computacionales estudiados.</p>
+<hr/>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 style="color:#1F4E79; font-weight:bold;">
 1. Métodos descriptivos y de suavizamiento
 </h1>
@@ -7867,8 +7882,25 @@ Método de la media
 \widehat{X}_{T+h|T}=\frac{1}{T}\sum_{t=1}^{T}X_t.
 $$</p>
 <p>Este método resulta adecuado para series de tiempo que fluctúan alrededor de un nivel aproximadamente constante, sin componentes de tendencia o estacionalidad pronunciadas.</p>
-<p><strong>Ejemplo:</strong></p>
-<p>Se cargan los datos de temperatura de Singapur en un DataFrame de Pandas.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div style="border:1px solid #B0B0B0; border-radius:0;">
+<div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
+<strong>Ejemplo:</strong> Pronóstico de las temperaturas en Singapur mediante el método de la media
+</div>
+<div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
+<p>Para ilustrar la aplicación del método de la media, utilizaremos una serie de temperaturas promedio diarias registradas en Singapur, expresadas en grados Celsius.</p>
+<p>En este primer ejemplo, se cargarán los datos en un DataFrame de Pandas, se explorará gráficamente el comportamiento de la serie y se estimará su nivel medio, con el propósito de generar pronósticos y evaluar la capacidad predictiva de este método elemental.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8344,6 +8376,25 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div style="border:1px solid #B0B0B0; border-radius:0;">
+<div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
+<strong>Ejemplo:</strong> Pronóstico de las temperaturas en Singapur mediante el método ingenuo
+</div>
+<div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
+<p>Retomemos la serie de temperaturas promedio diarias en Singapur con el propósito de implementar el método ingenuo y generar pronósticos utilizando la última observación disponible del conjunto de entrenamiento.</p>
+<p>Asimismo, se evaluará su capacidad predictiva sobre el conjunto de prueba y se compararán los resultados con los obtenidos mediante el método de la media.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8647,8 +8698,15 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Ejemplo:</strong></p>
-<p>En esta sección se implementa el método de la deriva utilizando la serie mensual de utilización de la capacidad instalada en Estados Unidos, obtenida de FRED (CAPUTLG2211S).</p>
+<div style="border:1px solid #B0B0B0; border-radius:0;">
+<div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
+<strong>Ejemplo:</strong> Pronóstico de la utilización de la capacidad instalada en Estados Unidos mediante el método de la deriva
+</div>
+<div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
+<p>Para ilustrar la aplicación del método de la deriva, utilizaremos la serie mensual de utilización de la capacidad instalada en Estados Unidos, obtenida de la base de datos <a href="https://fred.stlouisfed.org/series/CAPUTLG2211S">FRED (CAPUTLG2211S)</a>.</p>
+<p>El propósito de este ejemplo es estimar el cambio promedio mensual de la serie y extrapolar su tendencia para generar pronósticos. Asimismo, se analizará la influencia de la longitud del periodo de entrenamiento sobre la capacidad predictiva del método.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
