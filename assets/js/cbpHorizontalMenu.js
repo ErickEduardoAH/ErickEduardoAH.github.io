@@ -35,8 +35,8 @@
                                 <div>
                                     <h4>Enseñanza y aprendizaje</h4>
                                     <ul>
-                                        <li><a href="${root}contents/academy/aprendizaje/series-de-tiempo/series-de-tiempo.html">Series de tiempo</a></li>
-                                        <li><a href="${root}contents/academy/aprendizaje/modelos-basados-en-arboles/modelos-basados-en-arboles.html">Modelos basados en árboles</a></li>
+                                        <li><a href="${root}contents/academy/aprendizaje/modelos-basados-en-arboles/modelos-basados-en-arboles.html">Introducción al aprendizaje máquina <small>Modelos basados en árboles</small></a></li>
+                                        <li><a href="${root}contents/academy/aprendizaje/series-de-tiempo/series-de-tiempo.html">Análisis de series de tiempo</a></li>
                                     </ul>
                                 </div>
                                 <div>
