@@ -7839,11 +7839,19 @@ Medias móviles simples y ponderadas (WMA)
 </h3>
 <p>El método de medias móviles ponderadas (<em>Weighted Moving Average</em>, WMA) consiste en suavizar una serie de tiempo mediante una combinación lineal de observaciones consecutivas, asignando a cada una de ellas un peso que determina su importancia relativa dentro de la ventana de suavizamiento.</p>
 <p>A diferencia de la media móvil simple, este método permite asignar ponderaciones distintas a las observaciones de acuerdo con su posición dentro de la ventana.</p>
-<div style="border:1px solid #2E8B57; border-radius:0;">
-<div style="background-color:#2E8B57; color:white; padding:8px 15px;">
-<strong>Media móvil ponderada retrospectiva</strong>
-</div>
-<div style="background-color:#F1F8F4; color:#222222; padding:15px;">
+<div style="background-color: #F3F4F5;
+            border-left: 4px solid #2E8B57;
+            padding: 12px 18px;
+            margin: 15px 0;
+            color: #333333;
+            text-align: justify;
+            box-sizing: border-box;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            white-space: normal;">
+<h3 style="color:#000000">
+Media móvil ponderada retrospectiva
+</h3>
 <p>Sea $\{x_t\}_{t=1}^{n}$ una serie de tiempo y sea</p>
 <p>$$
 W=(w_0,w_1,\ldots,w_{m-1})
@@ -7915,7 +7923,7 @@ $$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8010,12 +8018,20 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="border:1px solid #2E8B57; border-radius:0;">
-<div style="background-color:#2E8B57; color:white; padding:8px 15px;">
-<strong>Optimización de las ponderaciones del MWA</strong>
-</div>
-<div style="background-color:#F1F8F4; color:#222222; padding:15px;">
-<h3 id="Optimizaci%C3%B3n-de-las-ponderaciones-de-la-media-m%C3%B3vil-ponderada">Optimización de las ponderaciones de la media móvil ponderada<a class="anchor-link" href="#Optimizaci%C3%B3n-de-las-ponderaciones-de-la-media-m%C3%B3vil-ponderada">¶</a></h3><p>A diferencia del suavizamiento exponencial simple, donde se busca optimizar un único parámetro $\alpha$, en la media móvil ponderada se requiere determinar un vector de ponderaciones óptimas que minimice el error cuadrático medio (ECM) de los pronósticos a un paso.</p>
+<div style="background-color: #F3F4F5;
+            border-left: 4px solid #2E8B57;
+            padding: 12px 18px;
+            margin: 15px 0;
+            color: #333333;
+            text-align: justify;
+            box-sizing: border-box;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            white-space: normal;">
+<h3 style="color:#000000">
+Optimización de las ponderaciones de la media móvil ponderada
+</h3>
+<p>A diferencia del suavizamiento exponencial simple, donde se busca optimizar un único parámetro $\alpha$, en la media móvil ponderada se requiere determinar un vector de ponderaciones óptimas que minimice el error cuadrático medio (ECM) de los pronósticos a un paso.</p>
 <p>Sea $W=(w_0,w_1,\ldots,w_{m-1})$ una máscara de ponderaciones de tamaño $m$. El problema de optimización se plantea de la siguiente manera:</p>
 <p>$$
 W^*=\underset{W}{\arg\min}
@@ -8046,7 +8062,7 @@ $$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
