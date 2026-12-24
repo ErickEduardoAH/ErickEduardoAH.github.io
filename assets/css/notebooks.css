@@ -1,3 +1,23 @@
+.book-contents .table > tbody > tr > th[scope="rowgroup"] {
+  vertical-align: top;
+  text-align: left;
+  color: var(--accent);
+  border-top-color: var(--divider-color);
+  background: var(--stripe);
+}
+.book-contents .table > tbody + tbody {
+  border-top-color: var(--divider-color);
+}
+@media (max-width: 700px) {
+  .book-contents .table > tbody > tr > th[scope="rowgroup"] {
+    display: block;
+    padding: 12px;
+    border: 0;
+  }
+  .book-contents td.topic-spacer {
+    display: none;
+  }
+}
 .book-contents tr {
   scroll-margin-top: 12px;
 }

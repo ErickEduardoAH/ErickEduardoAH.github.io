@@ -59,6 +59,10 @@
         active.setOpen(false);
         viewer.querySelector('iframe').remove();
         row.remove();
+        if (active.heading) {
+            active.heading.rowSpan = 0;
+            if (active.spacer) active.spacer.remove();
+        }
         active = null;
     }
     viewer.querySelector('.notebook-close').addEventListener('click', function () {
@@ -95,6 +99,19 @@
             frame.title = 'Cuaderno de ' + title;
             frame.src = link.href;
             viewer.appendChild(frame);
+            // Interrumpir la celda del tema para que el visor ocupe toda la tabla.
+            const heading = topic.parentElement.querySelector('th[scope="rowgroup"]');
+            const next = topic.nextElementSibling;
+            if (heading) {
+                active.heading = heading;
+                heading.rowSpan = topic.sectionRowIndex + 1;
+            }
+            if (heading && next) {
+                active.spacer = next.insertCell(0);
+                active.spacer.rowSpan = 0;
+                active.spacer.className = 'topic-spacer';
+                active.spacer.setAttribute('aria-hidden', 'true');
+            }
             topic.after(row);
             topic.scrollIntoView({ block: 'start' });
         });
