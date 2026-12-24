@@ -351,11 +351,28 @@ iframe {
   font-size: .7em;
   font-style: italic;
 }
-.section .heading .fa {
-  color: var(--accent);
-  font-size: .8em;
+.section .heading .section-icon {
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  vertical-align: -.1em;
   margin-right: .25em;
+  background-color: var(--accent);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
+.section-icon.icon-award { --icon: url("../icons/lucide/award.svg"); }
+.section-icon.icon-book-open { --icon: url("../icons/lucide/book-open.svg"); }
+.section-icon.icon-briefcase-business { --icon: url("../icons/lucide/briefcase-business.svg"); }
+.section-icon.icon-copyright { --icon: url("../icons/lucide/copyright.svg"); }
+.section-icon.icon-feather { --icon: url("../icons/lucide/feather.svg"); }
+.section-icon.icon-graduation-cap { --icon: url("../icons/lucide/graduation-cap.svg"); }
+.section-icon.icon-history { --icon: url("../icons/lucide/history.svg"); }
+.section-icon.icon-library { --icon: url("../icons/lucide/library.svg"); }
+.section-icon.icon-list-ordered { --icon: url("../icons/lucide/list-ordered.svg"); }
+.section-icon.icon-medal { --icon: url("../icons/lucide/medal.svg"); }
+.section-icon.icon-user-round { --icon: url("../icons/lucide/user-round.svg"); }
+.section-icon.icon-waypoints { --icon: url("../icons/lucide/waypoints.svg"); }
 .section .content {
   font-size: 17px;
   line-height: 1.65;
