@@ -6,7 +6,7 @@
             <img class="profile-image img-responsive" src="${root}assets/images/profile.png" width="135" height="135" alt="Erick Eduardo Aguilar Hernández" />
             <div class="profile-content">
                 <h1 class="name">Erick Eduardo Aguilar Hernández</h1>
-                <p class="desc" lang="en">Data Scientist · Engineer &amp; Mathematician · Educator</p>
+                <p class="desc" lang="en">AI Data Scientist · Engineer &amp; Mathematician · Educator</p>
                 <ul class="social list-inline">
                     <li><a href="https://www.linkedin.com/in/erick-eduardo-aguilar-hern%C3%A1ndez-b19604114/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
                     <li><a href="https://github.com/ErickEduardoAH" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github-alt" aria-hidden="true"></i></a></li>
