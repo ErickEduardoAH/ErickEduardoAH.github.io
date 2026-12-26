@@ -1,0 +1,44 @@
+@font-face{font-family:Newsreader;src:url(../fonts/newsreader-normal.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fonts/sans.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fonts/sans-it.woff2);font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url(../fonts/code.woff2);font-weight:200 900;font-display:swap}
+body.jp-Notebook{
+ --ink:#1f4e79;--jp-content-font-family:"Source Sans 3",sans-serif;
+ --jp-ui-font-family:var(--jp-content-font-family);
+ --jp-code-font-family:"Source Code Pro",monospace;
+ --jp-code-font-size:14px;--jp-content-font-size1:19px;
+ --jp-content-line-height:1.58;--jp-content-font-color1:#192b39;
+ --jp-content-link-color:var(--ink);
+ font:300 19px/1.58 var(--jp-content-font-family);padding:0;color:#192b39
+}
+main{max-width:980px;margin:auto;padding:0 clamp(15px,4vw,52px) 60px;box-sizing:border-box}
+.ast{border-top:5px solid var(--ink);padding:32px 0 22px;margin:0 0 25px;border-bottom:1px solid #ccd8e2}
+.ast a{color:var(--ink);font-weight:600;text-decoration:none}
+.ast a:hover{text-decoration:underline}
+.ast .volume{font-size:14px;letter-spacing:.09em;text-transform:uppercase}
+.ast h1,main .jp-RenderedHTMLCommon :is(h1,h2,h3,h4,h5,h6){
+ font-family:Newsreader,serif!important;color:var(--ink)!important;line-height:1.16;font-weight:600;letter-spacing:-.015em}
+.ast h1{font-size:clamp(34px,5vw,52px);margin:22px 0 18px;font-weight:700;text-wrap:balance}
+.byline,.ast nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;font-size:16px;font-weight:400}
+.byline{justify-content:space-between}
+.ast a[download]{background:var(--ink);color:white;padding:6px 14px;border-radius:4px}
+main .jp-RenderedMarkdown{font:300 19px/1.58 var(--jp-content-font-family);overflow-wrap:anywhere}
+main .jp-RenderedMarkdown :is(b,strong){font-weight:600}
+main .jp-RenderedMarkdown h2{font-size:1.65em}
+main .jp-RenderedMarkdown h3{font-size:1.36em}
+main .jp-RenderedMarkdown div[style*="#B0B0B0" i][style*="background"]{color:#152737!important;font-weight:400}
+main .jp-RenderedMarkdown div[style*="#F7F8FA" i]{text-align:start!important}
+main .jp-Cell,main .jp-RenderedMarkdown,main .jp-Cell-inputWrapper{padding-inline:0;min-width:0}
+main .jp-InputArea-editor{background:#f5f7fa;border:1px solid #dbe3eb;border-left:3px solid var(--ink);padding:10px;overflow:auto}
+main pre,main code{font-family:var(--jp-code-font-family)!important;font-weight:400;line-height:1.55}
+main .jp-RenderedHTMLCommon table{font:400 15px/1.4 var(--jp-content-font-family);margin:12px auto}
+main .jp-RenderedHTMLCommon thead{background:var(--ink);color:white}
+main .jp-OutputArea-output,main .jp-RenderedHTMLCommon,main .MathJax_Display{overflow-x:auto;max-width:100%}
+main img{max-width:100%;height:auto}
+@media(max-width:600px){
+ body.jp-Notebook{--jp-code-font-size:13px}
+ main .jp-RenderedMarkdown{font-size:17px}
+ .ast{padding:20px 0}.ast .volume{font-size:12px}
+ .ast nav{font-size:15px;gap:12px}
+}
+@media print{.ast nav{display:none}main{padding:0}}
