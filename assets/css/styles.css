@@ -361,6 +361,25 @@ iframe {
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
+.section .material-status {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--heading-color);
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.material-status::before {
+  content: "";
+  width: clamp(72px, 8vw, 104px);
+  aspect-ratio: 1;
+  background-color: var(--accent);
+  -webkit-mask: url("../icons/lucide/pencil-ruler.svg") center / contain no-repeat;
+  mask: url("../icons/lucide/pencil-ruler.svg") center / contain no-repeat;
+}
 .section-icon.icon-award { --icon: url("../icons/lucide/award.svg"); }
 .section-icon.icon-book-open { --icon: url("../icons/lucide/book-open.svg"); }
 .section-icon.icon-briefcase-business { --icon: url("../icons/lucide/briefcase-business.svg"); }

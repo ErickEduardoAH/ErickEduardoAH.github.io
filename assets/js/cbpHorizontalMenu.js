@@ -37,6 +37,8 @@
                                     <ul>
                                         <li><a href="${root}contents/academy/aprendizaje/modelos-basados-en-arboles/modelos-basados-en-arboles.html">Introducción al aprendizaje máquina <small>Modelos basados en árboles</small></a></li>
                                         <li><a href="${root}contents/academy/aprendizaje/series-de-tiempo/series-de-tiempo.html">Análisis de series de tiempo</a></li>
+                                        <li><a href="${root}contents/academy/aprendizaje/tecnicas-de-analisis-multivariado/tecnicas-de-analisis-multivariado.html">Técnicas de análisis multivariado</a></li>
+                                        <li><a href="${root}contents/academy/aprendizaje/modelos-lineales-para-el-analisis-de-datos/modelos-lineales-para-el-analisis-de-datos.html">Modelos lineales para el análisis de datos</a></li>
                                     </ul>
                                 </div>
                                 <div>
