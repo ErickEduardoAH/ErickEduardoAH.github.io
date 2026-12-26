@@ -497,6 +497,33 @@ iframe {
 .book-page .section .content p {
   max-width: none;
 }
+/* La última sección de los libros en preparación ocupa el espacio disponible. */
+.book-in-progress {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.book-in-progress #content,
+.book-in-progress .book-page,
+.book-in-progress .book-page > .row,
+.book-in-progress .book-page > .row > .section:last-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+@media (max-width: 767px) {
+  .book-in-progress #content {
+    width: 100%;
+  }
+}
+.book-in-progress #content > .fullscreen {
+  height: auto;
+  flex: none;
+}
+.book-in-progress .book-page > .row > .section:last-child > .section-inner {
+  flex: 1 0 auto;
+}
 /* Portadas de los libros */
 .section .section-inner.book-volume {
   display: grid;
