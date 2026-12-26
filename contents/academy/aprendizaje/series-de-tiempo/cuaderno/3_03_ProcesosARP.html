@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7824,13 +7824,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>En los ejemplos anteriores se estudiaron los procesos autorregresivos de primer y segundo orden, en los cuales el valor actual de la serie depende linealmente de una o dos observaciones pasadas. Sin embargo, algunos fenómenos presentan estructuras de dependencia temporal más complejas, cuya representación requiere incorporar un mayor número de rezagos.</p>
 <p>La generalización natural de estos modelos da origen a los procesos autorregresivos de orden $p$, denotados por AR($p$).</p>
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Proceso autorregresivo de orden p</h3>
 <p>Sea $\{\varepsilon_t\}$ un proceso de ruido blanco con media cero y varianza constante $\sigma_\varepsilon^2$.</p>
 <p>Se dice que el proceso estocástico $\{X_t\}$ es un proceso autorregresivo de orden $p$ si satisface la ecuación en diferencias</p>
@@ -7851,6 +7850,7 @@ $$</p>
 <li>$p\in\mathbb{N}$ representa el orden del proceso.</li>
 <li>$\varepsilon_t$ es la innovación aleatoria en el instante $t$.</li>
 </ul>
+</div>
 <h3 id="Representaci%C3%B3n-mediante-el-operador-de-rezago">Representación mediante el operador de rezago<a class="anchor-link" href="#Representaci%C3%B3n-mediante-el-operador-de-rezago">¶</a></h3><p>Utilizando el operador de rezago $B$, definido por $B^jX_t=X_{t-j}$, podemos expresar el modelo como</p>
 <p>$$
 (1-\phi_1B-\phi_2B^2-\cdots-\phi_pB^p)X_t
@@ -7893,10 +7893,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Construcción de un modelo AR(3) estacionario a partir de sus raíces
+<p><strong></strong>Ejemplo: Construcción de un modelo AR(3) estacionario a partir de sus raíces</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Dadas las siguientes raíces recíprocas:</p>
 <p>$$\lambda_1 = 0.5 + 0.5i, \qquad \lambda_2 = 0.5 - 0.5i, \qquad \lambda_3 = 0.5$$</p>
 <p>Encontrar, simular y btener las propiedades del modelo $\text{AR}(3)$ asociado a ellas.</p>
@@ -7949,6 +7948,8 @@ $$</p>
 <p>Despejando $X_t$, obtenemos la ecuación usual del modelo $\text{AR}(3)$:</p>
 <p>$$X_t = 1.5 X_{t-1} - X_{t-2} + 0.25 X_{t-3} + \varepsilon_t$$</p>
 <p><em>(En forma fraccionaria: $X_t = \frac{3}{2} X_{t-1} - X_{t-2} + \frac{1}{4} X_{t-3} + \varepsilon_t$).</em></p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8149,8 +8150,7 @@ Estacionario: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #2E8B57; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #2E8B57; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <h3 style="color:#000000">Componentes oscilatorias de un proceso AR(p)</h3>
 <p>Un proceso autorregresivo de orden $p$ con coeficientes reales puede presentar hasta</p>
 <p>$$
@@ -8167,6 +8167,7 @@ $$</p>
 \boxed{T_j=\frac{2\pi}{|\omega_j|}}
 $$</p>
 <p>En consecuencia, un proceso AR($p$) estacionario y causal puede presentar una superposición de oscilaciones amortiguadas con distintas frecuencias y tasas de decaimiento.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8252,10 +8253,10 @@ Periodo teórico: 8.0000 observaciones
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>En las últimas observaciones se aprecia el comportamiento oscilatorio del proceso AR(3), asociado al par de raíces complejas conjugadas, cuyo periodo teórico es de 8 observaciones.</p>
 <p>El módulo de estas raíces recíprocas, $r\approx0.7071$, determina el amortiguamiento de las oscilaciones, mientras que la raíz real $\lambda_3=0.5$ introduce una componente de decaimiento geométrico. Las innovaciones aleatorias provocan variaciones en la amplitud y duración de los ciclos observados, evitando que la trayectoria presente una periodicidad estricta.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8310,10 +8311,9 @@ Periodo teórico: 8.0000 observaciones
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Construcción de un proceso AR(5) con dos componentes oscilatorias
+<p><strong></strong>Ejemplo: Construcción de un proceso AR(5) con dos componentes oscilatorias</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Se desea construir un proceso AR(5) estacionario que presente dos componentes oscilatorias con periodos teóricos de $T_1=12$ y $T_2=9$ observaciones, respectivamente.</p>
 <p>Para ello, consideremos dos pares de raíces recíprocas complejas conjugadas y una raíz recíproca real positiva, definidos por</p>
 <p>$$
@@ -8338,6 +8338,8 @@ Se pide:</p>
 \boxed{T=\operatorname{mcm}(12,9)=36\text{ observaciones}.}
 $$</p>
 <p>Durante este intervalo, la primera componente completa tres ciclos y la segunda completa cuatro.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8477,13 +8479,13 @@ Periodo común: 36 observaciones
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La superposición de ambas componentes genera una señal periódica cuyo periodo fundamental está determinado por el mínimo común múltiplo de sus periodos individuales.</p>
 <p>$$
 \boxed{T=\operatorname{mcm}(12,9)=36}
 $$</p>
 <p>Durante cada intervalo de 36 observaciones, la primera componente completa tres ciclos y la segunda cuatro. Como consecuencia, ambas recuperan simultáneamente sus fases iniciales y la señal resultante satisface $X_{t+36}=X_t$.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8602,8 +8604,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La incorporación del factor de amortiguamiento $r=0.95$ produce una disminución geométrica de la amplitud de las oscilaciones, conservando las frecuencias angulares de ambas componentes.</p>
 <p>Aunque las fases vuelven a coincidir cada 36 observaciones, la señal pierde su periodicidad estricta, puesto que</p>
 <p>$$
@@ -8613,6 +8614,7 @@ $$</p>
 <p>$$
 \lim_{t\to\infty}X_t=0.
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -8747,8 +8749,7 @@ Estacionario: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>A partir de las cinco raíces recíprocas se obtiene el siguiente modelo autorregresivo de quinto orden:</p>
 <p>$$
 \boxed{
@@ -8761,6 +8762,7 @@ $$</p>
 <p>$$
 \boxed{\phi_{kk}=0,\qquad k&gt;5.}
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -8832,11 +8834,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La trayectoria simulada presenta un comportamiento oscilatorio persistente, resultado de la superposición de las componentes de periodos 12 y 9 observaciones. La interacción entre ambas frecuencias genera regiones de amplificación y atenuación de las oscilaciones.</p>
 <p>A diferencia del experimento determinista anterior, las innovaciones aleatorias estimulan continuamente las componentes oscilatorias, impidiendo que sus amplitudes desaparezcan conforme transcurre el tiempo.</p>
 <p>Aunque se observan fluctuaciones de gran magnitud, el proceso permanece estacionario debido a que todas sus raíces recíprocas tienen módulo inferior a la unidad.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8894,10 +8896,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Al observar las últimas realizaciones del proceso AR(5), se distinguen oscilaciones de amplitud variable, producto de la interacción entre las dos componentes oscilatorias y las innovaciones aleatorias.</p>
 <p>Las líneas verticales delimitan intervalos de 36 observaciones, correspondientes al mínimo común múltiplo de los periodos individuales. Aunque las componentes deterministas recuperan sus fases cada 36 observaciones, la incorporación de perturbaciones aleatorias modifica continuamente la amplitud y fase de las oscilaciones, dando lugar a un comportamiento cíclico sin periodicidad estricta.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8946,11 +8948,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple muestral reproduce el comportamiento oscilatorio amortiguado observado en su contraparte poblacional, reflejando la interacción entre las dos componentes oscilatorias del proceso.</p>
 <p>Por su parte, la función de autocorrelación parcial presenta un truncamiento claramente identificable después del quinto rezago. Las desviaciones aisladas que exceden las bandas de referencia en rezagos posteriores son compatibles con la variabilidad muestral.</p>
 <p>Ambos comportamientos son consistentes con la estructura teórica de un proceso AR(5).</p>
+</div>
 </div>
 </div>
 </div>
@@ -8962,10 +8964,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Modelación del Índice de Oscilación del Sur (SOI)
+<p><strong></strong>Ejemplo: Modelación del Índice de Oscilación del Sur (SOI)</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>El Índice de Oscilación del Sur (<em>Southern Oscillation Index</em>, SOI) es un indicador climático basado en las diferencias estandarizadas de presión atmosférica a nivel del mar entre Tahití y Darwin, Australia. Este índice permite caracterizar la componente atmosférica del fenómeno El Niño-Oscilación del Sur (ENOS).</p>
 <p>En este ejemplo se estudiará la dinámica temporal del SOI mediante modelos autorregresivos de orden superior, considerando una agregación trimestral de las observaciones mensuales.</p>
 <p>El objetivo es identificar el orden autorregresivo adecuado, estimar sus parámetros, analizar las raíces del polinomio autorregresivo, evaluar las propiedades de los residuos y estudiar su capacidad predictiva mediante validación cruzada temporal.</p>
@@ -8974,6 +8975,8 @@ $$</p>
 <p><a href="https://crudata.uea.ac.uk/cru/data/soi/">Consulta y descarga de los datos</a></p>
 <p><strong>Referencia bibliográfica</strong></p>
 <p>Ropelewski, C. F., &amp; Jones, P. D. (1987). An extension of the Tahiti-Darwin Southern Oscillation Index. <em>Monthly Weather Review</em>, 115(9), 2161–2165.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9111,9 +9114,9 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La serie histórica mensual del SOI presenta fluctuaciones alrededor de un nivel cercano a cero, sin una tendencia determinista evidente. Se observan periodos de persistencia de valores positivos y negativos, así como episodios de mayor variabilidad, lo que sugiere la presencia de una estructura de dependencia temporal susceptible de modelarse mediante procesos autorregresivos.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9167,10 +9170,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple presenta un decaimiento gradual seguido de autocorrelaciones negativas, lo que sugiere un comportamiento oscilatorio amortiguado.</p>
 <p>La función de autocorrelación parcial muestra valores significativos en los primeros cuatro rezagos, por lo que se propone inicialmente un modelo AR(4), cuya suficiencia deberá evaluarse mediante el diagnóstico de los residuos.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9239,9 +9242,9 @@ Observaciones                            1872
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El estadístico de Dickey-Fuller aumentado es $-10.6242$, con un valor $p&lt;0.001$, por lo que se rechaza la hipótesis nula de raíz unitaria incluso al nivel de significancia del 1 %. Estos resultados respaldan la modelación del SOI mediante un proceso autorregresivo estacionario.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9372,10 +9375,10 @@ Observaciones                            1872
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo AR(4) ajustado al SOI presenta dos raíces recíprocas reales y un par de raíces complejas conjugadas, todas ubicadas dentro del círculo unitario, satisfaciendo la condición de estacionariedad causal.</p>
 <p>La raíz real positiva introduce persistencia, la negativa genera alternancia de signo y el par complejo conjugado determina una componente oscilatoria amortiguada con un periodo aproximado de cuatro meses.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9434,10 +9437,10 @@ Periodo estimado: 0.3355 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El par de raíces recíprocas complejas conjugadas determina una componente oscilatoria con un periodo estimado de 4.03 meses y un factor de amortiguamiento de $r=0.4460$.</p>
 <p>Debido a su reducido módulo, esta componente conserva aproximadamente el 3.96 % de su amplitud inicial después de cuatro meses, lo que indica una dinámica oscilatoria de corta persistencia.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9527,10 +9530,10 @@ Periodo estimado: 0.3355 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Aunque la mayoría de las autocorrelaciones residuales se encuentran dentro de las bandas de referencia, se observan desviaciones significativas en los rezagos 9, 14, 15, 19, 24 y 28, tanto en la ACF como en la PACF.</p>
 <p>Estos resultados sugieren que el modelo AR(4) podría ser insuficiente para capturar toda la estructura de dependencia temporal del SOI. Esta hipótesis se evaluará mediante las pruebas de Box-Pierce y Ljung-Box.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9644,10 +9647,10 @@ Periodo estimado: 0.3355 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Las pruebas de Ljung-Box y Box-Pierce rechazan la hipótesis nula de ausencia conjunta de autocorrelación residual a partir de los 15 rezagos evaluados, con valores $p&lt;0.001$.</p>
 <p>Estos resultados respaldan el diagnóstico gráfico anterior y evidencian que el modelo AR(4) resulta insuficiente para capturar la estructura de dependencia temporal del SOI. Por ello, se explorarán modelos autorregresivos de orden superior mediante criterios de información.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9769,10 +9772,10 @@ Periodo estimado: 0.3355 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los pronósticos del modelo AR(4) convergen rápidamente hacia la media de equilibrio estimada, $\widehat{\mu}_X\approx-0.03$, mientras que los intervalos de predicción se amplían hasta alcanzar una amplitud prácticamente constante.</p>
 <p>Aunque la mayoría de las observaciones se encuentran dentro de los intervalos de predicción del 95 %, el modelo presenta dificultades para anticipar las fluctuaciones del SOI a largo plazo, particularmente las anomalías negativas registradas durante 2026.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9962,11 +9965,11 @@ Periodo estimado: 0.3355 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La validación cruzada temporal, realizada mediante 40 ventanas de pronóstico a un mes, muestra que el modelo AR(4) reproduce parcialmente la dinámica del SOI, aunque presenta dificultades para anticipar cambios abruptos.</p>
 <p>El modelo obtiene un MAE de 0.6374 y un RMSE de 0.8190. Por su parte, el MASE de 0.8103 y el RMSSE de 0.8046 indican errores inferiores a los valores de referencia del método ingenuo calculados sobre el conjunto de entrenamiento.</p>
 <p>La presencia de observaciones iguales a cero impide calcular adecuadamente el MPE y el MAPE, por lo que se priorizan las métricas absolutas y escaladas.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10107,10 +10110,10 @@ Periodo estimado: 0.3355 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los intervalos de predicción presentan una cobertura empírica (PICP) del 92.5 %, ligeramente superior al nivel nominal del 90 %, con una amplitud promedio (MPIW) de 2.8893 unidades del SOI.</p>
 <p>De las 40 observaciones evaluadas, únicamente tres se encuentran fuera de los intervalos de predicción, todas por debajo del límite inferior, lo que sugiere dificultades para anticipar descensos pronunciados del índice.</p>
+</div>
 </div>
 </div>
 </div>

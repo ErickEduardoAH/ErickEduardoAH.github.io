@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7834,7 +7834,7 @@ a.anchor-link {
 <p>Una de las formas más sencillas de incorporar una estructura de dependencia temporal en un proceso estocástico consiste en expresar el valor de una variable aleatoria en el instante actual como una combinación lineal de sus valores pasados y una innovación aleatoria.</p>
 <p>Esta idea da origen a los denominados procesos autorregresivos (<em>Autoregressive Processes</em>), ampliamente utilizados en el análisis y pronóstico de series de tiempo.</p>
 <p>En particular, cuando la dependencia se establece únicamente respecto a la observación inmediatamente anterior, se obtiene un proceso autorregresivo de primer orden, denotado por AR(1).</p>
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;
             margin: 15px 0;
@@ -7844,7 +7844,6 @@ a.anchor-link {
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Proceso autorregresivo de primer orden
 </h3>
@@ -7862,6 +7861,7 @@ $$</p>
 <li>$\varepsilon_t$ es la innovación aleatoria en el instante $t$.</li>
 </ul>
 <p>El parámetro $\phi$ determina la intensidad y el sentido de la dependencia lineal del proceso respecto a su valor inmediatamente anterior.</p>
+</div>
 <p>En particular, cuando $\phi_0 =0$, se obtiene la expresión</p>
 <p>$$
 X_t=\phi_1 X_{t-1}+\varepsilon_t.
@@ -7884,10 +7884,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Influencia del parámetro autorregresivo en el comportamiento de un proceso AR(1)
+<p><strong></strong>Ejemplo: Influencia del parámetro autorregresivo en el comportamiento de un proceso AR(1)</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos un proceso autorregresivo de primer orden definido por</p>
 <p>$$
 X_t=\phi_1X_{t-1}+\varepsilon_t,
@@ -7900,6 +7899,8 @@ $$</p>
 <p>En todos los casos se utilizará la misma secuencia de innovaciones aleatorias, con la finalidad de aislar el efecto del parámetro autorregresivo y facilitar la comparación entre las trayectorias obtenidas.</p>
 <p>Mediante este experimento se busca identificar cómo el signo de $\phi_1$ determina la dirección de la dependencia entre observaciones consecutivas y cómo su magnitud influye en la persistencia de las perturbaciones, la variabilidad del proceso y la velocidad de reversión a la media.</p>
 <p>Obsérvese que todos los valores seleccionados satisfacen la condición de estabilidad $|\phi_1|&lt;1$.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8158,7 +8159,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8168,7 +8169,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Las realizaciones anteriores permiten observar la influencia que ejerce el parámetro autorregresivo $\phi$ sobre el comportamiento temporal de un proceso AR(1).</p>
 <ul>
 <li>Para $\phi=0.9$, se observa una marcada persistencia temporal. Las observaciones consecutivas tienden a presentar valores similares, generando periodos relativamente prolongados durante los cuales el proceso permanece por encima o por debajo de su esperanza.</li>
@@ -8181,6 +8181,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8188,10 +8189,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Procesos autorregresivos explosivos de primer orden
+<p><strong></strong>Ejemplo: Procesos autorregresivos explosivos de primer orden</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos un proceso autorregresivo de primer orden definido por</p>
 <p>$$
 X_t=\phi_1X_{t-1}+\varepsilon_t,
@@ -8212,6 +8212,8 @@ $$</p>
 <li><strong>Para $\phi_1=-1.1$</strong>, se espera observar un comportamiento explosivo de carácter oscilatorio, caracterizado por una alternancia de signo entre observaciones consecutivas y una amplitud creciente.</li>
 </ul>
 <p>Mediante este experimento se busca ilustrar la importancia de la condición de estabilidad $|\phi_1|&lt;1$ y las consecuencias de su incumplimiento sobre la dinámica temporal del proceso.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8287,7 +8289,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8297,7 +8299,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Las realizaciones anteriores permiten observar el comportamiento de los procesos autorregresivos de primer orden cuando el valor absoluto del parámetro autorregresivo es superior a la unidad.</p>
 <p>Para $\phi=1.1$, se observa un comportamiento explosivo caracterizado por un crecimiento aproximadamente exponencial de la magnitud de las observaciones. En esta realización particular, el proceso diverge hacia valores positivos, aunque dependiendo de las innovaciones aleatorias también podría divergir hacia valores negativos.</p>
 <p>Por otra parte, cuando $\phi=-1.1$, el proceso presenta un comportamiento explosivo oscilatorio, caracterizado por una alternancia de signo entre observaciones consecutivas y un crecimiento progresivo de la amplitud de las oscilaciones.</p>
@@ -8317,6 +8318,7 @@ $$</p>
 \operatorname{Var}(X_t)=\infty.
 $$</p>
 <p>Por consiguiente, ambos procesos presentan un comportamiento no estacionario y explosivo, independientemente del signo del parámetro autorregresivo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8377,10 +8379,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Reversión a la media de un proceso autorregresivo estacionario
+<p><strong></strong>Ejemplo: Reversión a la media de un proceso autorregresivo estacionario</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos un proceso autorregresivo de primer orden definido por</p>
 <p>$$
 X_t=1+0.75X_{t-1}+\varepsilon_t,
@@ -8393,6 +8394,8 @@ $$</p>
 <p>$$
 \sigma_X=\frac{\sigma_\varepsilon}{\sqrt{1-\phi_1^2}}\approx1.5119.
 $$</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8513,13 +8516,12 @@ Desviación estándar             1.5119       1.4869
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
             color: #333333;
             text-align: justify;">
-</div>
 <p>Una manera intuitiva de comprender el comportamiento de este proceso estacionario consiste en imaginar una <strong>caja invisible, sin fronteras claramente definidas</strong>, dentro de la cual la trayectoria permanece la mayor parte del tiempo. El centro de esta caja está determinado por la media del proceso, mientras que su amplitud está relacionada con su desviación estándar.</p>
 <p>Aunque las perturbaciones aleatorias pueden provocar que el proceso abandone temporalmente esta región, su estructura autorregresiva favorece el retorno hacia las proximidades de su media de equilibrio. Esta propiedad se conoce como <strong>reversión a la media</strong> (<em>mean reversion</em>).</p>
 <p>Matemáticamente, este comportamiento puede explicarse mediante la esperanza condicional del proceso,</p>
@@ -8545,6 +8547,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8552,10 +8555,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Reversión a la media bajo una condición inicial extrema
+<p><strong></strong>Ejemplo: Reversión a la media bajo una condición inicial extrema</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Retomemos el proceso autorregresivo del ejemplo anterior,</p>
 <p>$$
 X_t=1+0.75X_{t-1}+\varepsilon_t,
@@ -8563,6 +8565,8 @@ X_t=1+0.75X_{t-1}+\varepsilon_t,
 $$</p>
 <p>En esta ocasión, estableceremos deliberadamente una condición inicial $X_0=15$, situada a más de siete desviaciones estándar de la media de equilibrio del proceso, $\mu_X=4$.</p>
 <p>Retomando la analogía de la caja invisible, ¿qué sucedería si colocáramos al proceso considerablemente fuera de ella desde el instante inicial? ¿Permanecería alejado de su media o su propia dinámica lo conduciría nuevamente hacia el interior de esta región?</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8681,13 +8685,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
             color: #333333;
             text-align: justify;">
-</div>
 <p>En este experimento se estableció deliberadamente una condición inicial $X_0=15$, considerablemente alejada de la media de equilibrio del proceso, $\mu_X=4$, con el propósito de observar el fenómeno de <strong>reversión a la media</strong> (<em>mean reversion</em>).</p>
 <p>Durante las primeras observaciones se aprecia cómo el proceso desciende progresivamente hacia las proximidades de su media de equilibrio. La línea roja discontinua representa la evolución de la esperanza condicional del proceso, dada por</p>
 <p>$$
@@ -8704,6 +8707,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8711,16 +8715,17 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Funciones de autocorrelación simple y parcial de un proceso AR(1)
+<p><strong></strong>Ejemplo: Funciones de autocorrelación simple y parcial de un proceso AR(1)</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos un proceso autorregresivo de primer orden definido por</p>
 <p>$$
 X_t=0.7+0.99X_{t-1}+\varepsilon_t,
 \qquad \varepsilon_t\overset{\text{iid}}{\sim}\mathcal{N}(0,1).
 $$</p>
 <p>En este experimento se simulará una trayectoria de 1,000 observaciones, considerando un periodo de calentamiento (<em>burn-in</em>) de 200 observaciones, con el propósito de estudiar la estructura de dependencia temporal de un proceso autorregresivo cuyo parámetro se encuentra próximo a la unidad.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8976,13 +8981,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Los diagramas de dispersión muestran la relación existente entre las observaciones del proceso $X_t$ y sus primeros cuatro rezagos.</p>
 <p>Para el primer rezago se aprecia una fuerte relación lineal positiva, caracterizada por una nube de puntos altamente concentrada alrededor de una recta. Conforme aumenta el rezago, la dispersión de los puntos se incrementa progresivamente, evidenciando una disminución en la intensidad de la dependencia lineal.</p>
 <p>Este comportamiento es consistente con la función de autocorrelación teórica de un proceso AR(1) estacionario,</p>
@@ -8995,6 +8999,7 @@ $$</p>
 X_{t-4}\longrightarrow X_{t-3}\longrightarrow X_{t-2}\longrightarrow X_{t-1}\longrightarrow X_t
 $$</p>
 <p>Esta observación motiva el estudio de la <strong>función de autocorrelación parcial</strong>, que permite determinar qué parte de la dependencia lineal entre dos observaciones permanece una vez eliminado el efecto lineal de las observaciones intermedias.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9070,19 +9075,19 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Aunque un proceso AR(1) presenta autocorrelaciones simples potencialmente distintas de cero para cualquier rezago, toda su dependencia lineal con el pasado puede explicarse a través de la observación inmediatamente anterior.</p>
 <p>Una vez considerado el efecto de $X_{t-1}$, incorporar observaciones anteriores como $X_{t-2},X_{t-3},\ldots$ no proporciona información adicional para mejorar la predicción lineal de $X_t$.</p>
 <p>Esta propiedad constituye una de las herramientas fundamentales para la identificación del orden de los modelos autorregresivos. En general, para un proceso AR($p$) estacionario y causal de orden exacto $p$, la función de autocorrelación parcial se trunca después del rezago $p$.</p>
 <p>$$
 \boxed{\phi_{kk}=0,\qquad k&gt;p.}
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -9171,7 +9176,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9181,10 +9186,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>En ambas representaciones se destacarán en color naranja aquellas autocorrelaciones muestrales correspondientes a rezagos positivos que excedan los límites de referencia, proporcionando evidencia estadística contra la hipótesis de autocorrelación nula bajo los supuestos correspondientes.</p>
 <p>Es importante considerar que estas bandas tienen una cobertura puntual del 95 %. Por lo tanto, al analizar simultáneamente numerosos rezagos, es posible encontrar algunas autocorrelaciones fuera de las bandas por efecto del azar.</p>
 <p>En este experimento se compararán las funciones de autocorrelación simple y parcial, tanto poblacionales como muestrales, considerando los primeros 30 rezagos, con el propósito de identificar los patrones de dependencia temporal que permiten reconocer la estructura y el orden de un modelo autorregresivo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9196,10 +9201,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Estructura de autocorrelación de un proceso AR(1) con parámetro autorregresivo negativo
+<p><strong></strong>Ejemplo: Estructura de autocorrelación de un proceso AR(1) con parámetro autorregresivo negativo</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos un proceso autorregresivo de primer orden definido por</p>
 <p>$$
 X_t=0.7-0.98X_{t-1}+\varepsilon_t,
@@ -9225,6 +9229,8 @@ $$</p>
 $$</p>
 <p>A través de los diagramas de dispersión y de las funciones de autocorrelación simple y parcial, tanto poblacionales como muestrales, se estudiará la alternancia en el signo de las correlaciones y la persistencia de la dependencia temporal.</p>
 <p>Finalmente, se compararán los resultados con los obtenidos en el ejemplo anterior, con el objetivo de identificar qué propiedades de la estructura de autocorrelación dependen del signo del parámetro autorregresivo y cuáles dependen exclusivamente de su magnitud.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9349,13 +9355,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Los diagramas de dispersión permiten apreciar una característica particularmente interesante de los procesos autorregresivos con parámetro negativo: la alternancia en la dirección de la dependencia lineal conforme aumenta el rezago.</p>
 <p>Para los rezagos impares, $k=1$ y $k=3$, se observa una relación lineal negativa, mientras que para los rezagos pares, $k=2$ y $k=4$, la relación es positiva. Este comportamiento puede explicarse directamente a partir de los valores teóricos de la función de autocorrelación simple.</p>
 <p>$$
@@ -9372,6 +9377,7 @@ $$</p>
 \left|(-0.98)^k\right|=\left|(0.98)^k\right|.
 $$</p>
 <p>Esto permite distinguir dos propiedades fundamentales del parámetro autorregresivo: <strong>su signo determina la dirección de la dependencia lineal entre observaciones consecutivas, mientras que su magnitud determina la persistencia de dicha dependencia a lo largo del tiempo.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9423,13 +9429,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La función de autocorrelación poblacional presenta un comportamiento oscilatorio amortiguado, caracterizado por la alternancia de valores positivos y negativos cuya magnitud decrece geométricamente conforme aumenta el rezago.</p>
 <p>Debido a la proximidad de $|\phi_1|$ a la unidad, las autocorrelaciones presentan un decaimiento lento. Incluso para observaciones separadas por 40 periodos, la correlación lineal continúa siendo considerable,</p>
 <p>$$
@@ -9443,6 +9448,7 @@ $$</p>
 <p>Esto significa que conocer el valor de $X_{t-1}$ proporciona toda la información del pasado necesaria para construir el mejor predictor lineal de $X_t$.</p>
 <p>Al comparar estos resultados con los obtenidos para $\phi_1=0.98$, se observa que el cambio de signo del parámetro modifica el comportamiento de la función de autocorrelación simple, pero conserva la propiedad de truncamiento de la función de autocorrelación parcial después del primer rezago.</p>
 <p><strong>Es precisamente esta propiedad de truncamiento la que permite identificar el orden autorregresivo del proceso, independientemente del signo y de la magnitud de su parámetro.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9496,13 +9502,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La función de autocorrelación muestral reproduce el comportamiento oscilatorio amortiguado observado en su contraparte poblacional. Las autocorrelaciones alternan de signo y presentan un decaimiento gradual en su magnitud, evidenciando la elevada persistencia del proceso.</p>
 <p>Obsérvese que las 30 autocorrelaciones estimadas para los rezagos positivos exceden los límites de las bandas de Bartlett, incluso cuando la amplitud de estas aumenta progresivamente conforme se incrementa el rezago.</p>
 <p>Por su parte, la función de autocorrelación parcial muestral presenta un valor negativo de gran magnitud en el primer rezago, cercano al valor teórico del parámetro autorregresivo, $\phi_1=-0.98$. A partir del segundo rezago, las estimaciones fluctúan alrededor de cero y permanecen, en su mayoría, dentro de las bandas de referencia.</p>
@@ -9514,6 +9519,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9521,10 +9527,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Análisis de la estructura de autocorrelación del precio del petróleo Brent
+<p><strong></strong>Ejemplo: Análisis de la estructura de autocorrelación del precio del petróleo Brent</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Hasta este momento hemos estudiado las propiedades de los procesos autorregresivos mediante simulaciones en las que conocemos de antemano el mecanismo generador de los datos y los parámetros que gobiernan su comportamiento. Sin embargo, cuando trabajamos con fenómenos reales, generalmente disponemos únicamente de una realización del proceso estocástico subyacente.</p>
 <p>En este ejemplo utilizaremos la serie histórica de precios del petróleo Brent con el propósito de investigar su estructura de dependencia temporal y explorar la posibilidad de representar su comportamiento mediante un proceso autorregresivo de primer orden.</p>
 <p>Para ello, consideremos inicialmente el siguiente modelo,</p>
@@ -9534,6 +9539,8 @@ $$</p>
 <p>donde $X_t$ representa el precio del petróleo Brent en el instante $t$ y $\varepsilon_t$ constituye un proceso de ruido blanco con media cero y varianza constante.</p>
 <p>A partir de las observaciones disponibles, estimaremos las funciones de autocorrelación simple (ACF) y parcial (PACF) para los primeros 30 rezagos y compararemos su comportamiento con los patrones teóricos estudiados en los ejemplos anteriores.</p>
 <p>El objetivo de este ejercicio es investigar si la estructura de dependencia temporal observada resulta compatible con la de un proceso AR(1), identificar la dirección y persistencia de dicha dependencia y explorar la posible existencia de un mecanismo de reversión a la media.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9607,15 +9614,15 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Al observar la evolución histórica del precio del petróleo Brent, se identifican periodos con distintos niveles de precios y cambios considerables en la magnitud de sus fluctuaciones.</p>
 <p>Para fines didácticos, restringiremos nuestro análisis al periodo comprendido entre enero de 2023 y diciembre de 2024, durante el cual se aprecia una mayor estabilidad relativa tanto en el nivel como en la dispersión de las observaciones.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9669,15 +9676,15 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La ACF del conjunto de entrenamiento presenta un decaimiento gradual de apariencia geométrica, mientras que la PACF muestra un valor cercano a $0.96$ en el primer rezago y estimaciones próximas a cero en los rezagos posteriores, salvo dos ligeras excedencias en $k=25$ y $k=27$.</p>
 <p>Este comportamiento es compatible con un proceso AR(1) de parámetro positivo. Antes de estimar sus parámetros, evaluaremos la posible presencia de una raíz unitaria mediante la prueba de Dickey-Fuller aumentada.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9748,15 +9755,15 @@ Observaciones                             464
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La prueba de Dickey-Fuller aumentada arroja un estadístico de $-2.860665$ y un valor $p=0.050117$, ligeramente superior al nivel de significancia del 5 %.</p>
 <p>Por tanto, no se rechaza la hipótesis nula de raíz unitaria al 5 %, aunque sí al 10 %. Este resultado proporciona evidencia débil en favor de la estacionariedad del proceso.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9872,13 +9879,12 @@ Observaciones                             464
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>El modelo autorregresivo estimado para el precio del petróleo Brent está dado por</p>
 <p>$$
 \boxed{X_t=2.9551+0.9638X_{t-1}+\varepsilon_t.}
@@ -9889,6 +9895,7 @@ z=1.0376,\qquad\lambda=0.9638.
 $$</p>
 <p>Puesto que $|\lambda|&lt;1$, el modelo estimado satisface la condición de estabilidad, aunque la prueba ADF no permite descartar la presencia de una raíz unitaria al 5 %.</p>
 <p>La vida media estimada de una perturbación es de 18.79 periodos, lo que indica que se requieren aproximadamente 19 días de cotización para que su efecto esperado se reduzca a la mitad.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10075,16 +10082,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Los residuos del modelo AR(1) fluctúan alrededor de cero sin presentar una tendencia aparente. El histograma muestra una distribución aproximadamente simétrica, con una mayor concentración de observaciones alrededor de su media.</p>
 <p>Tanto en la ACF como en la PACF, únicamente el rezago $k=26$ excede ligeramente las bandas de referencia del 95 %, lo cual resulta compatible con la variabilidad muestral.</p>
 <p>Las pruebas de Box-Pierce y Ljung-Box arrojan valores $p$ superiores a 0.05 en todos los rezagos evaluados, por lo que no se rechaza la hipótesis de ausencia de autocorrelación residual. Estos resultados respaldan la adecuación del modelo AR(1) para capturar la dependencia lineal de la serie.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10348,17 +10355,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
-<pre><code>        </code></pre>
 <p>Los pronósticos fuera de muestra muestran el fenómeno de <strong>reversión a la media</strong> estudiado anteriormente. Conforme aumenta el horizonte de pronóstico, las estimaciones convergen progresivamente hacia la media de equilibrio del proceso, $\widehat{\mu}_X=81.58$ USD por barril.</p>
 <p>Asimismo, se observa un ensanchamiento gradual de los intervalos de predicción del 95 %, como consecuencia del incremento de la incertidumbre asociada con los pronósticos de mayor horizonte.</p>
 <p>Aunque los valores observados durante el periodo de prueba permanecen dentro de los intervalos de predicción, el modelo tiende a sobreestimar el precio del petróleo conforme aumenta el horizonte de pronóstico.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10608,17 +10614,17 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La tabla presenta las primeras diez iteraciones de la validación cruzada temporal mediante una ventana expansiva, con un horizonte de pronóstico $h=1$ y un desplazamiento de una observación entre ventanas.</p>
 <p>En cada iteración se incorpora la última observación disponible al conjunto de entrenamiento y se reestiman los parámetros del modelo para generar el pronóstico del siguiente día de cotización.</p>
 <p>Obsérvese que el coeficiente autorregresivo estimado permanece relativamente estable alrededor de $\widehat{\phi}_1=0.96$, mientras que los errores de pronóstico presentan valores tanto positivos como negativos.</p>
 <p>Este procedimiento permite evaluar la capacidad predictiva del modelo bajo un esquema de actualización continua, reproduciendo las condiciones en las que se generarían pronósticos en la práctica.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10712,16 +10718,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Los pronósticos a un paso del modelo AR(1) siguen de cerca la evolución del precio del petróleo Brent, aunque presentan cierto retraso ante cambios abruptos en la dirección de la serie.</p>
 <p>En comparación con los pronósticos generados desde un único origen, la validación cruzada temporal permite incorporar continuamente las nuevas observaciones y actualizar los parámetros del modelo.</p>
 <p>Este comportamiento evidencia la importancia del horizonte de pronóstico y de la disponibilidad de información reciente en procesos con elevada persistencia temporal.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10806,17 +10812,17 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Durante la validación cruzada, el modelo AR(1) presentó un error medio absoluto de 0.7766 USD por barril y una raíz del error cuadrático medio de 0.9866 USD por barril.</p>
 <p>El MAPE indica que los pronósticos se desviaron, en términos absolutos, un 1.05 % en promedio respecto a los precios observados. Por su parte, el error medio de $-0.2388$ USD por barril sugiere una ligera tendencia a sobreestimar los precios.</p>
 <p>Asimismo, el MASE de 0.6364 indica que el error absoluto medio representa aproximadamente el 63.64 % del error absoluto medio del método ingenuo calculado sobre el conjunto de entrenamiento.</p>
 <p>En conjunto, estas métricas permiten cuantificar la precisión de los pronósticos a un día de cotización durante el periodo analizado.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10990,16 +10996,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Durante la validación cruzada, 38 de las 40 observaciones se encontraron dentro de los intervalos de predicción construidos con un nivel nominal del 80 %, obteniendo una cobertura empírica (PICP) del 95 % y una amplitud promedio (MPIW) de aproximadamente 4 USD por barril.</p>
 <p>Las dos observaciones identificadas en color rojo se encuentran por debajo del límite inferior, indicando que el modelo sobreestimó el precio del petróleo en ambas ocasiones.</p>
 <p>Aunque la cobertura empírica supera el nivel nominal, una evaluación más extensa permitiría determinar si los intervalos son sistemáticamente conservadores.</p>
+</div>
 </div>
 </div>
 </div>

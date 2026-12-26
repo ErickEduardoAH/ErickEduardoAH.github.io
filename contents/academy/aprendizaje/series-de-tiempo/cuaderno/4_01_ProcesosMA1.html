@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7825,13 +7825,12 @@ a.anchor-link {
 <p>En los procesos autorregresivos, el valor actual de la serie depende linealmente de sus propias observaciones pasadas. Debido a esta naturaleza recursiva, el efecto de una innovación se propaga indefinidamente, aunque con intensidad decreciente cuando el proceso es estacionario.</p>
 <p>Surge entonces una pregunta natural: ¿cómo podemos representar un fenómeno en el que las perturbaciones aleatorias tienen un efecto transitorio, que desaparece por completo después de un número finito de periodos?</p>
 <p>Esta idea da origen a los denominados procesos de medias móviles (<em>Moving Average Processes</em>), en los cuales el valor actual de la serie se expresa como una combinación lineal de la innovación presente y de innovaciones pasadas. En particular, cuando interviene únicamente la innovación inmediatamente anterior, se obtiene un proceso de medias móviles de primer orden, denotado por MA(1).</p>
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Proceso de medias móviles de primer orden</h3>
 <p>Sea $\{\varepsilon_t\}$ un proceso de ruido blanco con media cero y varianza constante $\sigma_\varepsilon^2$.</p>
 <p>Se dice que el proceso estocástico $\{X_t\}$ es un proceso de medias móviles de primer orden, MA(1), si satisface la ecuación</p>
@@ -7846,6 +7845,7 @@ $$</p>
 <li>$\theta_1\in\mathbb{R}$ es el parámetro de medias móviles, con $\theta_1\neq 0$.</li>
 <li>$\varepsilon_t$ es la innovación aleatoria en el instante $t$.</li>
 </ul>
+</div>
 <p>Obsérvese que la innovación $\varepsilon_t$ interviene únicamente en $X_t$ y en $X_{t+1}$. A partir del segundo periodo, su efecto desaparece por completo. <strong>Un proceso MA(1) posee, por lo tanto, una memoria de exactamente un periodo.</strong></p>
 <h3 id="Representaci%C3%B3n-mediante-el-operador-de-rezago">Representación mediante el operador de rezago<a class="anchor-link" href="#Representaci%C3%B3n-mediante-el-operador-de-rezago">¶</a></h3><p>Utilizando el operador de rezago $B$, definido por $B^j\varepsilon_t=\varepsilon_{t-j}$, podemos expresar el modelo como</p>
 <p>$$
@@ -8064,8 +8064,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple poblacional se trunca después del primer rezago, con</p>
 <p>$$
 \rho_1=\frac{\theta_1}{1+\theta_1^2}=\frac{-0.95}{1+(-0.95)^2}\approx-0.4993,
@@ -8076,6 +8075,7 @@ $$</p>
 \phi_{kk}=-\frac{(-\theta_1)^k(1-\theta_1^2)}{1-\theta_1^{2(k+1)}},\qquad k\geq 1.
 $$</p>
 <p>La lentitud de este decaimiento se debe a que $|\theta_1|=0.95$ es cercano a la unidad, es decir, el proceso se encuentra próximo a la frontera de invertibilidad.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8129,11 +8129,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple muestral reproduce el comportamiento de su contraparte poblacional: presenta un valor negativo de gran magnitud en el primer rezago, $\widehat{\rho}(1)\approx-0.48$, y se trunca a partir del segundo. Obsérvese que el rezago $k=21$ excede ligeramente las bandas de Bartlett, lo cual es atribuible al azar al analizar simultáneamente 30 rezagos con una cobertura puntual del 95 %.</p>
 <p>Por su parte, la función de autocorrelación parcial muestral decae gradualmente, con valores negativos que exceden las bandas de referencia en los primeros nueve rezagos.</p>
 <p><strong>Es precisamente este patrón, truncamiento de la ACF y decaimiento gradual de la PACF, el que permite identificar un proceso MA(1).</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8175,10 +8175,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Dualidad MA(1) y AR(inf) en el ajuste de una trayectoria simulada
+<p><strong></strong>Ejemplo: Dualidad MA(1) y AR(inf) en el ajuste de una trayectoria simulada</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Retomemos la trayectoria de 1,000 observaciones simulada en el ejemplo anterior a partir del proceso</p>
 <p>$$
 X_t=1+\varepsilon_t-0.95\varepsilon_{t-1},
@@ -8192,6 +8191,8 @@ $$</p>
 </ul>
 <p>Debido a la dualidad entre ambas representaciones, se espera que los dos modelos describan adecuadamente la dinámica de la serie y presenten parámetros estadísticamente significativos, a pesar de tener estructuras distintas.</p>
 <p>Surge entonces una pregunta natural: si ambos ajustes resultan razonables, ¿cuál de los dos modelos debemos elegir?</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8287,8 +8288,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo MA(1) estimado por máxima verosimilitud está dado por</p>
 <p>$$
 \boxed{
@@ -8298,6 +8298,7 @@ $$</p>
 <p>Las estimaciones resultan muy cercanas a los parámetros utilizados en la simulación, y los tres intervalos de confianza del 95 % contienen el valor verdadero. Además, puesto que $|\widehat{\theta}_1|=0.9536&lt;1$, el modelo estimado es invertible.</p>
 <p>Respecto a los residuos, la prueba de Ljung-Box no proporciona evidencia de autocorrelación en el primer rezago ($p=0.39$), mientras que la prueba de Jarque-Bera no rechaza la hipótesis de normalidad ($p=0.13$). Asimismo, no se encuentra evidencia de heterocedasticidad ($p=0.24$).</p>
 <p><strong>Estos resultados son consistentes con el proceso generador de los datos: un MA(1) con innovaciones gaussianas de varianza constante.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8421,13 +8422,13 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los resultados anteriores ilustran la <strong>dualidad entre los procesos autorregresivos y de medias móviles</strong>. Puesto que el proceso MA(1) es invertible, admite la representación autorregresiva de orden infinito</p>
 <p>$$
 X_t-\mu=-\sum_{j=1}^{\infty}(-\theta_1)^j(X_{t-j}-\mu)+\varepsilon_t,
 $$</p>
 <p>de la cual el modelo AR(10) constituye una aproximación finita. Obsérvese que sus coeficientes estimados son todos negativos y decrecen en magnitud conforme aumenta el rezago, tal como sugiere esta representación. Su decaimiento es más rápido que el de los coeficientes teóricos $-(0.95)^j$ debido al truncamiento en el décimo rezago.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8440,13 +8441,12 @@ $$</p>
 <h3 style="color:#1F4E79;">Criterios de información para la selección de modelos</h3>
 <p>Hemos ajustado dos modelos a la misma trayectoria: un MA(1) y un AR(10). Ambos describen una dinámica similar, por lo que surge una pregunta natural: ¿cuál de los dos debemos elegir?</p>
 <p>Una primera idea consistiría en seleccionar el modelo con mayor verosimilitud. Sin embargo, al agregar parámetros a un modelo, su verosimilitud maximizada nunca disminuye, incluso cuando estos solo capturan ruido. Es necesario, por lo tanto, equilibrar la <strong>bondad de ajuste</strong> con la <strong>complejidad del modelo</strong>.</p>
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Criterios de información AIC y BIC</h3>
 <p>Sea $\widehat{L}$ la verosimilitud maximizada de un modelo con $k$ parámetros estimados a partir de $n$ observaciones. El criterio de información de Akaike (<em>Akaike Information Criterion</em>) y el criterio de información bayesiano (<em>Bayesian Information Criterion</em>) se definen como</p>
 <p>$$
@@ -8464,6 +8464,7 @@ $$</p>
 <li>$-2\ln\widehat{L}$ mide la falta de ajuste del modelo.</li>
 <li>$2k$ y $k\ln n$ son las penalizaciones por complejidad.</li>
 </ul>
+</div>
 <p>En ambos casos, <strong>se prefiere el modelo con el menor valor del criterio</strong>. Obsérvese que la penalización del BIC es superior a la del AIC cuando $\ln n&gt;2$, es decir, para $n\geq 8$. En consecuencia, el BIC tiende a seleccionar modelos más parsimoniosos, mientras que el AIC suele favorecer modelos orientados al pronóstico, aunque con mayor riesgo de sobreparametrización.</p>
 <h3 id="Consideraciones-importantes">Consideraciones importantes<a class="anchor-link" href="#Consideraciones-importantes">¶</a></h3><ul>
 <li><strong>Los valores individuales carecen de interpretación.</strong> Únicamente resultan informativas las diferencias entre modelos.</li>
@@ -8483,16 +8484,17 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Selección entre los modelos MA(1) y AR(10) mediante el AIC y el BIC
+<p><strong></strong>Ejemplo: Selección entre los modelos MA(1) y AR(10) mediante el AIC y el BIC</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Retomemos los modelos MA(1) y AR(10) ajustados a la misma trayectoria de $n=1{,}000$ observaciones. Puesto que ambos describen una dinámica similar, utilizaremos los criterios de información para determinar cuál de ellos logra el mejor equilibrio entre ajuste y complejidad.</p>
 <ul>
 <li>El modelo <strong>MA(1)</strong> tiene $k=3$ parámetros: $\mu$, $\theta_1$ y $\sigma_\varepsilon^2$.</li>
 <li>El modelo <strong>AR(10)</strong> tiene $k=12$ parámetros: $\mu$, $\phi_1,\ldots,\phi_{10}$ y $\sigma_\varepsilon^2$.</li>
 </ul>
 <p>Para cada modelo se compararán la log-verosimilitud, el AIC y el BIC, y se elegirá aquel con el menor valor de los criterios. Como regla práctica, una diferencia menor a 2 unidades indica que los modelos son prácticamente equivalentes, mientras que una superior a 10 constituye evidencia muy fuerte en favor del modelo con menor valor.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8575,11 +8577,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Ambos criterios favorecen al modelo MA(1), con una diferencia de 54.24 unidades en el AIC y de 98.41 en el BIC, muy superiores a las 10 unidades que suelen considerarse evidencia muy fuerte. La diferencia es mayor en el BIC debido a que este penaliza con más severidad los nueve parámetros adicionales del AR(10).</p>
 <p>Resulta interesante observar que el MA(1) presenta incluso una mayor log-verosimilitud, a pesar de emplear únicamente 3 parámetros frente a los 12 del AR(10). Esto es posible porque los modelos no están anidados: el AR(10) es solo una aproximación finita de la representación AR($\infty$) del proceso.</p>
 <p><strong>Aunque la dualidad permite describir la misma dinámica mediante ambas estructuras, el modelo MA(1) lo hace con un mejor ajuste y de manera más parsimoniosa.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8621,10 +8623,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Dualidad AR(1) y MA(inf) en el ajuste de una trayectoria simulada
+<p><strong></strong>Ejemplo: Dualidad AR(1) y MA(inf) en el ajuste de una trayectoria simulada</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos un proceso autorregresivo de primer orden definido por</p>
 <p>$$
 X_t=0.7+0.98X_{t-1}+\varepsilon_t,
@@ -8635,6 +8636,8 @@ $$</p>
 <li>Un modelo <strong>AR(1)</strong>, que corresponde a la estructura del proceso generador de los datos.</li>
 <li>Un modelo <strong>MA(10)</strong>, como aproximación finita de su representación MA($\infty$).</li>
 </ul>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8790,12 +8793,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo AR(1) recupera adecuadamente los parámetros del proceso generador. Se estima $\widehat{\phi}_1=0.9746$, cercano al valor verdadero $\phi_1=0.98$, y una media $\widehat{\mu}_X=35.37$, próxima a la media teórica</p>
 <p>$$
 \mu_X=\frac{\phi_0}{1-\phi_1}=\frac{0.7}{1-0.98}=35.
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -8917,14 +8920,14 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Por su parte, los diez coeficientes del modelo MA(10) son estadísticamente significativos. ¿Significa esto que constituye una buena aproximación del proceso?</p>
 <p>Recordemos que un proceso AR(1) estacionario admite la representación MA($\infty$)</p>
 <p>$$
 X_t-\mu_X=\sum_{j=0}^{\infty}\phi_1^j\varepsilon_{t-j},
 $$</p>
 <p>cuyos coeficientes decrecen muy lentamente cuando $\phi_1=0.98$. En el décimo rezago aún se tiene $0.98^{10}\approx0.82$, y se requieren cerca de 228 rezagos para que el coeficiente sea inferior a 0.01. Al truncar la representación en $q=10$, el modelo omite una parte considerable de la memoria del proceso, lo cual se refleja en una mayor varianza residual, $\widehat{\sigma}_\varepsilon^2=1.2442$ frente a $1.0410$ del AR(1).</p>
+</div>
 </div>
 </div>
 </div>
@@ -9007,10 +9010,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los criterios de información confirman esta conclusión: el AR(1) presenta un AIC inferior en 196.09 unidades y un BIC inferior en 240.26, con nueve parámetros menos.</p>
 <p><strong>La significancia estadística de los parámetros no garantiza que un modelo sea adecuado. La dualidad asegura que existe una representación MA($\infty$), pero cuanto más persistente es el proceso, mayor es el orden necesario para aproximarla.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9115,11 +9118,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple muestral presenta un único valor que excede las bandas de Bartlett, correspondiente al primer rezago, con $\widehat{\rho}(1)\approx0.419$. A partir del segundo, las autocorrelaciones fluctúan alrededor de cero, lo que sugiere un truncamiento característico de un proceso MA(1). Obsérvese además que $|\widehat{\rho}(1)|&lt;0.5$, tal como exige este modelo.</p>
 <p>Por su parte, la función de autocorrelación parcial presenta valores significativos en los dos primeros rezagos, $0.419$ y $-0.263$, cuya alternancia de signo es consistente con un parámetro $\theta_1$ positivo. El rezago $k=21$ también excede las bandas, lo cual es atribuible al azar al analizar simultáneamente 30 rezagos.</p>
 <p><strong>Las funciones de autocorrelación sugieren, por lo tanto, dos modelos candidatos: un MA(1) y un AR(2). Ajustaremos ambos y los compararemos mediante los criterios de información.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9235,8 +9238,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo MA(1) ajustado al caudal anual del río Göta está dado por</p>
 <p>$$
 \boxed{
@@ -9252,6 +9254,7 @@ $$</p>
 <p>es prácticamente igual a la autocorrelación muestral, $\widehat{\rho}(1)\approx0.419$.</p>
 <p>Respecto a los residuos, no se encuentra evidencia de autocorrelación en el primer rezago ($p=0.87$), de falta de normalidad ($p=0.43$) ni de heterocedasticidad ($p=0.60$).</p>
 <p><strong>Los resultados sugieren que el caudal del río posee una memoria de un solo año, tal como describe un proceso MA(1).</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9368,8 +9371,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo AR(2) ajustado al caudal anual del río Göta está dado por</p>
 <p>$$
 \boxed{
@@ -9379,6 +9381,7 @@ $$</p>
 <p>Ambos parámetros autorregresivos son significativos ($p&lt;0.01$) y las raíces recíprocas tienen módulo $0.518&lt;1$, por lo que el modelo es estacionario.</p>
 <p>Obsérvese que sus coeficientes son muy cercanos a los primeros de la representación AR($\infty$) del MA(1) estimado, $\pi_1=0.548$ y $\pi_2=-0.300$.</p>
 <p><strong>La dualidad se manifiesta así en datos reales: dos modelos con estructuras distintas describen esencialmente la misma dinámica.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9461,11 +9464,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Ambos modelos presentan una log-verosimilitud casi idéntica, por lo que describen los datos igualmente bien. La diferencia radica en su complejidad: el AR(2) requiere un parámetro adicional.</p>
 <p>El AIC favorece al MA(1) por apenas 1.93 unidades, es decir, ambos modelos son prácticamente equivalentes bajo este criterio. El BIC, que penaliza con mayor severidad la complejidad, muestra una preferencia más clara por el MA(1), con una diferencia de 4.72 unidades.</p>
 <p><strong>Ante un ajuste equivalente, elegimos el modelo MA(1) por ser el más parsimonioso.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9572,8 +9575,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Al igual que los procesos AR(1) estacionarios, el modelo MA(1) presenta <strong>reversión a la media</strong>. Sin embargo, esta no ocurre de manera gradual, sino que se completa en un solo periodo,</p>
 <p>$$
 \widehat{X}_{T+h|T}=
@@ -9585,6 +9587,7 @@ $$</p>
 <p>La última innovación observada únicamente contribuye al pronóstico de 1927, que asciende a 618.94. A partir de 1928, el pronóstico coincide con la media estimada, $\widehat{\mu}\approx541.745$, y la amplitud del intervalo de predicción permanece constante.</p>
 <p>Obsérvese que 27 de las 30 observaciones de prueba se encuentran dentro del intervalo del 95 %. Las tres restantes, correspondientes a 1933, 1941 y 1947, se sitúan por debajo del límite inferior.</p>
 <p><strong>Un modelo MA(1) solo aporta información adicional a la media para el pronóstico de un periodo hacia adelante.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9696,11 +9699,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La validación cruzada temporal, realizada mediante 30 ventanas de pronóstico a un año, muestra que el modelo MA(1) reproduce parcialmente la dinámica del caudal, con un RMSE de 90.09 y un MAE de 73.71.</p>
 <p>Obsérvese que los pronósticos presentan una menor variabilidad que las observaciones y no logran anticipar las caídas pronunciadas de 1933, 1941 y 1947. Esto se debe a que el modelo solo dispone de la innovación del año anterior, $\widehat{X}_{t|t-1}=\widehat{\mu}+\widehat{\theta}_1\widehat{\varepsilon}_{t-1}$.</p>
 <p><strong>Un MASE de 0.907, inferior a la unidad, indica que el error absoluto medio del modelo es menor que el error medio del pronóstico ingenuo a un paso en la muestra de entrenamiento.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9785,10 +9788,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>En promedio, los pronósticos a un año del modelo MA(1) se desvían 73.71 unidades del caudal observado (MAE), lo que equivale a un error porcentual absoluto medio de 16.41 % (MAPE). El RMSE, de 90.09, es superior al MAE debido a que penaliza con mayor severidad los errores grandes, como los de 1933, 1941 y 1947.</p>
 <p>El error medio negativo ($\operatorname{ME}=-21.23$) indica que el modelo tiende a sobreestimar el caudal durante el periodo de prueba. Este resultado es consistente con que el caudal promedio de dicho periodo fue inferior al de entrenamiento.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9929,12 +9932,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los intervalos de predicción presentan una cobertura empírica (PICP) del 86.67 %, ligeramente inferior al nivel nominal del 90 %, con una amplitud promedio (MPIW) de 271.06 unidades.</p>
 <p>De las 30 observaciones de prueba, 26 se encuentran dentro del intervalo y 4 fuera de él. Puesto que con un nivel del 90 % se esperarían en promedio 3 observaciones fuera, la diferencia es de una sola observación y resulta compatible con la variabilidad muestral.</p>
 <p>Obsérvese, sin embargo, que las cuatro excepciones, correspondientes a 1933, 1941, 1947 y 1955, se sitúan por debajo del límite inferior. Este patrón es consistente con el error medio negativo observado anteriormente: el modelo tiende a sobreestimar el caudal durante el periodo de prueba.</p>
 <p><strong>La cobertura de los intervalos es adecuada, aunque su amplitud refleja la considerable incertidumbre que persiste al pronosticar el caudal con la memoria de un solo año.</strong></p>
+</div>
 </div>
 </div>
 </div>

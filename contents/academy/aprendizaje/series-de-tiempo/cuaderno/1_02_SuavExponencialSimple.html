@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7968,13 +7968,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial simple de los precios del petróleo Brent
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial simple de los precios del petróleo Brent</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>En este ejemplo se utilizará la serie histórica de precios diarios del petróleo Brent para implementar el método de suavizamiento exponencial simple y analizar el efecto de distintos valores del parámetro $\alpha$ sobre el comportamiento de la serie suavizada.</p>
 <p>Asimismo, se estudiará la influencia de este parámetro en la capacidad del método para adaptarse a los cambios en el nivel de la serie y generar pronósticos.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8418,7 +8418,7 @@ memory usage: 11.4 KB
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8428,10 +8428,10 @@ memory usage: 11.4 KB
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>El suavizamiento exponencial simple permite reducir las fluctuaciones de corto plazo y apreciar con mayor claridad la evolución del nivel de la serie. El grado de suavizamiento depende del valor del parámetro $\alpha$. Los valores pequeños producen una serie más suave, mientras que los valores cercanos a uno permiten responder con mayor rapidez a los cambios recientes.</p>
 <p>Se observa que, cuanto menor es el valor de $\alpha$, mayor es el rezago de la serie suavizada respecto a la serie original. Esto se debe a que las observaciones pasadas conservan su influencia durante más tiempo, provocando que la serie suavizada responda más lentamente a los cambios recientes y presente un aparente desplazamiento hacia la derecha.
 Sin embargo, al mantener constante el último nivel estimado durante el horizonte de pronóstico, este método presenta limitaciones cuando la serie exhibe una tendencia persistente.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8441,7 +8441,7 @@ Sin embargo, al mantener constante el último nivel estimado durante el horizont
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8451,7 +8451,6 @@ Sin embargo, al mantener constante el último nivel estimado durante el horizont
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización del parámetro de suavizamiento del suavizamiento exponencial simple
 </h3>
@@ -8465,6 +8464,7 @@ Optimización del parámetro de suavizamiento del suavizamiento exponencial simp
 $$</p>
 <p>donde $w$ representa el tamaño de la ventana de suavizamiento, dee esta manera, se busca determinar el grado de suavizamiento que proporcione el mejor desempeño predictivo sobre las observaciones históricas de la serie.</p>
 <p>Para minimizar la función objetivo, se utilizará el método bounded implementado en <code>minimize_scalar()</code> de SciPy, el cual combina la búsqueda mediante la sección áurea y la interpolación parabólica para determinar el valor óptimo de $\alpha$ dentro del intervalo especificado, sin necesidad de calcular derivadas.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8532,13 +8532,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Optimización del parámetro de suavizamiento exponencial simple para los precios del petróleo Brent
-</div>
+<p><strong></strong>Ejemplo: Optimización del parámetro de suavizamiento exponencial simple para los precios del petróleo Brent</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie de precios diarios del petróleo Brent, reservando las últimas 60 observaciones para conformar el conjunto de prueba.</p>
 <p>El propósito de este ejemplo es determinar el valor óptimo del parámetro de suavizamiento $\alpha$ que minimiza el error cuadrático medio de los pronósticos a un paso, utilizando una ventana de 25 observaciones, y evaluar la capacidad predictiva del método sobre el conjunto de prueba.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8623,7 +8623,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8633,10 +8633,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que el valor óptimo del parámetro de suavizamiento es $\alpha^* \approx 1$, lo que indica que el método asigna prácticamente todo el peso a la observación más reciente y una ponderación despreciable a las observaciones anteriores.</p>
 <p>En estas condiciones, el suavizamiento exponencial simple se aproxima al método ingenuo. Este resultado sugiere que, para el periodo analizado, incorporar información histórica adicional mediante el suavizamiento no aporta una mejora significativa en los pronósticos a un paso.</p>
 <p>Por esta razón, resulta conveniente comparar ambos métodos sobre el conjunto de prueba y determinar si, por su simplicidad, es preferible utilizar el método ingenuo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8915,7 +8915,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8925,8 +8925,8 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Debido a que el parámetro óptimo de suavizamiento es prácticamente igual a uno ($\alpha^* \approx 1$), la serie de pronósticos a un paso reproduce casi exactamente el comportamiento de la serie original, este comportamiento es característico del método ingenuo, en el que cada pronóstico corresponde al valor de la observación inmediatamente anterior.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8938,13 +8938,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Optimización del parámetro de suavizamiento exponencial simple para las temperaturas en Singapur
-</div>
+<p><strong></strong>Ejemplo: Optimización del parámetro de suavizamiento exponencial simple para las temperaturas en Singapur</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie de temperaturas promedio diarias en Singapur, considerando las últimas 360 observaciones y reservando las últimas 60 para conformar el conjunto de prueba.</p>
 <p>El propósito de este ejemplo es determinar el valor óptimo del parámetro de suavizamiento $\alpha$ que minimiza el error cuadrático medio de los pronósticos a un paso, utilizando una ventana de 25 observaciones, y comparar los resultados con los obtenidos para la serie de precios del petróleo Brent.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9048,7 +9048,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9058,10 +9058,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>A diferencia de lo observado en la serie de precios del petróleo Brent, para las temperaturas promedio diarias en Singapur se obtiene un parámetro óptimo de suavizamiento de $\alpha^* \approx 0.35$.</p>
 <p>Este resultado indica que considerar la información de las observaciones pasadas, mediante ponderaciones exponencialmente decrecientes, permite reducir el error cuadrático medio de los pronósticos a un paso en comparación con el método ingenuo.</p>
 <p>Asimismo, se observa que la función objetivo presenta un comportamiento relativamente plano alrededor del mínimo, lo que sugiere que pequeñas variaciones en el parámetro de suavizamiento tienen un efecto reducido sobre la precisión de los pronósticos.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9139,7 +9139,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9149,11 +9149,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
-<pre><code>        </code></pre>
 <p>Se observa que el suavizamiento exponencial simple, con un parámetro óptimo de $\alpha^* \approx 0.35$, permite reducir las fluctuaciones de corto plazo y capturar los cambios en el nivel de la serie, aunque con cierto rezago ante variaciones abruptas de la temperatura.</p>
 <p>Durante el periodo de prueba, el pronóstico permanece constante en aproximadamente $28.82\,^\circ\mathrm{C}$, alrededor del cual fluctúan las observaciones reales.</p>
 <p>Este comportamiento pone de manifiesto una de las principales limitaciones del método: su incapacidad para anticipar cambios en la tendencia o patrones estacionales de la serie.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9180,13 +9179,13 @@ Centrado del suavizamiento exponencial simple
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial simple centrado de los precios del petróleo Brent
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial simple centrado de los precios del petróleo Brent</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie de precios diarios del petróleo Brent con el propósito de analizar el efecto del centrado de la ventana sobre el suavizamiento exponencial simple. Para ello, consideraremos una ventana de 25 observaciones y los valores del parámetro de suavizamiento $\alpha \in \{0.1,\,0.3,\,0.8\}$.</p>
 <p>El objetivo es comparar las series suavizadas con y sin centrado, a fin de observar en qué medida este procedimiento permite compensar el desplazamiento hacia la derecha respecto a la serie original.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9502,7 +9501,7 @@ Centrado del suavizamiento exponencial simple
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9512,10 +9511,10 @@ Centrado del suavizamiento exponencial simple
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que, al centrar la ventana de suavizamiento, se compensa el desplazamiento hacia la derecha de las series suavizadas. Sin embargo, para valores elevados de $\alpha$, puede producirse un desplazamiento hacia la izquierda debido a la mayor ponderación de las observaciones recientes de cada ventana.</p>
 <p>Asimismo, al utilizar una ventana de 25 observaciones, las primeras y las últimas 12 posiciones del DataFrame presentan valores nulos (<code>NaN</code>), debido a que no se dispone de suficientes observaciones para completar la ventana centrada.</p>
 <p>El suavizamiento centrado utiliza observaciones futuras, por lo que su aplicación se limita al análisis retrospectivo.</p>
+</div>
 </div>
 </div>
 </div>

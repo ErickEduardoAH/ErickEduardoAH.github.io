@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7886,13 +7886,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Pronóstico de las temperaturas en Singapur mediante el método de la media
-</div>
+<p><strong></strong>Ejemplo: Pronóstico de las temperaturas en Singapur mediante el método de la media</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Para ilustrar la aplicación del método de la media, utilizaremos una serie de temperaturas promedio diarias registradas en Singapur, expresadas en grados Celsius.</p>
 <p>En este primer ejemplo, se cargarán los datos en un DataFrame de Pandas, se explorará gráficamente el comportamiento de la serie y se estimará su nivel medio, con el propósito de generar pronósticos y evaluar la capacidad predictiva de este método elemental.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8323,7 +8323,7 @@ Pronóstico mediante el método de la media
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8333,9 +8333,9 @@ Pronóstico mediante el método de la media
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>La región sombreada delimita el periodo de prueba, en el cual se comparan los pronósticos generados mediante el método de la media (línea naranja) con las observaciones reales (línea verde). La línea vertical discontinua indica la separación entre los conjuntos de entrenamiento y de prueba.</p>
 <p>Se observa que el pronóstico permanece constante durante todo el horizonte y no logra reproducir las fluctuaciones de la temperatura. Además, durante buena parte del periodo de prueba, las temperaturas observadas se encuentran por encima del valor pronosticado, lo que evidencia una limitación del método ante cambios en el nivel de la serie.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8376,13 +8376,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Pronóstico de las temperaturas en Singapur mediante el método ingenuo
-</div>
+<p><strong></strong>Ejemplo: Pronóstico de las temperaturas en Singapur mediante el método ingenuo</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie de temperaturas promedio diarias en Singapur con el propósito de implementar el método ingenuo y generar pronósticos utilizando la última observación disponible del conjunto de entrenamiento.</p>
 <p>Asimismo, se evaluará su capacidad predictiva sobre el conjunto de prueba y se compararán los resultados con los obtenidos mediante el método de la media.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8612,7 +8612,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8622,9 +8622,9 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Durante el periodo de entrenamiento se observa que los valores ajustados (línea naranja) reproducen la trayectoria de la serie original con un desplazamiento de una posición hacia la derecha. Esto se debe a que el método ingenuo utiliza la observación inmediatamente anterior como pronóstico de la siguiente, reproduciendo las fluctuaciones de la serie con un rezago de un periodo.</p>
 <p>Durante el periodo de prueba, el pronóstico permanece constante e igual a la última observación del conjunto de entrenamiento, aproximadamente 28.6 °C. A diferencia del método de la media, el método ingenuo utiliza únicamente la información de la observación más reciente, lo que le permite adaptarse al nivel de la serie al momento de generar el pronóstico, aunque no anticipa sus fluctuaciones futuras.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8697,13 +8697,13 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Pronóstico de la utilización de la capacidad instalada en Estados Unidos mediante el método de la deriva
-</div>
+<p><strong></strong>Ejemplo: Pronóstico de la utilización de la capacidad instalada en Estados Unidos mediante el método de la deriva</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Para ilustrar la aplicación del método de la deriva, utilizaremos la serie mensual de utilización de la capacidad instalada en Estados Unidos, obtenida de la base de datos <a href="https://fred.stlouisfed.org/series/CAPUTLG2211S"></a>FRED (CAPUTLG2211S).</p>
 <p>El propósito de este ejemplo es estimar el cambio promedio mensual de la serie y extrapolar su tendencia para generar pronósticos. Asimismo, se analizará la influencia de la longitud del periodo de entrenamiento sobre la capacidad predictiva del método.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9045,7 +9045,7 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9055,10 +9055,10 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que el método de la deriva captura la tendencia decreciente de la serie a largo plazo. Sin embargo, existen regiones en las que las observaciones se alejan considerablemente de la recta estimada, lo que refleja cambios en el comportamiento de la serie a lo largo del tiempo.</p>
 <p>Utilizar todo el historial disponible no siempre resulta conveniente, ya que se corre el riesgo de incorporar patrones de comportamiento que han perdido vigencia y que no necesariamente representan la dinámica actual de la serie.</p>
 <p>Por esta razón, repetiremos el procedimiento utilizando únicamente las observaciones más recientes, con el propósito de estimar una deriva más representativa del comportamiento actual de la serie y evaluar si esta modificación mejora la calidad de los pronósticos.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9231,7 +9231,7 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9241,10 +9241,10 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Al considerar únicamente las 240 observaciones más recientes, se aprecia una tendencia decreciente más uniforme, con fluctuaciones alrededor de una trayectoria aproximadamente lineal. Este comportamiento sugiere que el método de la deriva puede ser una alternativa razonable para generar pronósticos.</p>
 <p>Es importante destacar que la selección de un método de pronóstico no debe realizarse de manera arbitraria, sino a partir del análisis del comportamiento de la serie de tiempo. La identificación de patrones, tendencias y cambios estructurales permite seleccionar métodos cuyos fundamentos sean congruentes con la dinámica observada.</p>
 <p>En este caso, la reducción del historial permite concentrar el análisis en un comportamiento más reciente y representativo de la serie. No obstante, será necesario evaluar los errores de pronóstico en el conjunto de prueba para determinar si esta decisión mejora efectivamente su desempeño.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9303,7 +9303,7 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9313,10 +9313,10 @@ El término $(X_T-X_1)/(T-1)$ representa la deriva estimada de la serie.</li>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Al utilizar las observaciones más recientes, se aprecia que la recta estimada mediante el método de la deriva representa mejor la tendencia decreciente de la serie. Las observaciones históricas presentan menores desviaciones visuales respecto de la trayectoria estimada, mientras que los pronósticos mantienen un comportamiento congruente con la tendencia observada durante el periodo de prueba.</p>
 <p>Este ejemplo ilustra que disponer de una mayor cantidad de información histórica no necesariamente conduce a mejores pronósticos. La selección del periodo de entrenamiento y la identificación de los patrones temporales son aspectos fundamentales en la construcción de un modelo de pronóstico.</p>
 <p>Para determinar si existe una mejora efectiva en la capacidad predictiva del método, será necesario comparar las métricas de error de ambos experimentos sobre el mismo periodo de prueba.</p>
+</div>
 </div>
 </div>
 </div>

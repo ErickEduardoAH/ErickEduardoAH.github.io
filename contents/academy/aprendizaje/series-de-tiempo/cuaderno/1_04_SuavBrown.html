@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7960,7 +7960,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -7970,7 +7970,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización del parámetro de suavizamiento de Brown
 </h3>
@@ -7984,6 +7983,7 @@ Optimización del parámetro de suavizamiento de Brown
 $$</p>
 <p>donde $a_{t-1}$ y $b_{t-1}$ representan las estimaciones del nivel y la pendiente de la serie en el periodo anterior, respectivamente.</p>
 <p>De esta manera, se busca determinar el grado de suavizamiento que permita capturar los cambios en el nivel y la tendencia de la serie, proporcionando el mejor desempeño predictivo sobre las observaciones históricas. Para minimizar la función objetivo, se utilizará el método <code>bounded</code> de manera similar a como se hizo en el metodo exponencial simple.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8066,15 +8066,15 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial doble de Brown para las reservas internacionales de México
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial doble de Brown para las reservas internacionales de México</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Para ilustrar el método de suavizamiento exponencial doble de Brown, utilizaremos la serie mensual de las reservas internacionales de México, excluyendo el oro, obtenida de la base de datos <a href="https://fred.stlouisfed.org/series/TRESEGMXM052N"></a>FRED (TRESEGMXM052N).</p>
 <p>Consideraremos únicamente los últimos diez años de observaciones, con el propósito de analizar la dinámica reciente de la serie.</p>
 <p>Durante el periodo analizado se observa una tendencia creciente, acompañada de fluctuaciones de corto plazo y cambios en la pendiente, sin un patrón estacional claramente definido. Estas características hacen que la serie resulte adecuada para ilustrar la capacidad del método de Brown para estimar el nivel y la tendencia de una serie de tiempo.</p>
 <p>Se optimizará el parámetro de suavizamiento (\alpha) del método de Brown con el propósito de determinar el valor que minimice el error cuadrático medio de los pronósticos a un paso sobre el conjunto de entrenamiento. Posteriormente, se evaluará la capacidad predictiva del modelo utilizando las observaciones del conjunto de prueba.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8404,7 +8404,7 @@ ECM mínimo: 7924556.525392
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8414,9 +8414,9 @@ ECM mínimo: 7924556.525392
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que el método de suavizamiento exponencial doble de Brown, con el parámetro de suavizamiento óptimo, permite capturar adecuadamente la tendencia creciente de la serie, reduciendo las fluctuaciones de corto plazo.</p>
 <p>A diferencia del suavizamiento exponencial simple, los pronósticos no permanecen constantes, sino que se prolongan siguiendo la tendencia estimada al final del conjunto de entrenamiento. Si bien durante el periodo de prueba se presentan desviaciones respecto a los valores observados, el método logra representar la evolución general de la serie.</p>
+</div>
 </div>
 </div>
 </div>

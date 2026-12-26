@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -8010,14 +8010,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Descomposición aditiva del precio de la electricidad en Estados Unidos
-</div>
+<p><strong></strong>Ejemplo: Descomposición aditiva del precio de la electricidad en Estados Unidos</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie mensual del precio promedio de la electricidad en Estados Unidos, utilizada anteriormente para ilustrar el método de Holt-Winters aditivo.</p>
 <p>En esta ocasión, estimaremos los componentes de tendencia y estacionalidad mediante un modelo de regresión, incorporando variables indicadoras para representar el comportamiento estacional de los doce meses del año.</p>
 <p>Asimismo, exploraremos distintas especificaciones polinomiales de la tendencia con el propósito de analizar cómo influye el grado del polinomio en el ajuste histórico y en la precisión de los pronósticos fuera de la muestra.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8224,7 +8224,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8234,11 +8234,11 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que la tendencia lineal estimada presenta dificultades para representar los cambios en la pendiente de la serie. En particular, el modelo sobreestima el precio de la electricidad durante los primeros años del periodo mostrado y lo subestima durante los años posteriores.</p>
 <p>Este comportamiento sugiere que la relación entre el precio de la electricidad y el tiempo podría describirse de manera más adecuada mediante una función polinomial.</p>
 <p>La componente irregular confirma esta limitación: en lugar de fluctuar aleatoriamente alrededor de cero, permanece durante varios años consecutivos por encima o por debajo de dicho valor.</p>
 <p>Por esta razón, repetiremos el procedimiento utilizando una tendencia polinomial de cuarto grado, con el propósito de evaluar si una mayor flexibilidad en la estimación de la tendencia permite mejorar tanto el ajuste dentro de la muestra como la precisión de los pronósticos.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8398,7 +8398,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8408,11 +8408,11 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Al incorporar una tendencia polinomial de cuarto grado, se observa una mayor flexibilidad para representar los cambios en la pendiente de la serie, particularmente durante los periodos de crecimiento acelerado y posterior estabilización.</p>
 <p>Si bien el ajuste dentro de la muestra mejora respecto al modelo con tendencia lineal, durante el periodo de prueba se presenta una sobreestimación del precio de la electricidad. Asimismo, la tendencia estimada alcanza un máximo y comienza a decrecer hacia el final del horizonte de pronóstico.</p>
 <p>Obsérvese que la componente irregular aún presenta una marcada autocorrelación, por lo que la tendencia y la estacionalidad no capturan toda la dinámica de la serie. Los procesos autorregresivos y de medias móviles, que se estudiarán más adelante, permiten modelar este tipo de dependencia.</p>
 <p>Este ejemplo ilustra uno de los riesgos de la regresión polinomial en el análisis de series de tiempo. Una mayor flexibilidad para describir el comportamiento histórico no necesariamente se traduce en una mayor capacidad predictiva fuera de la muestra.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8424,14 +8424,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Descomposición multiplicativa de la afluencia del Metro de la Ciudad de México
-</div>
+<p><strong></strong>Ejemplo: Descomposición multiplicativa de la afluencia del Metro de la Ciudad de México</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie de afluencia diaria de pasajeros del Metro de la Ciudad de México, utilizada anteriormente para ilustrar el método de Holt-Winters multiplicativo.</p>
 <p>En este ejercicio, aplicaremos una transformación logarítmica a la serie para estimar mediante regresión los componentes de tendencia y estacionalidad, incorporando variables indicadoras para representar las diferencias en la afluencia entre los días de la semana.</p>
 <p>Adicionalmente, analizaremos la interpretación de los coeficientes estimados, con particular interés en la tasa de crecimiento de la afluencia y en el efecto que ejerce cada día de la semana sobre la demanda del servicio.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8731,7 +8731,7 @@ Pasajeros adicionales diarios: 170,697
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8741,11 +8741,11 @@ Pasajeros adicionales diarios: 170,697
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa una tendencia creciente en la afluencia de pasajeros del Metro de la Ciudad de México, respaldada por el coeficiente positivo de la tendencia estimada ($\widehat{\beta}_1=0.052876$), estadísticamente significativo bajo los supuestos convencionales de la regresión.</p>
 <p>Si bien el modelo logra identificar el patrón estacional semanal, presenta dificultades para reproducir los cambios locales en el nivel de la serie, así como las fluctuaciones extraordinarias de la afluencia.</p>
 <p>En la componente irregular destacan caídas aisladas muy por debajo de la unidad, como las observadas a finales de diciembre y principios de enero, que coinciden con días festivos no contemplados por el modelo.</p>
 <p>Durante el periodo de prueba se aprecia una subestimación de la demanda, particularmente en los días de mayor afluencia. Esto se debe, en parte, a que la regresión impone una tasa de crecimiento constante a lo largo del periodo analizado, lo que limita su capacidad para adaptarse a cambios recientes en la dinámica de la serie.</p>
+</div>
 </div>
 </div>
 </div>

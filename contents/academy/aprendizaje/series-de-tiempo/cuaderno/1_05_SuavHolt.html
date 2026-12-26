@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7996,7 +7996,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8006,7 +8006,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización de los parámetros de suavizamiento de Holt
 </h3>
@@ -8025,6 +8024,7 @@ $$</p>
 <p>La evaluación comienza en el tercer periodo, debido a que las dos primeras observaciones se utilizan para establecer las condiciones iniciales del nivel y la tendencia.</p>
 <p>Para minimizar la función objetivo, se utilizará el método <code>L-BFGS-B</code>, implementado en la función <code>minimize()</code> de SciPy, el cual permite resolver problemas de optimización multivariada sujetos a restricciones de intervalo sobre los parámetros.</p>
 <p>En este caso, la función objetivo define una superficie en el espacio tridimensional, cuya representación gráfica permite analizar conjuntamente el efecto de ambos parámetros sobre el error de pronóstico.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8105,14 +8105,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial de Holt para el costo de la canasta alimentaria en México
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial de Holt para el costo de la canasta alimentaria en México</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Para ilustrar la aplicación del método de suavizamiento exponencial de Holt, utilizaremos la serie mensual del valor monetario de la Línea de Pobreza Extrema por Ingresos (LPEI), publicada por el <a href="https://www.inegi.org.mx/desarrollosocial/lp/"></a>Instituto Nacional de Estadística y Geografía (INEGI), correspondiente al costo de la canasta alimentaria por persona en los ámbitos rural y urbano de México.</p>
 <p>El conjunto de datos comprende el periodo de enero de 1992 a noviembre de 2026, con un total de 419 observaciones mensuales expresadas en pesos mexicanos.</p>
 <p>La tendencia creciente que presentan ambas series permite estudiar la capacidad del método de Holt para adaptarse a los cambios en el nivel y la pendiente a lo largo del tiempo.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8510,7 +8510,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8520,10 +8520,10 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Los resultados de la optimización muestran que $\alpha^*=1$ y $\beta^*\approx 0.0405$. Esto indica que el nivel estimado coincide con la observación más reciente, mientras que la tendencia se actualiza de manera gradual, otorgando mayor importancia a la pendiente estimada en periodos anteriores.</p>
 <p>En consecuencia, durante el conjunto de entrenamiento, los valores suavizados se superponen a las observaciones originales. Por otro lado, durante el periodo de prueba, el método de Holt logra capturar la tendencia creciente de la serie, aunque subestima el costo de la canasta alimentaria urbana en la mayoría de los meses.</p>
 <p>Este resultado ilustra la capacidad del método de Holt para adaptarse de manera independiente a los cambios en el nivel y en la tendencia de una serie de tiempo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8535,13 +8535,13 @@ Convergencia: True
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial de Holt para la utilización de la capacidad instalada en Estados Unidos
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial de Holt para la utilización de la capacidad instalada en Estados Unidos</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie mensual de utilización de la capacidad instalada en Estados Unidos, obtenida de la base de datos <a href="https://fred.stlouisfed.org/series/CAPUTLG2211S"></a>FRED (CAPUTLG2211S), con el propósito de evaluar el desempeño del método de Holt en una serie que presenta mayores fluctuaciones y cambios en su tendencia.</p>
 <p>Para ello, se optimizarán conjuntamente los parámetros de suavizamiento $\alpha$ y $\beta$, reservando las últimas 12 observaciones para evaluar la capacidad predictiva del método y comparar su comportamiento con el observado en la serie del costo de la canasta alimentaria urbana en México.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8876,7 +8876,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8886,11 +8886,10 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
-<pre><code>        </code></pre>
 <p>Se observa que el método de Holt logra capturar la tendencia decreciente de la serie. Sin embargo, durante el periodo de prueba, los pronósticos sobreestiman sistemáticamente los valores observados, debido a que la pendiente estimada no refleja completamente la intensidad del descenso registrado.</p>
 <p>Al restringir el conjunto de entrenamiento a las observaciones disponibles a partir del año 2000, la sobreestimación resulta aún mayor.</p>
 <p>Los resultados indican que el desempeño del método de Holt depende del periodo elegido para estimar sus parámetros. Utilizar únicamente las observaciones más recientes no garantiza una mejora en la precisión de los pronósticos.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9032,7 +9031,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -9042,7 +9041,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización de los parámetros de Holt con tendencia amortiguada  
 </h3>
@@ -9073,6 +9071,7 @@ $$</p>
 $$</p>
 <p>La incorporación del parámetro $\phi$ permite determinar, a partir del comportamiento histórico de la serie, el grado de persistencia de la tendencia que proporciona el menor error de pronóstico a un paso.</p>
 <p>En particular, si el valor óptimo de $\phi$ es igual a uno, el modelo se reduce al método de Holt convencional.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9181,13 +9180,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial de Holt con tendencia amortiguada para la utilización de la capacidad instalada en Estados Unidos
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial de Holt con tendencia amortiguada para la utilización de la capacidad instalada en Estados Unidos</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie mensual de utilización de la capacidad instalada en Estados Unidos, obtenida de la base de datos <a href="https://fred.stlouisfed.org/series/CAPUTLG2211S"></a>FRED (CAPUTLG2211S), con el propósito de analizar el efecto del amortiguamiento sobre la extrapolación de la tendencia.</p>
 <p>Para ello, se optimizarán conjuntamente los parámetros $\alpha$, $\beta$ y $\phi$, y se compararán los pronósticos obtenidos con los del método de Holt convencional, a fin de evaluar si la incorporación del parámetro de amortiguamiento permite mejorar la capacidad predictiva del modelo.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9331,7 +9330,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9341,11 +9340,11 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que el método de Holt con tendencia amortiguada genera pronósticos que se estabilizan rápidamente alrededor del 73.3 % de utilización de la capacidad instalada.</p>
 <p>A diferencia del método de Holt convencional, la contribución de la tendencia se reduce progresivamente, evitando la extrapolación indefinida de la última pendiente estimada.</p>
 <p>Sin embargo, durante el periodo de prueba, los pronósticos tienden a sobreestimar los valores observados, debido a que la serie continúa presentando un comportamiento decreciente que el modelo no logra anticipar.</p>
 <p>Este resultado permite apreciar que la incorporación de un parámetro de amortiguamiento no garantiza necesariamente una mejora en la capacidad predictiva del método.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9427,7 +9426,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9437,10 +9436,10 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Al establecer un parámetro de amortiguamiento $\phi=0.99$, se observa que los pronósticos conservan la tendencia decreciente de la serie, aunque la magnitud de la pendiente disminuye progresivamente conforme aumenta el horizonte de pronóstico.</p>
 <p>En este caso, el modelo permite representar de manera más adecuada la evolución general de las observaciones durante el periodo de prueba, evitando prolongar indefinidamente la tendencia lineal.</p>
 <p>Este ejemplo pone de manifiesto la importancia del parámetro $\phi$ en la persistencia de la tendencia y su influencia sobre el comportamiento de los pronósticos a mediano y largo plazo.</p>
+</div>
 </div>
 </div>
 </div>

@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -8001,7 +8001,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8011,7 +8011,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización de los parámetros de suavizamiento en Holt-Winters aditivo
 </h3>
@@ -8041,6 +8040,7 @@ $$</p>
 $$</p>
 <p>Se excluyen los primeros dos ciclos estacionales del cálculo del ECM debido a que sus observaciones se utilizan para inicializar los componentes del modelo.</p>
 <p>Para minimizar la función objetivo, se utilizará el método <strong>L-BFGS-B</strong>, implementado en <code>minimize()</code> de SciPy, el cual permite resolver problemas de optimización multivariada con restricciones de intervalo sobre los parámetros mediante una aproximación de la matriz hessiana inversa.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8148,14 +8148,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial de Holt-Winters aditivo aplicado al precio de la electricidad
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial de Holt-Winters aditivo aplicado al precio de la electricidad</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Para ilustrar el método de Holt-Winters aditivo, utilizaremos la serie mensual del precio promedio de la electricidad por kilovatio-hora en las ciudades de Estados Unidos, obtenida de la base de datos <a href="https://fred.stlouisfed.org/series/APU000072610"></a>FRED (APU000072610).</p>
 <p>Consideraremos el periodo comprendido entre octubre de 1985 y diciembre de 2016, con un total de 375 observaciones mensuales.</p>
 <p>El propósito de este ejercicio es analizar la capacidad del método para capturar simultáneamente el nivel, la tendencia y el comportamiento estacional de la serie, considerando un periodo estacional de doce meses.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8328,7 +8328,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8338,10 +8338,10 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>El método de Holt-Winters aditivo captura adecuadamente el comportamiento estacional de la serie, reproduciendo tanto la periodicidad como la amplitud aproximada de sus fluctuaciones.</p>
 <p>Sin embargo, durante el periodo de prueba se observa una subestimación sistemática del precio de la electricidad, debido a que el modelo extrapola una tendencia ligeramente decreciente, mientras que las observaciones presentan un incremento en su nivel.</p>
 <p>Este resultado evidencia que una adecuada identificación del componente estacional no garantiza una estimación precisa de la tendencia futura.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8513,7 +8513,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8523,7 +8523,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización de los parámetros de suavizamiento en Holt-Winters multiplicativo
 </h3>
@@ -8553,6 +8552,7 @@ $$</p>
 $$</p>
 <p>Se excluyen los primeros dos ciclos estacionales del cálculo del ECM debido a que sus observaciones se utilizan para inicializar los componentes del modelo.</p>
 <p>Para minimizar la función objetivo, se utilizará el método <strong>L-BFGS-B</strong>, implementado en <code>minimize()</code> de SciPy, considerando las restricciones de intervalo sobre los tres parámetros y verificando que los niveles estimados permanezcan estrictamente positivos durante el procedimiento de optimización.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8665,15 +8665,15 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Suavizamiento exponencial de Holt-Winters multiplicativo aplicado a la afluencia del Metro de la Ciudad de México
-</div>
+<p><strong></strong>Ejemplo: Suavizamiento exponencial de Holt-Winters multiplicativo aplicado a la afluencia del Metro de la Ciudad de México</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Para ilustrar la aplicación del método de Holt-Winters multiplicativo, utilizaremos la serie histórica de la afluencia diaria de pasajeros del Sistema de Transporte Colectivo (STC) Metro de la Ciudad de México, publicada por la Secretaría de Movilidad (SEMOVI) a través del <a href="https://www.datos.cdmx.gob.mx/es/dataset/afluencia-diaria-del-metro-cdmx"></a>Portal de Datos Abiertos de la Ciudad de México.</p>
 <p>La base de datos original contiene información desagregada por línea, estación y medio de acceso. Para este ejercicio, se agregaron las observaciones diariamente con el propósito de obtener la afluencia total de pasajeros de la red.</p>
 <p>El periodo de análisis comprende del 1 de enero de 2021 al 31 de octubre de 2026. Durante este periodo se observa una tendencia creciente acompañada de un marcado patrón estacional semanal, cuya amplitud tiende a aumentar conforme se incrementa el nivel de la serie.</p>
 <p>Estas características permiten estudiar la capacidad del método de Holt-Winters multiplicativo para representar simultáneamente la tendencia y las fluctuaciones estacionales proporcionales al nivel de la serie, considerando un periodo estacional de siete días.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8847,7 +8847,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8857,11 +8857,10 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
-<pre><code>        </code></pre>
 <p>Se observa que el método de Holt-Winters multiplicativo logra capturar adecuadamente tanto la tendencia creciente como la estacionalidad semanal de la afluencia de pasajeros, reproduciendo las fluctuaciones recurrentes entre los días laborales y los fines de semana.</p>
 <p>Durante el periodo de prueba, los pronósticos mantienen una estrecha correspondencia con las observaciones reales, tanto en la periodicidad como en la amplitud de las fluctuaciones estacionales.</p>
 <p>Sin embargo, se presentan desviaciones puntuales, particularmente a mediados de septiembre, posiblemente asociadas con las festividades patrias. Esta desviación ilustra la dificultad del método para anticipar caídas de la afluencia que se apartan del patrón semanal.</p>
+</div>
 </div>
 </div>
 </div>

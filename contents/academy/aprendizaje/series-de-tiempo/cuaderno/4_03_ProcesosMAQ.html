@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7824,13 +7824,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>En los ejemplos anteriores se estudiaron los procesos de medias móviles de primer y segundo orden, en los cuales el efecto de una innovación desaparece después de uno o dos periodos. Sin embargo, algunos fenómenos presentan perturbaciones cuyo efecto se prolonga durante un mayor número de periodos antes de extinguirse por completo.</p>
 <p>La generalización natural de estos modelos da origen a los procesos de medias móviles de orden $q$, denotados por MA($q$).</p>
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Proceso de medias móviles de orden q</h3>
 <p>Sea $\{\varepsilon_t\}$ un proceso de ruido blanco con media cero y varianza constante $\sigma_\varepsilon^2$.</p>
 <p>Se dice que el proceso estocástico $\{X_t\}$ es un proceso de medias móviles de orden $q$ si satisface la ecuación</p>
@@ -7851,6 +7850,7 @@ $$</p>
 <li>$q\in\mathbb{N}$ representa el orden del proceso.</li>
 <li>$\varepsilon_t$ es la innovación aleatoria en el instante $t$.</li>
 </ul>
+</div>
 <p>Obsérvese que la innovación $\varepsilon_t$ interviene únicamente en $X_t,X_{t+1},\ldots,X_{t+q}$. <strong>Un proceso MA($q$) posee, por lo tanto, una memoria de exactamente $q$ periodos.</strong></p>
 <h3 id="Representaci%C3%B3n-mediante-el-operador-de-rezago">Representación mediante el operador de rezago<a class="anchor-link" href="#Representaci%C3%B3n-mediante-el-operador-de-rezago">¶</a></h3><p>Utilizando el operador de rezago $B$, definido por $B^j\varepsilon_t=\varepsilon_{t-j}$, podemos expresar el modelo como</p>
 <p>$$
@@ -7950,10 +7950,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Funciones de autocorrelación simple y parcial de un proceso MA(4)
+<p><strong></strong>Ejemplo: Funciones de autocorrelación simple y parcial de un proceso MA(4)</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso de medias móviles de cuarto orden</p>
 <p>$$
 X_t=1+\varepsilon_t+0.9\varepsilon_{t-1}+0.8\varepsilon_{t-2}+0.7\varepsilon_{t-3}+0.6\varepsilon_{t-4},
@@ -7961,6 +7960,8 @@ X_t=1+\varepsilon_t+0.9\varepsilon_{t-1}+0.8\varepsilon_{t-2}+0.7\varepsilon_{t-
 $$</p>
 <p>Se simulará una trayectoria de 1,000 observaciones, considerando un periodo de calentamiento (<em>burn-in</em>) de 200, con el propósito de comparar sus funciones de autocorrelación simple y parcial, tanto poblacionales como muestrales.</p>
 <p>Obsérvese que los parámetros disminuyen gradualmente, por lo que cada innovación pierde influencia conforme transcurre el tiempo. ¿Cómo se distingue este comportamiento del decaimiento de un proceso autorregresivo?</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8093,8 +8094,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El proceso simulado es un MA(4) con parámetros $\theta_1=0.9$, $\theta_2=0.8$, $\theta_3=0.7$ y $\theta_4=0.6$. Su función de autocorrelación simple poblacional se trunca después del cuarto rezago, con</p>
 <p>$$
 \rho(1)\approx0.7879,\qquad
@@ -8104,6 +8104,7 @@ $$</p>
 $$</p>
 <p>Obsérvese que las autocorrelaciones disminuyen de manera casi lineal y después se anulan por completo. Si consideráramos únicamente los primeros rezagos, este descenso podría confundirse con el decaimiento de un proceso autorregresivo; <strong>es el truncamiento, y no la disminución inicial, lo que identifica a un proceso de medias móviles</strong>.</p>
 <p>Por su parte, las raíces recíprocas forman dos pares complejos conjugados con módulos cercanos a $0.88$, por lo que el proceso es invertible. Como consecuencia, la función de autocorrelación parcial no se trunca, sino que presenta un decaimiento gradual con valores de mayor magnitud en los rezagos 6 y 11.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8157,12 +8158,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple muestral reproduce el comportamiento de su contraparte poblacional: presenta cuatro valores significativos en los primeros rezagos, $0.783$, $0.563$, $0.355$ y $0.180$, y se trunca a partir del quinto.</p>
 <p>Sin embargo, resulta interesante observar que los rezagos 28, 29 y 30 exceden ligeramente las bandas de Bartlett. ¿Se trata de tres evidencias independientes en contra del modelo? No necesariamente. Cuando el proceso presenta autocorrelación, las estimaciones correspondientes a rezagos cercanos también están correlacionadas entre sí, por lo que las desviaciones debidas al azar tienden a aparecer agrupadas.</p>
 <p>Por su parte, la función de autocorrelación parcial muestral decae gradualmente y reproduce los valores de mayor magnitud en los rezagos 6 y 11.</p>
 <p><strong>Es precisamente este patrón, truncamiento de la ACF después del cuarto rezago y decaimiento gradual de la PACF, el que permite identificar un proceso MA(4).</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8172,13 +8173,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Convolución de medias móviles</h3>
 <p>Sean $\Theta_a(z)$ y $\Theta_b(z)$ los polinomios de dos medias móviles de órdenes $q_a$ y $q_b$, con coeficientes $a_0,\ldots,a_{q_a}$ y $b_0,\ldots,b_{q_b}$, donde $a_0=b_0=1$.</p>
 <p>Si se aplica la primera media móvil a un ruido blanco $\{\varepsilon_t\}$ y, posteriormente, la segunda al resultado obtenido, se tiene</p>
@@ -8199,6 +8199,7 @@ c_k=\sum_{j=\max(0,\,k-q_b)}^{\min(k,\,q_a)}a_j\,b_{k-j},
 }
 $$</p>
 <p>Obsérvese que el orden de aplicación no altera el resultado, puesto que el producto de polinomios es conmutativo. Asimismo, las raíces de $\Theta_c(z)$ son las de $\Theta_a(z)$ junto con las de $\Theta_b(z)$, por lo que <strong>la convolución de dos medias móviles invertibles también es invertible</strong>.</p>
+</div>
 <p>En Python, los coeficientes del producto pueden calcularse mediante <code>np.convolve</code>, incluyendo siempre el coeficiente inicial igual a uno.</p>
 </div>
 </div>
@@ -8211,10 +8212,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Convolución de dos medias móviles de segundo orden
+<p><strong></strong>Ejemplo: Convolución de dos medias móviles de segundo orden</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso MA(2) con parámetros $\theta_1=0.5$ y $\theta_2=0.2$,</p>
 <p>$$
 X_t=\varepsilon_t+0.5\varepsilon_{t-1}+0.2\varepsilon_{t-2},
@@ -8242,6 +8242,8 @@ $$</p>
 (1+0.5z+0.2z^2)(1+0.4z+0.3z^2)=1+0.9z+0.7z^2+0.23z^3+0.06z^4.
 $$</p>
 <p>Los coeficientes coinciden. Por lo tanto, $Z_t$ es un proceso MA(4) cuyo polinomio es el producto de los polinomios de ambas medias móviles.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8672,8 +8674,7 @@ Trayectorias iguales: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación poblacional de $X_t$ se trunca después del segundo rezago, mientras que la de $Z_t$ lo hace después del cuarto. <strong>La convolución de dos medias móviles de segundo orden prolonga la memoria del proceso de dos a cuatro periodos.</strong></p>
 <p>Sin embargo, el último valor distinto de cero es muy pequeño,</p>
 <p>$$
@@ -8685,6 +8686,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8692,10 +8694,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> El efecto Slutsky-Yule: ciclos aparentes a partir de ruido blanco
+<p><strong></strong>Ejemplo: El efecto Slutsky-Yule: ciclos aparentes a partir de ruido blanco</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Al estudiar los métodos de suavizamiento, utilizamos medias móviles para reducir las fluctuaciones aleatorias de una serie y apreciar con mayor claridad su comportamiento. ¿Qué sucedería si aplicáramos este procedimiento a una serie que solo contiene ruido?</p>
 <p>Consideremos la media móvil simple de $m=5$ periodos de un ruido blanco gaussiano,</p>
 <p>$$
@@ -8704,6 +8705,8 @@ X_t=\frac{1}{5}\sum_{j=0}^{4}\varepsilon_{t-j},
 $$</p>
 <p>Obsérvese que esta expresión corresponde a un proceso MA(4) con innovaciones $\varepsilon_t/5$ y parámetros $\theta_1=\cdots=\theta_4=1$. Si la media móvil se aplica por segunda ocasión, se obtiene un proceso MA(8) con innovaciones $\varepsilon_t/25$, cuyo polinomio es el producto $\Theta(z)=(1+z+z^2+z^3+z^4)^2$.</p>
 <p>En este experimento se simularán 240 observaciones de ruido blanco y se les aplicará la media móvil una y dos veces, con el propósito de analizar si el suavizamiento puede generar patrones inexistentes en los datos originales.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8842,8 +8845,7 @@ Distancia promedio: 12.2 periodos
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El ruido blanco no contiene ningún patrón. Sin embargo, después de aplicar la media móvil dos veces, la serie presenta ondulaciones suaves que podrían confundirse con ciclos genuinos. Este fenómeno se conoce como <strong>efecto Slutsky-Yule</strong>.</p>
 <p>¿Cómo sabemos que no se trata de un ciclo verdadero? Las distancias entre máximos consecutivos varían entre 5 y 29 periodos, con un promedio de 12.2, mientras que en una componente periódica determinista serían constantes. Además, el proceso MA(8) tiene una memoria de solo 8 periodos, inferior a la duración promedio de los ciclos aparentes, por lo que observar un máximo no aporta información lineal sobre la ubicación del siguiente a esa distancia.</p>
 <p>El origen de las ondulaciones se encuentra en las innovaciones compartidas. Dos medias móviles consecutivas de 5 periodos tienen 4 innovaciones en común, lo que genera una autocorrelación elevada,</p>
@@ -8852,6 +8854,7 @@ Distancia promedio: 12.2 periodos
 $$</p>
 <p>que se anula a partir del rezago 5.</p>
 <p><strong>Suavizar una serie no solo revela patrones: también puede crearlos. Antes de interpretar un ciclo en una serie suavizada, es indispensable verificar que se encuentre presente en los datos originales.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8907,11 +8910,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple poblacional se anula a partir del noveno rezago, tal como corresponde a un proceso MA(8). Obsérvese, sin embargo, que los últimos valores son muy pequeños, $\rho(7)\approx0.047$ y $\rho(8)\approx0.012$, por lo que difícilmente podrían distinguirse de cero en una muestra finita.</p>
 <p>Por su parte, la función de autocorrelación parcial no se trunca y presenta valores negativos de gran magnitud cada cinco rezagos, $k=2,7,12,\ldots$, lo cual refleja la longitud de la media móvil. Su decaimiento es particularmente lento debido a que las raíces del polinomio se encuentran sobre el círculo unitario y, en consecuencia, <strong>el proceso no es invertible</strong>.</p>
 <p><strong>La falta de invertibilidad se debe a que todos los pesos son iguales. Una media móvil con pesos positivos y decrecientes, como la del primer ejemplo, sí es invertible.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8970,8 +8973,7 @@ Módulos, MA(8): [1. 1. 1. 1. 1. 1. 1. 1.]
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El polinomio de la media móvil simple de cinco periodos, un proceso MA(4), puede expresarse como</p>
 <p>$$
 \Theta_4(z)=1+z+z^2+z^3+z^4=\frac{1-z^5}{1-z},
@@ -8988,6 +8990,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8995,10 +8998,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Variación anual del tipo de cambio peso-dólar
+<p><strong></strong>Ejemplo: Variación anual del tipo de cambio peso-dólar</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Cada mes se informa cuánto ha variado el precio del dólar respecto al mismo periodo del año anterior. ¿Qué estructura de dependencia genera esta forma de medir los cambios?</p>
 <p>Sea $Y_t$ la variación porcentual del tipo de cambio en el trimestre $t$. La variación anual, medida en logaritmos, es la suma de las cuatro variaciones trimestrales más recientes,</p>
 <p>$$
@@ -9011,6 +9013,8 @@ $$</p>
 <p>que corresponde a un proceso MA(3) con $\theta_1=\theta_2=\theta_3=1$.</p>
 <p>En este ejemplo se verificará si los datos respaldan esta hipótesis. Se utilizará el tipo de cambio peso-dólar, en promedios trimestrales, desde 1997 hasta el tercer trimestre de 2026, y se reservarán los últimos 24 trimestres como conjunto de prueba.</p>
 <p><em>Fuente: Junta de Gobernadores de la Reserva Federal, serie EXMXUS, obtenida de FRED.</em></p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9156,11 +9160,11 @@ Valor p: 0.0021
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La prueba de Dickey-Fuller aumentada rechaza la hipótesis nula de raíz unitaria ($p=0.002$), lo cual respalda el uso de un modelo estacionario.</p>
 <p>La función de autocorrelación simple únicamente excede las bandas de Bartlett en los dos primeros rezagos, $\widehat{\rho}(1)\approx0.72$ y $\widehat{\rho}(2)\approx0.38$, por lo que podría sugerir un proceso MA(2). La teoría, en cambio, anticipa un MA(3) con autocorrelaciones $0.75$, $0.50$ y $0.25$. ¿Se equivoca la teoría o la muestra es insuficiente para revelar el tercer rezago?</p>
 <p><strong>Puesto que la función de autocorrelación muestral no siempre revela el orden con exactitud, compararemos varios modelos mediante los criterios de información.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9313,10 +9317,10 @@ Valor p: 0.0021
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Tanto el AIC como el BIC seleccionan el modelo <strong>MA(3)</strong>, tal como anticipaba la teoría. Bajo el BIC, su ventaja es de 4.09 unidades respecto al MA(4) y de 38.95 respecto al MA(2), el orden que sugería la función de autocorrelación muestral.</p>
 <p>Obsérvese que ningún modelo autorregresivo logra aproximarse a este resultado: incluso el AR(5) presenta un BIC superior en 31.02 unidades.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9375,8 +9379,7 @@ Módulos de las raíces recíprocas: [1.     0.9995 0.9995]
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo estimado está dado por</p>
 <p>$$
 \boxed{
@@ -9385,6 +9388,7 @@ X_t=4.4689+\widehat{\varepsilon}_t+0.9920\,\widehat{\varepsilon}_{t-1}+0.9910\,\
 $$</p>
 <p>Los tres parámetros son prácticamente iguales a uno, a pesar de que se estimaron sin imponer restricción alguna. <strong>Los datos reproducen la estructura de una media móvil simple.</strong></p>
 <p>Como consecuencia, las raíces recíprocas se encuentran prácticamente sobre el círculo unitario y el modelo está en la frontera de invertibilidad, al igual que las medias móviles del ejemplo anterior. En esta situación, los errores estándar convencionales no son confiables, por lo que no se interpretan los valores $p$ de los parámetros.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9470,9 +9474,9 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La prueba de Ljung-Box no rechaza la hipótesis nula de ausencia de autocorrelación residual en ninguno de los rezagos evaluados ($p&gt;0.15$). El modelo MA(3) captura adecuadamente la dependencia lineal de la serie.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9643,8 +9647,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El pronóstico de un proceso MA($q$) está dado por</p>
 <p>$$
 \boxed{
@@ -9657,6 +9660,7 @@ $$</p>
 $$</p>
 <p>En este caso, los pronósticos para los tres primeros trimestres son 16.78, 13.90 y -1.66 %. A partir del cuarto, coinciden con la media estimada de 4.47 % y la amplitud del intervalo permanece constante.</p>
 <p><strong>La memoria finita del proceso se traduce en un horizonte de pronóstico finito: más allá de $q$ periodos, el modelo no aporta información adicional a la media.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9774,10 +9778,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La validación cruzada temporal se realizó mediante 24 ventanas de pronóstico a un trimestre, reestimando los parámetros del modelo MA(3) conforme se incorporaron nuevas observaciones.</p>
 <p>A diferencia del pronóstico desde un origen fijo, que coincide con la media a partir del cuarto trimestre, los pronósticos a un paso incorporan en cada ventana las tres innovaciones más recientes. Como resultado, siguen de cerca los cambios de la serie, aunque suelen reaccionar con cierto retraso ante los movimientos pronunciados, como el repunte de 2024.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9903,11 +9907,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>En los pronósticos a un trimestre, el modelo MA(3) obtiene un RMSE de 4.21 puntos porcentuales, cerca de 39 % inferior al del AR(1), de 6.93. Asimismo, su cobertura empírica es de 91.67 %, próxima al nivel nominal del 90 %.</p>
 <p>¿Significa esto que podemos anticipar el precio del dólar? No. Tres de las cuatro variaciones trimestrales que componen la variación anual del siguiente trimestre ya se conocen al momento de pronosticar. El modelo aprovecha esta información, pero la cuarta variación, que es la verdaderamente nueva, continúa siendo impredecible.</p>
 <p><strong>La autocorrelación de esta serie no proviene de la dinámica del tipo de cambio, sino de la forma en que se mide. Se trata del efecto Slutsky-Yule en un indicador de uso cotidiano.</strong></p>
+</div>
 </div>
 </div>
 </div>

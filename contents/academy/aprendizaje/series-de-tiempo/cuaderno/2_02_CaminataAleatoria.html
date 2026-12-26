@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7912,14 +7912,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Simulación de una caminata aleatoria sin deriva
-</div>
+<p><strong></strong>Ejemplo: Simulación de una caminata aleatoria sin deriva</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Generaremos 300 realizaciones de una caminata aleatoria sin deriva, cada una de longitud 500, considerando una condición inicial igual a cero e innovaciones gaussianas con media cero y varianza unitaria.</p>
 <p>Estudiaremos cómo la acumulación de perturbaciones aleatorias incrementa progresivamente la dispersión de las trayectorias alrededor de la media teórica del proceso.</p>
 <p>Asimismo, representaremos las bandas teóricas de probabilidad del 95 % y compararemos la distribución empírica de las realizaciones en el instante final con su correspondiente distribución normal teórica.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8073,7 +8073,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8083,7 +8083,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Con el propósito de estudiar la estructura de dependencia temporal de la caminata aleatoria, representaremos mediante mapas de calor las matrices teóricas de autocovarianzas y autocorrelaciones, considerando los primeros 100 instantes de tiempo.</p>
 <p>Esta representación permitirá visualizar cómo varía la dependencia entre dos observaciones en función de su posición temporal y de la distancia que las separa.</p>
 <p>En el mapa de calor de la izquierda se observa que la autocovarianza aumenta conforme avanzan ambos instantes de tiempo, como consecuencia de la acumulación de perturbaciones aleatorias compartidas. Asimismo, la intensidad creciente sobre la diagonal principal refleja el incremento lineal de la varianza del proceso.</p>
@@ -8097,6 +8096,7 @@ $$</p>
 \rho(90,100)=\sqrt{\frac{90}{100}}\approx 0.9487.
 $$</p>
 <p>A pesar de que ambas parejas de observaciones se encuentran separadas por el mismo número de periodos, presentan distintos grados de asociación lineal. Esta característica permite identificar gráficamente la naturaleza no estacionaria de la caminata aleatoria.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8243,7 +8243,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8253,7 +8253,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Caminata aleatoria con deriva
 </h3>
@@ -8276,6 +8275,7 @@ $$</p>
 <li>$\varepsilon_t$ representa la innovación aleatoria en el instante $t$.</li>
 </ul>
 <p>El parámetro $\delta$ determina el desplazamiento esperado del proceso por unidad de tiempo.</p>
+</div>
 <h3 id="Propiedades-de-la-caminata-aleatoria-con-deriva">Propiedades de la caminata aleatoria con deriva<a class="anchor-link" href="#Propiedades-de-la-caminata-aleatoria-con-deriva">¶</a></h3><p>Sea $\{X_t\}_{t\geq 0}$ una caminata aleatoria con deriva definida mediante</p>
 <p>$$
 X_t=X_{t-1}+\delta+\varepsilon_t,
@@ -8362,7 +8362,7 @@ X_t\sim\operatorname{ARIMA}(0,1,0)
 \text{ con deriva}
 }
 $$</p>
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8372,11 +8372,11 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p><strong></strong>Interpretación</p>
 <p>La incorporación de una deriva introduce una dirección preferencial en la evolución esperada del proceso. Sin embargo, esto no garantiza que una realización particular sea monótona, puesto que las innovaciones aleatorias pueden producir desplazamientos en sentido contrario a la tendencia esperada.</p>
 <p>Una característica fundamental de este proceso es la coexistencia de una tendencia determinista y una tendencia estocástica. Mientras que la primera determina la evolución de la esperanza, la segunda describe la acumulación de las perturbaciones aleatorias y el crecimiento de la incertidumbre a lo largo del tiempo.</p>
 <p>Por esta razón, eliminar únicamente la tendencia lineal del proceso no es suficiente para alcanzar la estacionariedad. Es necesario eliminar también la acumulación de las innovaciones mediante la diferenciación.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8388,14 +8388,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Simulación de una caminata aleatoria con deriva
-</div>
+<p><strong></strong>Ejemplo: Simulación de una caminata aleatoria con deriva</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos el experimento anterior incorporando una deriva positiva de 0.1 unidades por periodo, manteniendo constantes los demás parámetros del proceso y utilizando la misma semilla aleatoria.</p>
 <p>De esta manera, ambas simulaciones compartirán las mismas innovaciones, lo que permitirá aislar y visualizar el efecto de la deriva sobre la evolución temporal de las trayectorias.</p>
 <p>Analizaremos cómo la incorporación de este componente determinista modifica la esperanza del proceso y desplaza su distribución marginal a lo largo del tiempo, conservando la varianza y la estructura de dependencia temporal de la caminata aleatoria original.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8543,7 +8543,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8553,7 +8553,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>La incorporación de una deriva positiva $\delta=0.1$ introduce una tendencia lineal creciente en la media del proceso, alrededor de la cual evolucionan las distintas realizaciones de la caminata aleatoria.</p>
 <p>Se observa que la dispersión de las trayectorias aumenta progresivamente con el tiempo, conservando el mismo comportamiento que en la caminata aleatoria sin deriva. Esto se debe a que la incorporación de un componente determinista modifica la esperanza del proceso, pero deja invariante su varianza.</p>
 <p>En el panel derecho se representa la distribución empírica de las 300 realizaciones en el instante $t=500$, junto con su correspondiente densidad normal teórica:</p>
@@ -8561,6 +8560,7 @@ $$</p>
 X_{500}\sim\mathcal{N}(50,500).
 $$</p>
 <p>Al comparar ambas caminatas, se aprecia que el efecto de la deriva consiste en desplazar la distribución marginal en una cantidad $\delta t$, conservando su forma y dispersión para cada instante de tiempo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8599,7 +8599,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8609,10 +8609,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Antes de la perturbación, ambas trayectorias coinciden debido a que comparten la misma condición inicial y las mismas innovaciones aleatorias.</p>
 <p>A partir del instante $t=250$, la trayectoria perturbada experimenta un desplazamiento vertical de 20 unidades, el cual permanece constante durante el resto de la realización.</p>
 <p>Aunque la perturbación se introduce en un único instante, su efecto se transmite a todas las observaciones posteriores. Esta propiedad es característica de los procesos con raíz unitaria y explica la ausencia de un mecanismo de reversión hacia la media en la caminata aleatoria.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8625,7 +8625,7 @@ $$</p>
 <h3 style="color:#1F4E79;">
 Análisis del primer cruce
 </h3>
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8635,7 +8635,6 @@ Análisis del primer cruce
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Tiempo de primer paso
 </h3>
@@ -8662,7 +8661,8 @@ $$</p>
 \mathbb{E}[\tau_a]=\infty.
 $$</p>
 <p>Esto significa que, aunque el proceso alcanza eventualmente el umbral con probabilidad uno, el tiempo requerido para hacerlo puede ser arbitrariamente grande.</p>
-<div style="background-color: #F3F4F5;
+</div>
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8672,7 +8672,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Distribución del tiempo de primer paso
 </h3>
@@ -8703,6 +8702,7 @@ $$</p>
 <p>donde $\Phi(\cdot)$ representa la función de distribución acumulada de una variable aleatoria normal estándar.</p>
 <p>Esta distribución presenta una marcada asimetría positiva, una cola pesada y una esperanza infinita.</p>
 <p>A continuación, compararemos la distribución acumulada empírica obtenida mediante simulación Monte Carlo con la aproximación proporcionada por la distribución de Lévy.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8973,7 +8973,7 @@ Mediana de los cruces observados: 334.00
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8983,7 +8983,6 @@ Mediana de los cruces observados: 334.00
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>La figura muestra la distribución empírica de los tiempos de primer paso observados durante el horizonte de simulación, junto con la función de densidad de la distribución de Lévy condicionada a que el primer cruce ocurra antes o en el instante $T=1000$. Se observa una distribución marcadamente asimétrica hacia la derecha, caracterizada por un crecimiento inicial pronunciado, seguido de una disminución gradual de la densidad conforme aumenta el tiempo de primer paso.</p>
 <p>Una aproximación de la moda de la distribución del tiempo de primer paso está dada por:</p>
 <p>$$
@@ -9015,6 +9014,7 @@ f_{\tau_a\mid\tau_a\leq T}(t)
 \end{cases}
 $$</p>
 <p>Esta distinción resulta fundamental para interpretar adecuadamente los resultados del experimento, puesto que excluir las trayectorias que no alcanzaron el umbral modifica las propiedades estadísticas de la distribución observada.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9203,7 +9203,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9213,7 +9213,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Los resultados obtenidos muestran una estrecha correspondencia entre las probabilidades empíricas estimadas mediante simulación Monte Carlo y las probabilidades teóricas obtenidas mediante la aproximación browniana.</p>
 <p>Se observa que la probabilidad de alcanzar o superar el umbral $a=20$ aumenta conforme se amplía el horizonte de observación.</p>
 <p>En particular, para un horizonte de $t=1000$ unidades de tiempo, el 52.02 % de las trayectorias simuladas alcanzaron o superaron el umbral establecido, mientras que la probabilidad teórica correspondiente es aproximadamente del 52.71 %.</p>
@@ -9239,6 +9238,7 @@ $$</p>
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9246,10 +9246,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Análisis de los incrementos de una caminata aleatoria simple
+<p><strong></strong>Ejemplo: Análisis de los incrementos de una caminata aleatoria simple</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Considérese una caminata aleatoria simple definida mediante</p>
 <p>$$
 X_t=X_{t-1}+\varepsilon_t,
@@ -9270,6 +9269,8 @@ h\in\{1,2,10,20\}.
 $$</p>
 <p>El objetivo de este experimento es analizar gráficamente el efecto que tiene la longitud del incremento sobre la dispersión y la estructura de dependencia temporal de los procesos resultantes.</p>
 <p>En particular, se busca identificar cómo la acumulación y superposición de las innovaciones aleatorias influyen en el comportamiento de los incrementos, así como contrastar las propiedades observadas empíricamente con los resultados teóricos desarrollados anteriormente.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9539,7 +9540,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -9549,7 +9550,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>En la figura se presentan los incrementos de una misma realización de una caminata aleatoria simple para diferentes longitudes $h\in\{1,2,10,20\}$.</p>
 <p>Se observa que, conforme aumenta la longitud del incremento, las fluctuaciones alrededor de cero presentan una mayor amplitud. Este comportamiento es consistente con la expresión teórica de su varianza,</p>
 <p>$$
@@ -9565,6 +9565,7 @@ $$</p>
 <p>dos incrementos consecutivos de longitud $h$ comparten $h-1$ innovaciones aleatorias, lo que induce una estructura de autocorrelación cuya intensidad aumenta conforme crece $h$.</p>
 <p>En particular, para $h=1$ se recupera el proceso de ruido blanco que dio origen a la caminata aleatoria, mientras que para $h&gt;1$ se obtienen procesos estacionarios en sentido débil con una estructura de dependencia temporal.</p>
 <p>Resulta especialmente interesante observar que, aunque todos estos procesos se encuentran centrados en cero, presentan diferentes estructuras de varianza y autocorrelación.</p>
+</div>
 </div>
 </div>
 </div>

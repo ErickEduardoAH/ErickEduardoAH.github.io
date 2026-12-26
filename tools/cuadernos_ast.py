@@ -18,6 +18,31 @@ index = BeautifulSoup((folder/'series-de-tiempo.html').read_text(), 'html.parser
 repo = 'ErickEduardoAH/Analisis-de-Series-de-Tiempo'
 exporter = HTMLExporter(template_name='lab', exclude_input_prompt=True,
                         exclude_output_prompt=True, embed_images=True)
+def protect_boxes(nb):
+    """Conservar los límites HTML mientras nbconvert interpreta el Markdown interior."""
+    tags = {}
+    for cell in nb.cells:
+        if cell.cell_type != 'markdown' or '<div' not in cell.source:
+            continue
+        stack = []
+        def marker(match):
+            tag = match.group()
+            if tag.startswith('</'):
+                if not stack:  # cierre sobrante en algunos originales
+                    return '\n\n'
+                stack.pop()
+            else:
+                stack.append(tag)
+                if 'border-left' in tag:
+                    tag = tag.replace('<div ', '<div class="ast-box" ', 1)
+            key = f'ASTBOXMARKER{len(tags)}END'
+            tags[key] = tag
+            return '\n\n'+key+'\n\n'
+        cell.source = re.sub(r'<div\b[^>]*>|</div>',marker,cell.source)
+        if stack:
+            raise ValueError('Caja sin cierre en '+cell.source[:80])
+    return tags
+
 for link in index.select('a[href^="./cuaderno/"]'):
     name = Path(link['href']).stem
     title = escape(link.find_parent('tr').td.get_text(strip=True))
@@ -30,14 +55,18 @@ for link in index.select('a[href^="./cuaderno/"]'):
         nb.cells.append(nb.cells.pop(0))
     first = nb.cells[0]
     first.source = re.sub(r'^\s*<h1\b.*?</h1>\s*<h2\b.*?</h2>\s*','', first.source, count=1, flags=re.S)
+    tags = protect_boxes(nb)
     html, _ = exporter.from_notebook_node(nb, resources={'metadata':{'path':str(source),'name':name}})
+    html = re.sub(r'<p>(ASTBOXMARKER\d+END)</p>',lambda m: tags.pop(m[1]),html)
+    if tags:
+        raise ValueError(f'Caja incompleta en {name}: {tags}')
     image = '../Recursos/Vol1/valcross.png'
     if image in html:
         data = base64.b64encode((source/image).read_bytes()).decode()
         html = html.replace('src="'+image+'"', 'src="data:image/png;base64,'+data+'"')
     html = re.sub(r'<title>.*?</title>',f'<title>{title} · Análisis de Series de Tiempo</title>',html,count=1)
     html = html.replace('lang="en"','lang="es"',1).replace('</head>',
-        '<link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>')
+        '<link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>')
     header = f"""<header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
       <h1>{title}</h1>

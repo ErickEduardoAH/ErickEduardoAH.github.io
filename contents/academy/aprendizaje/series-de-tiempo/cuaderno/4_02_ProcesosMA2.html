@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7824,13 +7824,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>En el proceso MA(1), el efecto de una innovación desaparece por completo a partir del segundo periodo. Además, su autocorrelación de primer orden no puede ser superior a 0.5 en valor absoluto, lo que limita las estructuras de dependencia que es capaz de representar.</p>
 <p>Una extensión natural consiste en incorporar una segunda innovación pasada. De esta manera se obtiene un proceso de medias móviles de segundo orden, denotado por MA(2), que permite describir perturbaciones con un efecto más prolongado y patrones de dependencia más diversos.</p>
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Proceso de medias móviles de segundo orden</h3>
 <p>Sea $\{\varepsilon_t\}$ un proceso de ruido blanco con media cero y varianza constante $\sigma_\varepsilon^2$.</p>
 <p>Se dice que el proceso estocástico $\{X_t\}$ es un proceso de medias móviles de segundo orden, MA(2), si satisface la ecuación</p>
@@ -7846,6 +7845,7 @@ $$</p>
 <li>$\theta_2\in\mathbb{R}$ es el parámetro de medias móviles asociado al segundo rezago, con $\theta_2\neq 0$.</li>
 <li>$\varepsilon_t$ es la innovación aleatoria en el instante $t$.</li>
 </ul>
+</div>
 <p>Obsérvese que la innovación $\varepsilon_t$ interviene únicamente en $X_t$, $X_{t+1}$ y $X_{t+2}$. A partir del tercer periodo, su efecto desaparece por completo. <strong>Un proceso MA(2) posee, por lo tanto, una memoria de exactamente dos periodos.</strong></p>
 <h3 id="Representaci%C3%B3n-mediante-el-operador-de-rezago">Representación mediante el operador de rezago<a class="anchor-link" href="#Representaci%C3%B3n-mediante-el-operador-de-rezago">¶</a></h3><p>Utilizando el operador de rezago $B$, definido por $B^j\varepsilon_t=\varepsilon_{t-j}$, podemos expresar el modelo como</p>
 <p>$$
@@ -7900,13 +7900,12 @@ $$</p>
 }
 $$</p>
 <p>deberán encontrarse dentro del círculo unitario, $|\lambda_1|&lt;1$ y $|\lambda_2|&lt;1$.</p>
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #2E8B57;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <h3 style="color:#000000">Región de invertibilidad del proceso MA(2)</h3>
 <p>Un proceso MA(2) es invertible si y solo si sus parámetros satisfacen simultáneamente las siguientes desigualdades,</p>
 <p>$$
@@ -7922,6 +7921,7 @@ $$</p>
 <p>$$
 (-2,1),\qquad(2,1),\qquad(0,-1).
 $$</p>
+</div>
 <p>Bajo esta condición, el proceso admite una representación autorregresiva de orden infinito, cuya influencia de las observaciones pasadas se desvanece conforme aumenta el rezago. Cuando las raíces recíprocas son reales, el decaimiento está determinado por sucesiones geométricas; cuando son complejas conjugadas, presenta oscilaciones amortiguadas.</p>
 <p>De esta representación se desprende la característica fundamental de los procesos MA(2) invertibles: <strong>su función de autocorrelación simple se trunca después del segundo rezago, mientras que su función de autocorrelación parcial presenta un decaimiento gradual.</strong> Se trata del comportamiento opuesto al de los procesos AR(2) estacionarios.</p>
 </div>
@@ -7969,16 +7969,17 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Funciones de autocorrelación simple y parcial de un proceso MA(2)
+<p><strong></strong>Ejemplo: Funciones de autocorrelación simple y parcial de un proceso MA(2)</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso de medias móviles de segundo orden</p>
 <p>$$
 X_t=1+\varepsilon_t-0.8\varepsilon_{t-1}+0.64\varepsilon_{t-2},
 \qquad \varepsilon_t\overset{\text{iid}}{\sim}\mathcal{N}(0,1).
 $$</p>
 <p>Se simulará una trayectoria de 1,000 observaciones, considerando un periodo de calentamiento (<em>burn-in</em>) de 200, con el propósito de comparar sus funciones de autocorrelación simple y parcial, tanto poblacionales como muestrales, y de analizar cómo se reflejan en ellas las raíces complejas conjugadas del polinomio de medias móviles.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8104,8 +8105,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple poblacional se trunca después del segundo rezago, con</p>
 <p>$$
 \rho(1)=\frac{\theta_1(1+\theta_2)}{1+\theta_1^2+\theta_2^2}=\frac{-0.8(1.64)}{2.0496}\approx-0.6401,
@@ -8114,6 +8114,7 @@ $$</p>
 $$</p>
 <p>Obsérvese que $|\rho(1)|&gt;0.5$, un valor que ningún proceso MA(1) puede alcanzar.</p>
 <p>Por su parte, las raíces recíprocas forman un par complejo conjugado, $\lambda_{1,2}=0.4\pm0.6928i$, con módulo $0.8&lt;1$, por lo que el proceso es invertible. Como consecuencia, la función de autocorrelación parcial presenta oscilaciones amortiguadas en lugar del decaimiento de un solo signo observado en el ejemplo del MA(1).</p>
+</div>
 </div>
 </div>
 </div>
@@ -8167,11 +8168,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple muestral reproduce el comportamiento de su contraparte poblacional: presenta dos valores de gran magnitud, $\widehat{\rho}(1)\approx-0.643$ y $\widehat{\rho}(2)\approx0.329$, y se trunca a partir del tercer rezago. Obsérvese que los rezagos $k=20$ y $k=21$ exceden ligeramente las bandas de Bartlett, lo cual es atribuible al azar al analizar simultáneamente 30 rezagos con una cobertura puntual del 95 %.</p>
 <p>Por su parte, la función de autocorrelación parcial muestral presenta oscilaciones amortiguadas que exceden las bandas de referencia en los primeros siete rezagos.</p>
 <p><strong>Es precisamente este patrón, truncamiento de la ACF después del segundo rezago y decaimiento gradual de la PACF, el que permite identificar un proceso MA(2).</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8183,10 +8184,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Cuatro modelos MA(2) con la misma función de autocorrelación
+<p><strong></strong>Ejemplo: Cuatro modelos MA(2) con la misma función de autocorrelación</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso de medias móviles de segundo orden</p>
 <p>$$
 X_t=1+\varepsilon_t-1.3\varepsilon_{t-1}+0.4\varepsilon_{t-2},
@@ -8200,6 +8200,8 @@ $$</p>
 \qquad \widehat{\varepsilon}_{0}=\widehat{\varepsilon}_{-1}=0.
 $$</p>
 <p>El propósito es ilustrar por qué se impone la condición de invertibilidad.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8458,14 +8460,14 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los cuatro modelos presentan exactamente la misma función de autocorrelación, $\rho(1)\approx-0.6386$ y $\rho(2)\approx0.1404$, por lo que resulta imposible distinguirlos a partir de ella.</p>
 <p>Sin embargo, únicamente el modelo 1 permite recuperar las innovaciones. Aunque la recursión comienza con valores iniciales incorrectos, el error disminuye geométricamente, puesto que $|\lambda_1|&lt;1$ y $|\lambda_2|&lt;1$. En los otros tres modelos, al menos una raíz recíproca es superior a la unidad y el error se amplifica conforme transcurre el tiempo.</p>
 <p>Obsérvese la semejanza con los procesos autorregresivos explosivos: en aquel caso divergía el proceso, mientras que ahora diverge la recuperación de sus innovaciones.</p>
 <p><strong>La invertibilidad no es una propiedad que pueda observarse en la función de autocorrelación, sino la condición que permite elegir, entre modelos equivalentes, el único cuyas innovaciones pueden obtenerse a partir de las observaciones pasadas.</strong></p>
 <p>La recuperación de las innovaciones resulta indispensable para el pronóstico, puesto que $\widehat{X}_{T+1|T}=\mu+\theta_1\widehat{\varepsilon}_T+\theta_2\widehat{\varepsilon}_{T-1}$ depende de valores que no se observan directamente. Obsérvese que los cuatro modelos son causales, como todo proceso de medias móviles; lo que distingue al modelo 1 es su invertibilidad.También se usan para estimar los parámetros y para diagnosticar los residuos.</p>
 <p>Un modelo no invertible sigue siendo un proceso válido y tiene un pronóstico lineal óptimo, pero este coincide con el de su equivalente invertible. Por eso no se pierde nada al elegir siempre el invertible.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8477,14 +8479,15 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Modelación del crecimiento trimestral del PNB de Estados Unidos
+<p><strong></strong>Ejemplo: Modelación del crecimiento trimestral del PNB de Estados Unidos</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos la tasa de crecimiento trimestral del producto nacional bruto (PNB) real de Estados Unidos, desde el segundo trimestre de 1947 hasta el primer trimestre de 1991. La serie contiene 176 observaciones expresadas en porcentaje.</p>
 <p>Cuando una economía recibe una perturbación inesperada, ¿cuánto tiempo permanece su efecto sobre el crecimiento? Si este se extiende únicamente durante algunos trimestres y después desaparece, un proceso de medias móviles puede resultar adecuado para describirlo.</p>
 <p>En este ejemplo se reservarán los últimos 24 trimestres como conjunto de prueba. A partir de las observaciones de entrenamiento, se verificará la estacionariedad de la serie, se identificarán los modelos candidatos mediante las funciones de autocorrelación y se compararán sus ajustes a través del AIC y el BIC.</p>
 <p><em>Fuente: Peña, Tiao y Tsay (2001), serie obtenida de Time Series Data Library (tsdl).</em></p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8605,10 +8608,10 @@ Observaciones                             151
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El estadístico de Dickey-Fuller aumentado es $-8.2235$, con un valor $p&lt;0.001$, por lo que se rechaza la hipótesis nula de raíz unitaria. Este resultado respalda el uso de un modelo estacionario para describir el crecimiento del PNB.</p>
 <p>Obsérvese que la prueba no fue necesaria en el ejemplo simulado, puesto que todo proceso MA(2) es estacionario por construcción. <strong>Al trabajar con datos reales, en cambio, el proceso generador es desconocido y la estacionariedad debe verificarse.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8660,11 +8663,11 @@ Observaciones                             151
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La función de autocorrelación simple muestral presenta dos valores que exceden las bandas de Bartlett, $\widehat{\rho}(1)\approx0.375$ y $\widehat{\rho}(2)\approx0.251$, y se trunca a partir del tercer rezago, lo cual sugiere un proceso MA(2).</p>
 <p>Por su parte, la función de autocorrelación parcial únicamente excede las bandas de referencia en el primer rezago. ¿Podría tratarse, en cambio, de un proceso AR(1)?</p>
 <p><strong>Las funciones de autocorrelación sugieren dos modelos candidatos: un MA(2) y un AR(1). Ajustaremos ambos y los compararemos mediante los criterios de información.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8776,8 +8779,7 @@ Observaciones                             151
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo MA(2) ajustado al crecimiento del PNB está dado por</p>
 <p>$$
 \boxed{
@@ -8786,6 +8788,7 @@ X_t=0.8030+\widehat{\varepsilon}_t+0.3048\,\widehat{\varepsilon}_{t-1}+0.2713\,\
 $$</p>
 <p>El crecimiento medio estimado es de 0.80 % trimestral y ambos parámetros de medias móviles son estadísticamente significativos ($p\leq0.001$). Asimismo, las raíces recíprocas forman un par complejo conjugado con módulo $0.521&lt;1$, por lo que el modelo es invertible.</p>
 <p><strong>Una perturbación inesperada conserva cerca del 30 % de su efecto en el trimestre siguiente y del 27 % en el segundo, y desaparece por completo a partir del tercero.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -8953,11 +8956,11 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los criterios de información no coinciden. El AIC favorece al MA(2) por 2.63 unidades, mientras que el BIC favorece al AR(1) por apenas 0.39, una diferencia que los hace prácticamente equivalentes bajo este criterio.</p>
 <p>La dualidad permite comprender este resultado. La representación MA($\infty$) del modelo AR(1) estimado tiene como primeros coeficientes $\psi_1=0.373$ y $\psi_2=0.373^2\approx0.139$, seguidos de valores cada vez más pequeños. Se trata, por lo tanto, de una estructura semejante a la del MA(2), aunque con un efecto menor en el segundo trimestre.</p>
 <p><strong>Cuando los criterios discrepan, la elección depende del propósito del análisis. El MA(2) reproduce mejor la autocorrelación del segundo rezago, mientras que el AR(1) ofrece una descripción más parsimoniosa.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9043,9 +9046,9 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Continuaremos el análisis con el modelo MA(2), que presenta el menor AIC y describe mejor la autocorrelación del segundo rezago. La prueba de Ljung-Box no rechaza la hipótesis nula de ausencia de autocorrelación residual en ninguno de los rezagos evaluados ($p&gt;0.29$), por lo que <strong>el modelo captura adecuadamente la dependencia lineal de la serie</strong>.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9216,8 +9219,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los pronósticos del modelo MA(2) están dados por</p>
 <p>$$
 \widehat{X}_{T+h|T}=
@@ -9229,6 +9231,7 @@ $$</p>
 $$</p>
 <p>Las innovaciones recuperadas únicamente contribuyen a los dos primeros pronósticos, de 0.93 y 0.96 %. A partir del tercer trimestre, el pronóstico coincide con el crecimiento medio estimado de 0.80 % y la amplitud del intervalo permanece constante.</p>
 <p><strong>La memoria de dos periodos del proceso determina también el horizonte en el que el modelo aporta información adicional a la media.</strong></p>
+</div>
 </div>
 </div>
 </div>
@@ -9346,10 +9349,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La validación cruzada temporal se realizó mediante 24 ventanas de pronóstico a un trimestre, reestimando los parámetros conforme se incorporaron nuevas observaciones.</p>
 <p>Los pronósticos responden a las innovaciones más recientes, aunque presentan una variabilidad mucho menor que la serie observada. Obsérvese que el modelo no anticipa la caída de 1986 ni la desaceleración de finales de 1990 y principios de 1991.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9475,12 +9478,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Los modelos MA(2) y AR(1) presentan un desempeño prácticamente idéntico, con un RMSE de 0.539 y 0.547 puntos porcentuales, respectivamente. <strong>La dualidad se manifiesta también en los pronósticos: dos estructuras distintas conducen a predicciones equivalentes.</strong></p>
 <p>Por otra parte, las 24 observaciones se encuentran dentro del intervalo de predicción, una cobertura del 100 % frente al 90 % nominal. ¿Se trata de un resultado favorable? No necesariamente: indica que los intervalos son demasiado amplios para este periodo.</p>
 <p>La explicación se encuentra en los datos. La desviación estándar del crecimiento disminuyó de 1.13 % en el entrenamiento a 0.59 % en la prueba, mientras que el modelo supone una varianza constante. Esta misma reducción explica en parte el bajo valor del MASE, 0.400, que compara los errores con la variabilidad del periodo de entrenamiento.</p>
 <p><strong>Un buen resultado numérico no siempre es mérito del modelo. Es indispensable verificar si las condiciones del periodo de prueba son semejantes a las del periodo de entrenamiento.</strong></p>
+</div>
 </div>
 </div>
 </div>

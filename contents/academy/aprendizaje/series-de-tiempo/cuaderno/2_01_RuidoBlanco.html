@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7909,14 +7909,14 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Simulación de un proceso de ruido blanco gaussiano
-</div>
+<p><strong></strong>Ejemplo: Simulación de un proceso de ruido blanco gaussiano</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Generaremos una realización de un proceso de ruido blanco gaussiano con una media y una varianza conocidas, utilizando una semilla aleatoria fija para garantizar la reproducibilidad de los resultados.</p>
 <p>Estudiaremos sus propiedades estadísticas y representaremos gráficamente sus funciones teóricas de autocovarianza, autocorrelación y autocorrelación parcial.</p>
 <p>Asimismo, mediante un diagrama de dispersión de observaciones consecutivas, exploraremos la ausencia de dependencia temporal entre los valores del proceso.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8122,7 +8122,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8132,10 +8132,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>El diagrama de dispersión presenta una nube de puntos aproximadamente circular, concentrada alrededor del punto $(\mu,\mu)=(10,10)$, sin una orientación predominante ni una estructura de dependencia aparente.</p>
 <p>Este patrón es característico de dos variables aleatorias gaussianas independientes con la misma media y varianza. La mayor concentración de observaciones alrededor de la media y su disminución progresiva hacia los extremos son consecuencia de la distribución normal.</p>
 <p>En particular, conocer el valor de $X_{t-1}$ no proporciona información adicional sobre el comportamiento de $X_t$, lo cual es consistente con la naturaleza independiente de las observaciones del ruido blanco gaussiano.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8170,7 +8170,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8180,10 +8180,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>La función de autocovarianza teórica del ruido blanco gaussiano presenta un único valor distinto de cero en el rezago $k=0$, correspondiente a la varianza del proceso, que en este caso es $\gamma(0)=\sigma^2=1$.</p>
 <p>Para cualquier rezago $k\neq 0$, la autocovarianza es nula como consecuencia de la independencia entre las observaciones del proceso.</p>
 <p>Asimismo, se aprecia la propiedad de simetría de la función de autocovarianza, dado que $\gamma(k)=\gamma(-k)$ para todo $k\in\mathbb{Z}$.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8218,7 +8218,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8228,10 +8228,10 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Las funciones de autocorrelación (ACF) y autocorrelación parcial (PACF) teóricas del ruido blanco gaussiano presentan un comportamiento idéntico. Ambas toman el valor de uno en el rezago cero y se anulan para cualquier rezago positivo.</p>
 <p>La ausencia de autocorrelación indica que no existe asociación lineal entre observaciones correspondientes a distintos instantes de tiempo. Por su parte, la autocorrelación parcial nula indica que tampoco existe asociación lineal entre dichas observaciones una vez eliminado el efecto de los rezagos intermedios.</p>
 <p>En consecuencia, los valores pasados del proceso carecen de capacidad predictiva sobre sus valores futuros, siendo la media del proceso el predictor óptimo bajo el criterio del error cuadrático medio.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8327,7 +8327,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8337,11 +8337,11 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>La gráfica muestra múltiples realizaciones de un mismo proceso de ruido blanco gaussiano, entre las cuales se destaca una trayectoria individual en azul oscuro.</p>
 <p>A pesar de que cada realización presenta una evolución distinta, todas fluctúan alrededor de la media teórica $\mu=10$, manteniendo una dispersión aproximadamente constante a lo largo del tiempo.</p>
 <p>La superposición de las trayectorias permite apreciar una mayor concentración de observaciones alrededor de la media, mientras que los valores extremos ocurren con menor frecuencia, en concordancia con la distribución gaussiana del proceso.</p>
 <p>Este ejemplo permite distinguir entre el proceso estocástico, que describe probabilísticamente el fenómeno, y una realización, que representa una de sus posibles evoluciones temporales.</p>
+</div>
 </div>
 </div>
 </div>

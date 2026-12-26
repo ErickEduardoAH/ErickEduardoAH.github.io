@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7827,7 +7827,7 @@ Medias móviles simples y ponderadas (WMA)
 </h3>
 <p>El método de medias móviles ponderadas (<em>Weighted Moving Average</em>, WMA) consiste en suavizar una serie de tiempo mediante una combinación lineal de observaciones consecutivas, asignando a cada una de ellas un peso que determina su importancia relativa dentro de la ventana de suavizamiento.</p>
 <p>A diferencia de la media móvil simple, este método permite asignar ponderaciones distintas a las observaciones de acuerdo con su posición dentro de la ventana.</p>
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -7837,7 +7837,6 @@ Medias móviles simples y ponderadas (WMA)
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Media móvil ponderada retrospectiva
 </h3>
@@ -7866,6 +7865,7 @@ $$</p>
 <p>$$
 S_t=\frac{1}{m}\sum_{j=0}^{m-1}x_{t-j}.
 $$</p>
+</div>
 <h3 id="Normalizaci%C3%B3n-de-la-m%C3%A1scara">Normalización de la máscara<a class="anchor-link" href="#Normalizaci%C3%B3n-de-la-m%C3%A1scara">¶</a></h3><p>Cuando las ponderaciones propuestas no suman uno, es necesario normalizarlas para preservar el nivel de una serie constante. Para ello, se define</p>
 <p>$$
 \widetilde{w}_j=
@@ -8016,7 +8016,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;   
             margin: 15px 0;
@@ -8026,7 +8026,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Optimización de las ponderaciones de la media móvil ponderada
 </h3>
@@ -8056,6 +8055,7 @@ W^{(0)}=
 $$</p>
 <p>Para resolver este problema se utilizará el método <strong>Sequential Least Squares Programming (SLSQP)</strong>, implementado en la función <code>minimize()</code> de SciPy, el cual permite minimizar una función objetivo de varias variables sujeta a restricciones de igualdad y desigualdad.</p>
 <p>Dado que la función objetivo es cuadrática y convexa, y las restricciones son lineales, el problema corresponde a uno de programación cuadrática convexa, por lo que cualquier mínimo local es también un mínimo global.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8115,13 +8115,13 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Optimización de las ponderaciones y selección del tamaño de la ventana para las temperaturas en Singapur
-</div>
+<p><strong></strong>Ejemplo: Optimización de las ponderaciones y selección del tamaño de la ventana para las temperaturas en Singapur</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div>
 <p>Retomemos la serie de temperaturas promedio diarias en Singapur con el propósito de analizar la influencia del tamaño de la ventana en el desempeño predictivo del método de medias móviles ponderadas.</p>
 <p>Para ello, se considerarán ventanas de tamaño $k=1,\ldots,13$, optimizando las ponderaciones correspondientes a cada una de ellas. Asimismo, se calculará el error cuadrático medio mínimo sobre un periodo de evaluación común, con el fin de realizar una comparación homogénea e identificar un tamaño de ventana adecuado mediante el criterio del codo.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8395,7 +8395,7 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8405,8 +8405,8 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>De acuerdo con el criterio del codo, se selecciona una ventana de tamaño $k=4$, ya que, a partir de este valor, incrementar el número de observaciones consideradas produce reducciones marginales en el error cuadrático medio. De esta manera, se busca mantener un equilibrio entre la precisión de los pronósticos y la complejidad del modelo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8528,7 +8528,7 @@ Convergencia: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #1F4E79;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8538,10 +8538,10 @@ Convergencia: True
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <p>Se observa que la media móvil ponderada, con una ventana de tamaño $k=4$ y ponderaciones optimizadas, permite suavizar las fluctuaciones de corto plazo y capturar los cambios en el nivel de la serie.</p>
 <p>Durante el periodo de prueba, los pronósticos convergen rápidamente hacia un valor constante, cercano a los $28.85\,^\circ\mathrm{C}$. Este comportamiento se debe a que, conforme aumenta el horizonte de pronóstico, las observaciones originales de la ventana son sustituidas progresivamente por los propios valores pronosticados.</p>
 <p>Como resultado, el método presenta un comportamiento similar al del suavizamiento exponencial simple para horizontes de pronóstico largos.</p>
+</div>
 </div>
 </div>
 </div>

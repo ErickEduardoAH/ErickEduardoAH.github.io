@@ -7793,7 +7793,7 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css"></head>
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../../../../assets/css/cuadernos-ast.css?v=2"></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main><header class="ast">
       <a class="volume" href="../series-de-tiempo.html" target="_top">Análisis de Series de Tiempo · Volumen I</a>
@@ -7824,7 +7824,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Una extensión natural del proceso autorregresivo de primer orden consiste en incorporar una dependencia lineal respecto a las dos observaciones inmediatamente anteriores.</p>
 <p>La incorporación de un segundo parámetro autorregresivo permite representar estructuras de dependencia temporal más complejas, incluyendo comportamientos oscilatorios amortiguados y ciclos estocásticos.</p>
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;
             margin: 15px 0;
@@ -7834,7 +7834,6 @@ a.anchor-link {
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Proceso autorregresivo de segundo orden
 </h3>
@@ -7852,6 +7851,7 @@ $$</p>
 <li>$\phi_2\in\mathbb{R}$ es el parámetro autorregresivo asociado al segundo rezago.</li>
 <li>$\varepsilon_t$ es la innovación aleatoria en el instante $t$.</li>
 </ul>
+</div>
 <p>En particular, cuando $\phi_0=0$, se obtiene la expresión</p>
 <p>$$
 X_t=\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t.
@@ -7874,10 +7874,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Caso 1. Raíces reales, positivas y distintas
+<p><strong></strong>Ejemplo: Caso 1. Raíces reales, positivas y distintas</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso autorregresivo de segundo orden</p>
 <p>$$
 X_t=0.7+1.1X_{t-1}-0.24X_{t-2}+\varepsilon_t,
@@ -7888,6 +7887,8 @@ $$</p>
 \lambda_1=0.8,\qquad \lambda_2=0.3.
 $$</p>
 <p>Se simulará una trayectoria de 1,000 observaciones para estudiar el comportamiento del proceso y comparar sus funciones de autocorrelación simple y parcial, tanto poblacionales como muestrales.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8037,7 +8038,7 @@ $$</p>
 <p>$$
 |\lambda_1|&lt;1,\qquad |\lambda_2|&lt;1.
 $$</p>
-<div style="background-color: #F3F4F5;
+<div class="ast-box" style="background-color: #F3F4F5;
             border-left: 4px solid #2E8B57;
             padding: 12px 18px;
             margin: 15px 0;
@@ -8047,7 +8048,6 @@ $$</p>
             max-width: 100%;
             overflow-wrap: break-word;
             white-space: normal;">
-</div>
 <h3 style="color:#000000">
 Región de estacionariedad del proceso AR(2)
 </h3>
@@ -8065,6 +8065,7 @@ $$</p>
 <p>$$
 (-2,-1),\qquad(2,-1),\qquad(0,1).
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -8123,13 +8124,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Las raíces recíprocas $\lambda_1=0.8$ y $\lambda_2=0.3$ son reales, positivas y se encuentran dentro del círculo unitario, por lo que el proceso satisface la condición de estabilidad.</p>
 <p>La función de autocorrelación simple presenta un decaimiento monótono hacia cero, determinado por una combinación de dos sucesiones geométricas asociadas a las raíces recíprocas.</p>
 <p>Por su parte, la función de autocorrelación parcial se trunca después del segundo rezago,</p>
@@ -8139,6 +8139,7 @@ $$</p>
 \phi_{kk}=0,\quad k&gt;2.
 $$</p>
 <p>Obsérvese que, aunque el parámetro $\phi_1=1.1$ es superior a la unidad, el proceso es estacionario bajo su representación causal. Esto ilustra la importancia de evaluar conjuntamente los parámetros autorregresivos mediante las raíces del polinomio característico.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8191,16 +8192,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La ACF muestral reproduce el decaimiento gradual característico del proceso AR(2) con raíces reales positivas y distintas, aunque presenta desviaciones respecto a su contraparte poblacional en los rezagos mayores.</p>
 <p>Por su parte, la PACF muestra dos autocorrelaciones parciales claramente significativas en los primeros rezagos, seguidas de estimaciones próximas a cero, con algunas excedencias aisladas atribuibles posiblemente a la variabilidad muestral.</p>
 <p>Este comportamiento es compatible con la estructura de dependencia de un proceso AR(2).</p>
+</div>
 </div>
 </div>
 </div>
@@ -8212,10 +8213,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Caso 2. Raíces reales, positivas y repetidas
+<p><strong></strong>Ejemplo: Caso 2. Raíces reales, positivas y repetidas</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso autorregresivo de segundo orden</p>
 <p>$$
 X_t=0.5+1.4X_{t-1}-0.49X_{t-2}+\varepsilon_t,
@@ -8226,6 +8226,8 @@ $$</p>
 \lambda_1=\lambda_2=0.7.
 $$</p>
 <p>Se simulará una trayectoria de 1,000 observaciones para analizar el efecto de la multiplicidad de las raíces sobre la estructura de autocorrelación del proceso y comparar los resultados con el caso anterior.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8345,13 +8347,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Las raíces recíprocas son reales, positivas y coincidentes, $\lambda_1=\lambda_2=0.7$. Ambas se encuentran dentro del círculo unitario, garantizando la estabilidad del proceso.</p>
 <p>La multiplicidad de las raíces determina que la ACF poblacional presente un decaimiento de la forma</p>
 <p>$$
@@ -8363,6 +8364,7 @@ $$</p>
 \phi_{22}=-0.49,\qquad
 \phi_{kk}=0,\quad k&gt;2.
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -8415,16 +8417,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La ACF muestral presenta un decaimiento gradual durante los primeros rezagos, seguido de pequeñas fluctuaciones negativas dentro de las bandas de Bartlett.</p>
 <p>La PACF muestra dos valores predominantes, positivo en el primer rezago y negativo en el segundo, consistentes con sus valores poblacionales. Las ligeras excedencias en los rezagos $k=6$ y $k=11$ son compatibles con la variabilidad muestral.</p>
 <p>Al igual que en el caso de raíces reales distintas, se conserva el patrón de truncamiento de la PACF característico de un proceso AR(2).</p>
+</div>
 </div>
 </div>
 </div>
@@ -8436,10 +8438,9 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Caso 3. Raíces complejas conjugadas
+<p><strong></strong>Ejemplo: Caso 3. Raíces complejas conjugadas</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>Consideremos el proceso autorregresivo de segundo orden</p>
 <p>$$
 X_t=0.5+1.2X_{t-1}-0.7X_{t-2}+\varepsilon_t,
@@ -8450,6 +8451,8 @@ $$</p>
 \lambda_{1,2}=0.6\pm0.5831i.
 $$</p>
 <p>Se simulará una trayectoria de 1,000 observaciones para estudiar el comportamiento oscilatorio del proceso, determinar su periodo teórico y analizar el efecto de las raíces complejas conjugadas sobre su estructura de autocorrelación.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -8567,13 +8570,12 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Las raíces recíprocas son complejas conjugadas y presentan un módulo común $|\lambda_1|=|\lambda_2|\approx0.8367&lt;1$, por lo que el proceso satisface la condición de estabilidad.</p>
 <p>La ACF poblacional presenta oscilaciones amortiguadas cuya amplitud decrece geométricamente. El módulo de las raíces determina la velocidad de amortiguamiento, mientras que su argumento determina la frecuencia de las oscilaciones.</p>
 <p>Por su parte, la PACF conserva el truncamiento característico de un proceso AR(2),</p>
@@ -8582,6 +8584,7 @@ $$</p>
 \phi_{22}=-0.7,\qquad
 \phi_{kk}=0,\quad k&gt;2.
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -8656,16 +8659,16 @@ Periodo teórico: 8.1482 observaciones
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Al representar únicamente las últimas observaciones, se aprecia con mayor claridad el comportamiento oscilatorio del proceso AR(2) con raíces complejas conjugadas.</p>
 <p>Las oscilaciones presentan una duración aproximadamente compatible con el periodo teórico calculado de $T\approx8.15$ observaciones. Sin embargo, tanto su amplitud como su duración varían debido a la incorporación continua de innovaciones aleatorias.</p>
 <p>Este comportamiento es característico de los <strong>ciclos estocásticos</strong>, cuya frecuencia de oscilación está determinada por el argumento de las raíces recíprocas complejas conjugadas.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8718,15 +8721,15 @@ Periodo teórico: 8.1482 observaciones
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La ACF muestral presenta oscilaciones amortiguadas características de un proceso AR(2) con raíces complejas conjugadas. Obsérvese la presencia de máximos locales alrededor de los rezagos $k=8$ y $k=17$, en concordancia con el periodo teórico de $T\approx8.15$ observaciones.</p>
 <p>Por su parte, la PACF presenta dos valores predominantes en los primeros rezagos, seguidos de estimaciones próximas a cero, conservando el patrón de truncamiento característico de un proceso AR(2).</p>
+</div>
 </div>
 </div>
 </div>
@@ -8981,18 +8984,18 @@ Periodo teórico: 8.1482 observaciones
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La ACF muestral presenta un comportamiento oscilatorio, alternando entre correlaciones positivas y negativas. Por su parte, la PACF muestra dos autocorrelaciones parciales significativas en los primeros rezagos, mientras que las restantes permanecen dentro de las bandas de referencia.</p>
 <p>Este comportamiento guarda semejanza con el tercer caso estudiado anteriormente y sugiere la posibilidad de representar la dinámica de las anomalías térmicas mediante un proceso AR(2) con raíces complejas conjugadas.</p>
 <p>$$
 \boxed{X_t=\phi_0+\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t.}
 $$</p>
+</div>
 </div>
 </div>
 </div>
@@ -9004,14 +9007,15 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="border:1px solid #B0B0B0; border-radius:0;">
 <div style="background-color:#B0B0B0; color:white; padding:8px 15px;">
-<strong>Ejemplo:</strong> Modelación del Índice Oceánico de El Niño mediante un proceso AR(2)
+<p><strong></strong>Ejemplo: Modelación del Índice Oceánico de El Niño mediante un proceso AR(2)</p>
 </div>
 <div style="background-color:#F7F8FA; color:#222222; padding:15px; text-align:justify;">
-</div></div>
 <p>El Índice Oceánico de El Niño (<em>Oceanic Niño Index</em>, ONI) es un indicador climático basado en las anomalías de la temperatura superficial del océano Pacífico en la región Niño 3.4, utilizado para identificar y estudiar los episodios de El Niño y La Niña.</p>
 <p>En este ejemplo utilizaremos los registros históricos de temperatura superficial y anomalías térmicas correspondientes al periodo 1950–2026. A partir de los promedios móviles trimestrales originales, seleccionaremos trimestres sin superposición y posteriormente construiremos una serie de promedios semestrales.</p>
 <p>El objetivo es estudiar la estructura de dependencia temporal de las anomalías térmicas y evaluar la capacidad de un proceso AR(2) para representar su comportamiento oscilatorio.</p>
 <p><strong>Fuente:</strong> <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">Climate Prediction Center, National Oceanic and Atmospheric Administration (NOAA)</a>.</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9223,16 +9227,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La ACF muestral del ONI presenta un comportamiento oscilatorio amortiguado, con autocorrelaciones inicialmente positivas que posteriormente adquieren valores negativos y convergen gradualmente hacia cero.</p>
 <p>La PACF muestra dos valores predominantes en los primeros rezagos, $\widehat{\phi}_{11}\approx0.79$ y $\widehat{\phi}_{22}\approx-0.52$, seguidos de pequeñas fluctuaciones alrededor de cero, con algunas excedencias aisladas de las bandas de referencia.</p>
 <p>Este comportamiento guarda semejanza con el tercer caso estudiado anteriormente y sugiere como modelo candidato un proceso AR(2) con raíces complejas conjugadas.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9300,15 +9304,15 @@ Observaciones                             280
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>La prueba de Dickey-Fuller aumentada arroja un estadístico de $-7.269950$, inferior a los valores críticos correspondientes a los tres niveles de significancia considerados.</p>
 <p>En consecuencia, se rechaza la hipótesis nula de raíz unitaria incluso al 1 %, obteniendo evidencia estadística en favor de la estacionariedad del ONI alrededor de una media constante.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9457,13 +9461,12 @@ Periodo estimado: 2.6640 años
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>El modelo autorregresivo estimado para el Índice Oceánico de El Niño está dado por</p>
 <p>$$
 \boxed{X_t=0.0078+1.2073X_{t-1}-0.5275X_{t-2}+\varepsilon_t.}
@@ -9479,6 +9482,7 @@ $$</p>
 \boxed{\widehat{T}=\frac{2\pi}{\widehat{\omega}}\approx10.66\text{ trimestres}\approx2.66\text{ años}.}
 $$</p>
 <p>Este resultado sugiere que el modelo captura una dinámica cíclica de aproximadamente 32 meses, cuya amplitud y duración pueden variar debido a las perturbaciones aleatorias.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9568,16 +9572,16 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5;
+<div class="ast-box" style="background-color:#F3F4F5;
             border-left:4px solid #1F4E79;
             padding:12px 18px;
             margin:15px 0;
             color:#333333;
             text-align:justify;">
-</div>
 <p>Los residuos del modelo AR(2) fluctúan alrededor de cero, con una dispersión relativamente estable y una distribución aproximadamente simétrica.</p>
 <p>La ACF presenta excedencias en los rezagos $k=8$ y $k=29$, mientras que en la PACF únicamente destaca el rezago $k=8$, equivalente a dos años.</p>
 <p>Aunque no se aprecia un patrón sistemático de dependencia temporal, aplicaremos las pruebas de Box-Pierce y Ljung-Box para evaluar conjuntamente la significancia de las autocorrelaciones residuales.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9691,9 +9695,9 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>Las pruebas de Ljung-Box y Box-Pierce no rechazan la hipótesis nula de ausencia conjunta de autocorrelación residual al 5 % de significancia, salvo para los primeros 10 rezagos. Este resultado es consistente con la autocorrelación observada en el octavo rezago y sugiere que el modelo AR(2) captura gran parte de la dependencia temporal de la serie, aunque persisten indicios de estructura residual.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9920,10 +9924,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>La validación cruzada temporal se realizó mediante 20 ventanas de pronóstico a un trimestre, reestimando los parámetros del modelo AR(2) conforme se incorporaron nuevas observaciones.</p>
 <p>El modelo logra reproducir razonablemente la dinámica oscilatoria del ONI a corto plazo, aunque presenta cierto retraso ante los cambios de dirección y tiende a subestimar las anomalías positivas de mayor magnitud.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10008,10 +10012,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>El modelo AR(2) presenta un error absoluto medio (MAE) de $0.3651\,^\circ\mathrm{C}$ y una raíz del error cuadrático medio (RMSE) de $0.4354\,^\circ\mathrm{C}$. Los valores del MASE y RMSSE, ambos inferiores a la unidad, indican que los errores de pronóstico son menores que los errores de referencia del método ingenuo calculados sobre el conjunto de entrenamiento.</p>
 <p>Dado que las anomalías térmicas pueden tomar valores negativos y cercanos a cero, las métricas porcentuales como el MAPE pueden resultar engañosas. Por ello, se priorizan las métricas absolutas y escaladas para evaluar el desempeño predictivo del modelo.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10152,10 +10156,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
-</div>
+<div class="ast-box" style="background-color:#F3F4F5; border-left:4px solid #1F4E79; padding:12px 18px; margin:15px 0; color:#333333; text-align:justify;">
 <p>De las 20 observaciones evaluadas, 18 se encuentran dentro de los intervalos de predicción, alcanzando una cobertura empírica del 90 %, coincidente con el nivel nominal establecido.</p>
 <p>Las dos observaciones que exceden el límite superior corresponden a los últimos trimestres evaluados, durante los cuales se presenta un incremento pronunciado de las anomalías térmicas. Este comportamiento evidencia las dificultades del modelo para anticipar cambios abruptos de gran magnitud.</p>
+</div>
 </div>
 </div>
 </div>
