@@ -1,0 +1,6 @@
+.DS_Store
+contents/academy/aprendizaje/
+contents/academy/coursesnb/
+assets/images/portadas/
+*.ipynb
+.ipynb_checkpoints/
