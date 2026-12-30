@@ -8,8 +8,10 @@
     function updateThemeButton() {
         const dark = root.dataset.theme === 'dark';
         theme.setAttribute('aria-pressed', String(dark));
-        theme.title = dark ? 'Activar modo claro' : 'Activar modo oscuro';
-        theme.firstElementChild.className = dark ? 'fa fa-sun-o' : 'fa fa-moon-o';
+        theme.title = root.lang === 'en'
+            ? (dark ? 'Use light mode' : 'Use dark mode')
+            : (dark ? 'Activar modo claro' : 'Activar modo oscuro');
+        if (theme.firstElementChild.matches('i')) theme.firstElementChild.className = dark ? 'fa fa-sun-o' : 'fa fa-moon-o';
     }
     updateThemeButton();
     theme.addEventListener('click', function () {
