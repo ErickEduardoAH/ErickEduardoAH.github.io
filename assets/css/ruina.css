@@ -3,7 +3,7 @@
 #ruina .intro small { color:#bcdafc; letter-spacing:.12em; text-transform:uppercase; font-size:12px; }
 #ruina h1 { color:white; font:400 clamp(36px,5vw,60px)/1.1 var(--academic-font); margin:20px 0 6px; }
 #ruina .intro p { margin:0; font-style:italic; }
-#ruina section { padding:36px var(--content-gutter, 22px); }
+#ruina > section { padding:clamp(32px,4vw,58px) var(--content-gutter, 22px); border-bottom:1px solid var(--divider-color); }
 #ruina p { margin-bottom:16px; }
 #ruina h3 { font:700 22px var(--academic-font); color:var(--heading-color); margin:28px 0 12px; }
 #ruina .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:18px 32px; background:var(--stripe); padding:20px; border-radius:10px; }
