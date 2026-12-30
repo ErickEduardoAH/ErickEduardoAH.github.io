@@ -1,141 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <title>El secreto mejor guardado de los casinos · Laboratorio de ideas</title>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="La ruina del jugador. Descubre cómo cambia el riesgo de perderlo todo al pasar del 50 % al 49 % por apuesta.">
-    <link rel="shortcut icon" href="../../favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Continuar a erickaguilar.com</title>
+    <link rel="canonical" href="https://erickaguilar.com/contents/laboratorio/ruina-del-jugador">
+    <meta http-equiv="refresh" content="0; url=https://erickaguilar.com/contents/laboratorio/ruina-del-jugador">
     <script>
-        try {
-            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-        } catch (error) { /* El almacenamiento puede estar desactivado. */ }
+        location.replace("https://erickaguilar.com/contents/laboratorio/ruina-del-jugador" + location.search + location.hash);
     </script>
-    <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/axioma.css">
-    <link rel="stylesheet" href="../../assets/css/ruina.css?v=6">
 </head>
 <body>
-    <main id="content">
-<article id="ruina">
-<header class="intro">
-    <img class="banner-symbol" src="../../assets/icons/lucide/flask-conical.svg" alt="" width="32" height="32">
-    <small><a href="index.html#content" style="color:inherit;text-decoration:underline">Laboratorio de ideas</a> &nbsp; / &nbsp; Probabilidad</small>
-    <h1>El secreto mejor guardado de los casinos</h1>
-    <p>La ruina del jugador</p>
-</header>
-<section class="section">
-<h2 class="heading"><span class="section-icon icon-book-open"></span>Una moneda de diferencia</h2>
-<p>Imagínate que entras a un casino con 50 monedas en el bolsillo. La casa pone otras 50 sobre la mesa. En cada jugada, una moneda cambia de manos. El juego termina cuando uno de los dos se queda con las 100.</p>
-<p>Si ambos tienen la misma probabilidad de ganar cada apuesta, ¿qué tan probable es que salgas del casino sin una sola moneda? Seguro pensaste en un 50 %. Y tienes razón.</p>
-<p>Ahora deja una moneda en casa. Llegas con 49 y el casino conserva sus 50. Además, tu probabilidad de ganar cada apuesta baja del 50 % al 49 %. Antes de seguir leyendo, haz una apuesta mental. <strong>¿Qué probabilidad tienes ahora de perderlo todo?</strong></p>
-</section>
-<section class="section">
-<h2 class="heading"><span class="section-icon icon-waypoints"></span>Una jugada a la vez</h2>
-<p>Volvamos a las 50 monedas. Si ganas la primera apuesta, tendrás 51. Si pierdes, tendrás 49. En la segunda jugada puedes volver a tener 50 por dos caminos distintos. ¿Importa cuál seguiste?</p>
-<figure class="example">
-<svg viewBox="0 0 340 218" role="img" aria-label="Desde 50 se pasa a 51 o 49. Después de dos apuestas se puede tener 52, 50 o 48 monedas.">
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs>
-<g stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)">
-<path d="M56 102L148 70"/><path d="M56 116L148 148"/><path d="M190 57L282 27"/><path d="M190 71L282 102"/><path d="M190 147L282 116"/><path d="M190 161L282 191"/>
-</g>
-<g fill="var(--page-background)" stroke="currentColor" stroke-width="1.5">
-<circle cx="36" cy="109" r="19"/><circle cx="169" cy="64" r="19"/><circle cx="169" cy="154" r="19"/><circle cx="303" cy="21" r="19"/><circle cx="303" cy="109" r="19"/><circle cx="303" cy="197" r="19"/>
-</g>
-<g fill="currentColor" text-anchor="middle" font-size="15">
-<text x="36" y="114">50</text><text x="169" y="69">51</text><text x="169" y="159">49</text><text x="303" y="26">52</text><text x="303" y="114">50</text><text x="303" y="202">48</text>
-<g font-style="italic"><text x="99" y="74">p</text><text x="99" y="155">q</text><text x="236" y="29">p</text><text x="236" y="75">q</text><text x="236" y="154">p</text><text x="236" y="197">q</text></g></g>
-</svg>
-<figcaption>En cada ronda subes una moneda con probabilidad <em>p</em> o bajas una con probabilidad <em>q = 1 − p</em>.</figcaption>
-</figure>
-<p>En este juego las apuestas son independientes y las probabilidades se mantienen fijas. Para saber qué puede pasar con tu capital en la siguiente ronda basta con contar las monedas que tienes ahora. Esa es la propiedad de una <strong>cadena de Markov</strong>.</p>
-<p>Para ver una partida completa, pongamos cinco monedas de cada lado. Fíjate en lo que ocurre en la segunda jugada.</p>
-<figure class="example">
-<svg viewBox="0 0 340 180" role="img" aria-label="Capital tras cada jugada, desde el inicio. 5, 4, 5, 4, 3, 4, 3, 2, 1 y 0 monedas.">
-<g fill="currentColor" font-size="12" text-anchor="middle">
-<path d="M30 135H318" stroke="currentColor" opacity=".2"/><text x="15" y="139">0</text><path d="M30 114H318" stroke="currentColor" opacity=".2"/><text x="15" y="118">1</text><path d="M30 93H318" stroke="currentColor" opacity=".2"/><text x="15" y="97">2</text><path d="M30 72H318" stroke="currentColor" opacity=".2"/><text x="15" y="76">3</text><path d="M30 51H318" stroke="currentColor" opacity=".2"/><text x="15" y="55">4</text><path d="M30 30H318" stroke="currentColor" opacity=".2"/><text x="15" y="34">5</text>
-<text x="54" y="15">Monedas</text><text x="173" y="176">Jugada</text>
-<path d="M30 30L62 51L94 30L126 51L158 72L190 51L222 72L254 93L286 114L318 135" fill="none" stroke="currentColor" stroke-width="2"/>
-<circle cx="30" cy="30" r="4"/><text x="30" y="154">0</text><circle cx="62" cy="51" r="4"/><text x="62" y="154">1</text><circle cx="94" cy="30" r="4"/><text x="94" y="154">2</text><circle cx="126" cy="51" r="4"/><text x="126" y="154">3</text><circle cx="158" cy="72" r="4"/><text x="158" y="154">4</text><circle cx="190" cy="51" r="4"/><text x="190" y="154">5</text><circle cx="222" cy="72" r="4"/><text x="222" y="154">6</text><circle cx="254" cy="93" r="4"/><text x="254" y="154">7</text><circle cx="286" cy="114" r="4"/><text x="286" y="154">8</text><circle cx="318" cy="135" r="4"/><text x="318" y="154">9</text>
-</g></svg>
-<figcaption>En la segunda jugada recuperas tus cinco monedas. Siete apuestas después te quedas sin nada.</figcaption></figure>
-<p>Esta trayectoria cuenta la historia de una partida. Para averiguar con qué frecuencia termina así, podemos repetir el juego miles de veces.</p>
-<h3>La fórmula de la ruina del jugador</h3>
-<p>También podemos calcular la probabilidad de quedarnos sin monedas antes de ganar todas las que hay en la mesa. La llamaremos <em>R(i)</em>.</p>
-<ul>
-<li><em>i</em> es el número de monedas con las que empiezas.</li>
-<li><em>N</em> es el total de monedas que ponen en juego la casa y tú.</li>
-<li><em>p</em> es la probabilidad de ganar cada apuesta y <em>q = 1 − p</em> es la de perderla.</li>
-</ul>
-<p class="formula">R(i) = p R(i + 1) + q R(i − 1).</p>
-<p>El juego termina en cualquiera de los dos extremos, de modo que <em>R(0) = 1</em> y <em>R(N) = 0</em>. Si <em>p = ½</em>, la solución es</p>
-<p class="formula">R(i) = (N − i) / N.</p>
-<p>Si 0 &lt; <em>p</em> &lt; 1 y <em>p ≠ ½</em>, escribimos <em>r = q/p</em> y obtenemos</p>
-<p class="formula">R(i) = (r<sup>i</sup> − r<sup>N</sup>) / (1 − r<sup>N</sup>).</p>
-<p>Si siempre pierdes (<em>p = 0</em>), la ruina es segura. Si siempre ganas (<em>p = 1</em>), es imposible.</p>
-<p>Con cinco monedas por lado y apuestas justas, la fórmula de la ruina del jugador nos da directamente esa probabilidad. Obtenemos <strong>R(5) = (10 − 5) / 10 = 50 %</strong>. Con la simulación podemos ver con qué frecuencia ocurre en la práctica.</p>
-</section>
-<section class="section">
-<h2 class="heading"><span class="section-icon icon-list-ordered"></span>Tu turno en la mesa</h2>
-<p>Prueba primero una partida con tus 49 monedas y las 50 de la casa. Después simula 10,000 partidas y compara la proporción de veces que te arruinas con tu respuesta inicial.</p>
-<div class="controls">
-<div class="setting">
-    <label id="capitalLabel" for="capitalValue">Tus monedas</label>
-    <input type="number" inputmode="numeric" required id="capitalValue" min="1" max="100" value="49" aria-describedby="capitalError">
-    <input type="range" id="capital" min="1" max="100" value="49" aria-labelledby="capitalLabel">
-    <small id="capitalError" role="alert"></small>
-</div>
-<div class="setting">
-    <label id="houseLabel" for="houseValue">Monedas de la casa</label>
-    <input type="number" inputmode="numeric" required id="houseValue" min="1" max="100" value="50" aria-describedby="houseError">
-    <input type="range" id="house" min="1" max="100" value="50" aria-labelledby="houseLabel">
-    <small id="houseError" role="alert"></small>
-</div>
-<div class="setting">
-    <label id="chanceLabel" for="chanceValue">Ganar una ronda (%)</label>
-    <input type="number" inputmode="numeric" required id="chanceValue" min="0" max="100" value="49" aria-describedby="chanceError">
-    <input type="range" id="chance" min="0" max="100" value="49" aria-labelledby="chanceLabel">
-    <small id="chanceError" role="alert"></small>
-</div>
-<div class="setting">
-    <label id="runsLabel" for="runsValue">Partidas</label>
-    <input type="number" inputmode="numeric" required id="runsValue" min="100" max="10000" step="100" value="10000" aria-describedby="runsError">
-    <input type="range" id="runs" min="100" max="10000" step="100" value="10000" aria-labelledby="runsLabel">
-    <small id="runsError" role="alert"></small>
-</div>
-</div>
-<div class="actions"><button id="play">Jugar una partida</button><button id="simulate">Simular 10,000 partidas</button><button id="reset">Reiniciar</button></div>
-<small>Máximo de 10,000 partidas por simulación y <data id="roundLimit" value="100000">100,000</data> rondas por partida. Las partidas inconclusas se reportan por separado.</small>
-<noscript>Activa JavaScript para ejecutar el simulador.</noscript>
-<p id="status" role="status"></p>
-<figure id="pathFigure" hidden><h3>Capital por ronda</h3><svg id="pathChart" role="img" aria-label="Trayectoria del capital en monedas"></svg><figcaption id="pathNote"></figcaption></figure>
-<div id="summary" hidden>
-<h3>Probabilidad de ruina</h3>
-<div class="bar">Simulación <strong id="observed"></strong><div><i id="empirical"></i></div></div>
-<div class="bar">Teoría <strong id="expected"></strong><div><i id="theory"></i></div></div>
-<figure><h3>Duración de las partidas</h3><svg id="histogram" role="img" aria-label="Número de partidas por intervalo de duración"></svg><figcaption id="duration"></figcaption></figure>
-</div>
-</section>
-<section class="section">
-<h2 class="heading"><span class="section-icon icon-feather"></span>¿Cuánto cuesta un punto porcentual?</h2>
-<p>Al sustituir <em>i = 49</em>, <em>N = 99</em> y <em>r = 51/49</em> en la fórmula de la ruina del jugador, obtenemos una probabilidad de perderlo todo del <strong>88.15 %</strong>. ¡Casi nueve de cada diez partidas!</p>
-<p>¿Cuánto de ese cambio se debe a la moneda que dejaste en casa? Si jugaras con esas mismas 49 monedas y cada ronda siguiera siendo justa, tu riesgo de ruina sería del 50.51 %. La moneda explica apenas medio punto porcentual. El resto se debe a repetir una y otra vez una apuesta ligeramente desfavorable.</p>
-<figure><svg id="curve" role="img" aria-label="Probabilidad de ruina según la probabilidad de ganar una ronda, en porcentajes"></svg><figcaption id="curveNote"></figcaption></figure>
-</section>
-<section class="section">
-<h2 class="heading"><span class="section-icon icon-feather"></span>El secreto está en el cero</h2>
-<p>Piensa en la ruleta europea. Hay 18 casillas rojas, 18 negras y un cero. Si apuestas al rojo y pierdes la apuesta completa cuando sale el cero, tienes 18 formas de ganar y 19 de perder. Tu probabilidad de ganar es de 18/37, aproximadamente un 48.65 %.</p>
-<p>Por cada 37 apuestas de una moneda al rojo, en promedio ganas 18 monedas y pierdes 19. La diferencia es una sola moneda. Una buena racha puede ocultar esa pequeña ventaja de la casa durante muchas jugadas.</p>
-<p>¿Recuerdas la moneda que dejaste en casa? Ahora vuelve al simulador, fija la probabilidad en 49 % y juega con cinco monedas por lado. Después sube a 50 por lado. Si en ambos casos empiezas justo a medio camino, ¿por qué cambia tanto tu riesgo de ruina?</p>
-</section>
-<a class="lab-return" href="index.html#content">Volver al Laboratorio de ideas</a>
-</article>
-<script src="../../assets/js/ruina.js?v=5"></script>
-</main>
-    <script src="../../assets/js/axioma.js?v=2"></script>
-    <script src="../../assets/js/reading.js?v=7"></script>
+    <p><a href="https://erickaguilar.com/contents/laboratorio/ruina-del-jugador">Continuar a erickaguilar.com</a></p>
 </body>
 </html>
