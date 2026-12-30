@@ -74,14 +74,16 @@
     }
     for (const a of menus.querySelectorAll('a')) {
         if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page');
-        a.addEventListener('click', () => {
-            if (matchMedia('(max-width: 760px), (pointer: coarse)').matches) a.hash = 'content';
-            close();
-        });
+        if (matchMedia('(max-width: 760px), (pointer: coarse)').matches) a.hash = 'content';
+        if (a.pathname === location.pathname) a.addEventListener('click', close);
     }
-    for (const type of ['click', 'focusin']) {
-        document.addEventListener(type, event => { if (!menus.contains(event.target)) close(); });
-    }
+    document.addEventListener('click', event => {
+        if (!menus.contains(event.target)) close();
+    });
+    document.addEventListener('focusin', event => {
+        // WebKit puede enfocar la cabecera antes de enviar el clic al enlace tocado.
+        if (!menus.contains(event.target) && event.target !== menus.closest('.header')) close();
+    });
     menus.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         menus.querySelector('[open] summary')?.focus();
