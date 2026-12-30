@@ -66,6 +66,11 @@
    align-content: center;
 }
 
+.profile-banner {
+    background-color: #13243e;
+    background-image: url("../images/banners/banner_principal.jpeg");
+}
+
 .background {
     background-size: cover;
     background-repeat:no-repeat;

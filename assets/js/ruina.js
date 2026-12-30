@@ -1,6 +1,6 @@
 (() => {
     const el = id => document.getElementById(id);
-    const inputs = [...document.querySelectorAll('#ruina input')];
+    const inputs = [...document.querySelectorAll('#ruina input[type=range]')];
     const [capital, house, chance, runs] = inputs;
     const en = document.documentElement.lang === 'en';
     const percentSign = en ? '%' : ' %';
@@ -84,9 +84,8 @@
         target = initial + house.valueAsNumber;
         probability = chance.valueAsNumber / 100;
         total = runs.valueAsNumber;
-        inputs.forEach((input,i) => {
-            input.previousElementSibling.value = number(input.valueAsNumber)+(i===2?percentSign:'');
-        });
+        const invalid = fields.some(field => !field.validity.valid);
+        el('play').disabled = el('simulate').disabled = invalid;
         el('simulate').textContent = en ? `Simulate ${number(total)} games`
             : 'Simular '+number(total)+' partidas';
         el('pathFigure').hidden = el('summary').hidden = true;
@@ -146,9 +145,33 @@
         }
         frame = requestAnimationFrame(batch);
     };
-    inputs.forEach(input => input.addEventListener('input',configure));
+    const fields = inputs.map(slider => {
+        const field = el(slider.id + 'Value');
+        const error = el(slider.id + 'Error');
+        function sync() {
+            const valid = field.validity.valid;
+            if (valid) slider.value = field.value;
+            field.setAttribute('aria-invalid', String(!valid));
+            const hint = slider === runs
+                ? (en ? 'Use multiples of 100 from 100 to 10,000.' : 'Usa múltiplos de 100 entre 100 y 10,000.')
+                : (en ? `Enter a whole number from ${slider.min} to ${slider.max}.`
+                      : `Escribe un entero entre ${slider.min} y ${slider.max}.`);
+            error.textContent = valid ? '' : hint;
+            configure();
+        }
+        field.addEventListener('input', sync);
+        slider.addEventListener('input', () => {
+            field.value = slider.value;
+            sync();
+        });
+        return field;
+    });
     el('reset').onclick = () => {
-        inputs.forEach(input => { input.value = input.defaultValue; });
+        inputs.forEach((slider, i) => {
+            fields[i].value = slider.value = slider.defaultValue;
+            fields[i].removeAttribute('aria-invalid');
+            el(slider.id + 'Error').textContent = '';
+        });
         configure();
     };
     configure();

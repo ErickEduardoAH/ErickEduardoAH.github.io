@@ -4,7 +4,7 @@
     const content = document.getElementById('content');
     content.insertAdjacentHTML('beforebegin', `<header class="header" tabindex="-1">
         <div class="container profile-layout">
-            <img class="profile-image img-responsive" src="${root}assets/images/profile.png" width="135" height="135" alt="Erick Eduardo Aguilar Hernández" />
+            <img class="profile-image img-responsive" src="${root}assets/images/profile.webp" width="135" height="135" alt="Erick Eduardo Aguilar Hernández" />
             <div class="profile-content">
                 <h1 class="name">Erick Eduardo Aguilar Hernández</h1>
                 <p class="desc" lang="en">AI Data Scientist · Engineer &amp; Mathematician · Educator</p>

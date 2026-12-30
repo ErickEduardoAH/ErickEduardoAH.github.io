@@ -23,7 +23,7 @@
     <link id="theme-style" rel="stylesheet" href="../../assets/css/styles.css?v=30">
     <link id="menu-style" rel="stylesheet" href="../../assets/css/menu.css?v=14">
     <link id="table-style" rel="stylesheet" href="../../assets/css/resposiveTable.css">
-    <link rel="stylesheet" href="../../assets/css/ruina.css?v=5">
+    <link rel="stylesheet" href="../../assets/css/ruina.css?v=6">
 </head>
 <body>
     <main id="content" class="container">
@@ -70,15 +70,49 @@
 </g></svg>
 <figcaption>En la segunda jugada recuperas tus cinco monedas. Siete apuestas después te quedas sin nada.</figcaption></figure>
 <p>Esta trayectoria cuenta la historia de una partida. Para averiguar con qué frecuencia termina así, podemos repetir el juego miles de veces.</p>
+<h3>La fórmula de la ruina del jugador</h3>
+<p>También podemos calcular la probabilidad de quedarnos sin monedas antes de ganar todas las que hay en la mesa. La llamaremos <em>R(i)</em>.</p>
+<ul>
+<li><em>i</em> es el número de monedas con las que empiezas.</li>
+<li><em>N</em> es el total de monedas que ponen en juego la casa y tú.</li>
+<li><em>p</em> es la probabilidad de ganar cada apuesta y <em>q = 1 − p</em> es la de perderla.</li>
+</ul>
+<p class="formula">R(i) = p R(i + 1) + q R(i − 1).</p>
+<p>El juego termina en cualquiera de los dos extremos, de modo que <em>R(0) = 1</em> y <em>R(N) = 0</em>. Si <em>p = ½</em>, la solución es</p>
+<p class="formula">R(i) = (N − i) / N.</p>
+<p>Si 0 &lt; <em>p</em> &lt; 1 y <em>p ≠ ½</em>, escribimos <em>r = q/p</em> y obtenemos</p>
+<p class="formula">R(i) = (r<sup>i</sup> − r<sup>N</sup>) / (1 − r<sup>N</sup>).</p>
+<p>Si siempre pierdes (<em>p = 0</em>), la ruina es segura. Si siempre ganas (<em>p = 1</em>), es imposible.</p>
+<p>Con cinco monedas por lado y apuestas justas, la fórmula de la ruina del jugador nos da directamente esa probabilidad. Obtenemos <strong>R(5) = (10 − 5) / 10 = 50 %</strong>. Con la simulación podemos ver con qué frecuencia ocurre en la práctica.</p>
 </section>
 <section class="section">
 <h2 class="heading"><span class="section-icon icon-list-ordered"></span>Tu turno en la mesa</h2>
 <p>Prueba primero una partida con tus 49 monedas y las 50 de la casa. Después simula 10,000 partidas y compara la proporción de veces que te arruinas con tu respuesta inicial.</p>
 <div class="controls">
-<label for="capital">Tus monedas <output for="capital"></output><input type="range" id="capital" min="1" max="100" value="49"></label>
-<label for="house">Monedas de la casa <output for="house"></output><input type="range" id="house" min="1" max="100" value="50"></label>
-<label for="chance">Ganar una ronda <output for="chance"></output><input type="range" id="chance" min="0" max="100" value="49"></label>
-<label for="runs">Partidas <output for="runs"></output><input type="range" id="runs" min="100" max="10000" step="100" value="10000"></label>
+<div class="setting">
+    <label id="capitalLabel" for="capitalValue">Tus monedas</label>
+    <input type="number" inputmode="numeric" required id="capitalValue" min="1" max="100" value="49" aria-describedby="capitalError">
+    <input type="range" id="capital" min="1" max="100" value="49" aria-labelledby="capitalLabel">
+    <small id="capitalError" role="alert"></small>
+</div>
+<div class="setting">
+    <label id="houseLabel" for="houseValue">Monedas de la casa</label>
+    <input type="number" inputmode="numeric" required id="houseValue" min="1" max="100" value="50" aria-describedby="houseError">
+    <input type="range" id="house" min="1" max="100" value="50" aria-labelledby="houseLabel">
+    <small id="houseError" role="alert"></small>
+</div>
+<div class="setting">
+    <label id="chanceLabel" for="chanceValue">Ganar una ronda (%)</label>
+    <input type="number" inputmode="numeric" required id="chanceValue" min="0" max="100" value="49" aria-describedby="chanceError">
+    <input type="range" id="chance" min="0" max="100" value="49" aria-labelledby="chanceLabel">
+    <small id="chanceError" role="alert"></small>
+</div>
+<div class="setting">
+    <label id="runsLabel" for="runsValue">Partidas</label>
+    <input type="number" inputmode="numeric" required id="runsValue" min="100" max="10000" step="100" value="10000" aria-describedby="runsError">
+    <input type="range" id="runs" min="100" max="10000" step="100" value="10000" aria-labelledby="runsLabel">
+    <small id="runsError" role="alert"></small>
+</div>
 </div>
 <div class="actions"><button id="play">Jugar una partida</button><button id="simulate">Simular 10,000 partidas</button><button id="reset">Reiniciar</button></div>
 <small>Máximo de 10,000 partidas por simulación y <data id="roundLimit" value="100000">100,000</data> rondas por partida. Las partidas inconclusas se reportan por separado.</small>
@@ -94,18 +128,9 @@
 </section>
 <section class="section">
 <h2 class="heading"><span class="section-icon icon-feather"></span>¿Cuánto cuesta un punto porcentual?</h2>
-<p>Con 49 monedas frente a las 50 de la casa y un 49 % de probabilidad de ganar cada apuesta, la probabilidad de arruinarte es del <strong>88.15 %</strong>. ¡Casi nueve de cada diez partidas!</p>
+<p>Al sustituir <em>i = 49</em>, <em>N = 99</em> y <em>r = 51/49</em> en la fórmula de la ruina del jugador, obtenemos una probabilidad de perderlo todo del <strong>88.15 %</strong>. ¡Casi nueve de cada diez partidas!</p>
 <p>¿Cuánto de ese cambio se debe a la moneda que dejaste en casa? Si jugaras con esas mismas 49 monedas y cada ronda siguiera siendo justa, tu riesgo de ruina sería del 50.51 %. La moneda explica apenas medio punto porcentual. El resto se debe a repetir una y otra vez una apuesta ligeramente desfavorable.</p>
 <figure><svg id="curve" role="img" aria-label="Probabilidad de ruina según la probabilidad de ganar una ronda, en porcentajes"></svg><figcaption id="curveNote"></figcaption></figure>
-<details><summary>La fórmula de la ruina del jugador</summary>
-<p>Llamemos <em>i</em> a tus monedas iniciales y <em>N</em> al total de monedas en la mesa. Si <em>R(i)</em> es la probabilidad de quedarte sin dinero antes de reunir las <em>N</em> monedas, al considerar los dos resultados de la primera jugada obtenemos</p>
-<p class="formula">R(i) = p R(i + 1) + q R(i − 1).</p>
-<p>El juego termina en cualquiera de los dos extremos, de modo que <em>R(0) = 1</em> y <em>R(N) = 0</em>. Si <em>p = ½</em>, la solución es</p>
-<p class="formula">R(i) = (N − i) / N.</p>
-<p>Si 0 &lt; <em>p</em> &lt; 1 y <em>p ≠ ½</em>, escribimos <em>r = q/p</em> y obtenemos</p>
-<p class="formula">R(i) = (r<sup>i</sup> − r<sup>N</sup>) / (1 − r<sup>N</sup>).</p>
-<p>En nuestro ejemplo, <em>i = 49</em>, <em>N = 99</em> y <em>r = 51/49</em>.</p>
-</details>
 </section>
 <section class="section">
 <h2 class="heading"><span class="section-icon icon-feather"></span>El secreto está en el cero</h2>
@@ -115,9 +140,9 @@
 </section>
 <a class="lab-return" href="index.html#content">Volver al Laboratorio de ideas</a>
 </article>
-<script src="../../assets/js/ruina.js?v=4"></script>
+<script src="../../assets/js/ruina.js?v=5"></script>
 </main>
-    <script src="../../assets/js/cbpHorizontalMenu.js?v=19"></script>
+    <script src="../../assets/js/cbpHorizontalMenu.js?v=20"></script>
     <script src="../../assets/js/reading.js?v=6"></script>
 </body>
 </html>

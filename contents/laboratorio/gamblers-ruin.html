@@ -23,7 +23,7 @@
     <link id="theme-style" rel="stylesheet" href="../../assets/css/styles.css?v=30">
     <link id="menu-style" rel="stylesheet" href="../../assets/css/menu.css?v=14">
     <link id="table-style" rel="stylesheet" href="../../assets/css/resposiveTable.css">
-    <link rel="stylesheet" href="../../assets/css/ruina.css?v=5">
+    <link rel="stylesheet" href="../../assets/css/ruina.css?v=6">
 </head>
 <body>
     <main id="content" class="container">
@@ -70,15 +70,49 @@
 </g></svg>
 <figcaption>On the second bet you’re back to five coins. Seven bets later, you’re broke.</figcaption></figure>
 <p>That’s one way a game can unfold. To see how often it ends this way, we can play thousands of games.</p>
+<h3>The gambler’s ruin formula</h3>
+<p>We can also calculate the probability of going broke before winning all the coins. We’ll call it <em>R(i)</em>.</p>
+<ul>
+<li><em>i</em> is the number of coins you start with.</li>
+<li><em>N</em> is the total number of coins you and the house put on the table.</li>
+<li><em>p</em> is your chance of winning a bet and <em>q = 1 − p</em> is your chance of losing it.</li>
+</ul>
+<p class="formula">R(i) = p R(i + 1) + q R(i − 1).</p>
+<p>The game ends at either extreme, so <em>R(0) = 1</em> and <em>R(N) = 0</em>. For <em>p = ½</em>, the solution is</p>
+<p class="formula">R(i) = (N − i) / N.</p>
+<p>For 0 &lt; <em>p</em> &lt; 1 with <em>p ≠ ½</em>, we set <em>r = q/p</em> and obtain</p>
+<p class="formula">R(i) = (r<sup>i</sup> − r<sup>N</sup>) / (1 − r<sup>N</sup>).</p>
+<p>If you always lose (<em>p = 0</em>), ruin is certain. If you always win (<em>p = 1</em>), it’s impossible.</p>
+<p>With five coins on each side and a fair bet, the formula gives <strong>R(5) = (10 − 5) / 10 = 50%</strong>. The simulation lets you see how often that happens in practice.</p>
 </section>
 <section class="section">
 <h2 class="heading"><span class="section-icon icon-list-ordered"></span>Your turn at the table</h2>
 <p>Start with 49 coins against the house’s 50. Play once, then simulate 10,000 games. How close was your guess to the fraction of games in which you lost everything?</p>
 <div class="controls">
-<label for="capital">Your coins <output for="capital"></output><input type="range" id="capital" min="1" max="100" value="49"></label>
-<label for="house">House coins <output for="house"></output><input type="range" id="house" min="1" max="100" value="50"></label>
-<label for="chance">Chance of winning a bet <output for="chance"></output><input type="range" id="chance" min="0" max="100" value="49"></label>
-<label for="runs">Games <output for="runs"></output><input type="range" id="runs" min="100" max="10000" step="100" value="10000"></label>
+<div class="setting">
+    <label id="capitalLabel" for="capitalValue">Your coins</label>
+    <input type="number" inputmode="numeric" required id="capitalValue" min="1" max="100" value="49" aria-describedby="capitalError">
+    <input type="range" id="capital" min="1" max="100" value="49" aria-labelledby="capitalLabel">
+    <small id="capitalError" role="alert"></small>
+</div>
+<div class="setting">
+    <label id="houseLabel" for="houseValue">House coins</label>
+    <input type="number" inputmode="numeric" required id="houseValue" min="1" max="100" value="50" aria-describedby="houseError">
+    <input type="range" id="house" min="1" max="100" value="50" aria-labelledby="houseLabel">
+    <small id="houseError" role="alert"></small>
+</div>
+<div class="setting">
+    <label id="chanceLabel" for="chanceValue">Chance of winning a bet (%)</label>
+    <input type="number" inputmode="numeric" required id="chanceValue" min="0" max="100" value="49" aria-describedby="chanceError">
+    <input type="range" id="chance" min="0" max="100" value="49" aria-labelledby="chanceLabel">
+    <small id="chanceError" role="alert"></small>
+</div>
+<div class="setting">
+    <label id="runsLabel" for="runsValue">Games</label>
+    <input type="number" inputmode="numeric" required id="runsValue" min="100" max="10000" step="100" value="10000" aria-describedby="runsError">
+    <input type="range" id="runs" min="100" max="10000" step="100" value="10000" aria-labelledby="runsLabel">
+    <small id="runsError" role="alert"></small>
+</div>
 </div>
 <div class="actions"><button id="play">Play one game</button><button id="simulate">Simulate 10,000 games</button><button id="reset">Reset</button></div>
 <small>Up to 10,000 games per simulation and <data id="roundLimit" value="100000">100,000</data> rounds per game. Unfinished games are reported separately.</small>
@@ -94,18 +128,9 @@
 </section>
 <section class="section">
 <h2 class="heading"><span class="section-icon icon-feather"></span>What does one percentage point cost?</h2>
-<p>With 49 coins against the house’s 50 and a 49% chance of winning each bet, your risk of ruin is <strong>88.15%</strong>. That’s nearly nine games out of ten!</p>
+<p>Substituting <em>i = 49</em>, <em>N = 99</em>, and <em>r = 51/49</em> into the gambler’s ruin formula gives a risk of <strong>88.15%</strong>. That’s nearly nine games out of ten!</p>
 <p>How much of that jump comes from the coin you left at home? With the same 49 coins and a fair bet each round, your risk of ruin would be 50.51%. The missing coin accounts for just over half a percentage point. The rest comes from taking a slightly unfavorable bet over and over again.</p>
 <figure><svg id="curve" role="img" aria-label="Risk of ruin versus chance of winning each bet, in percent"></svg><figcaption id="curveNote"></figcaption></figure>
-<details><summary>The gambler’s ruin formula</summary>
-<p>Let <em>i</em> be your starting balance and <em>N</em> the total number of coins on the table. Let <em>R(i)</em> be the probability of going broke before collecting all <em>N</em> coins. Considering the two possible outcomes of the first bet gives us</p>
-<p class="formula">R(i) = p R(i + 1) + q R(i − 1).</p>
-<p>The game ends at either extreme, so <em>R(0) = 1</em> and <em>R(N) = 0</em>. For <em>p = ½</em>, the solution is</p>
-<p class="formula">R(i) = (N − i) / N.</p>
-<p>For 0 &lt; <em>p</em> &lt; 1 with <em>p ≠ ½</em>, we set <em>r = q/p</em> and obtain</p>
-<p class="formula">R(i) = (r<sup>i</sup> − r<sup>N</sup>) / (1 − r<sup>N</sup>).</p>
-<p>In our example, <em>i = 49</em>, <em>N = 99</em>, and <em>r = 51/49</em>.</p>
-</details>
 </section>
 <section class="section">
 <h2 class="heading"><span class="section-icon icon-feather"></span>The secret is in the zero</h2>
@@ -115,9 +140,9 @@
 </section>
 <a class="lab-return" href="ideas-lab.html#content">Back to Ideas Lab</a>
 </article>
-<script src="../../assets/js/ruina.js?v=4"></script>
+<script src="../../assets/js/ruina.js?v=5"></script>
 </main>
-    <script src="../../assets/js/cbpHorizontalMenu.js?v=19"></script>
+    <script src="../../assets/js/cbpHorizontalMenu.js?v=20"></script>
     <script src="../../assets/js/reading.js?v=6"></script>
 </body>
 </html>

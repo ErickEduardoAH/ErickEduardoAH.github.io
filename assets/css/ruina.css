@@ -8,8 +8,15 @@
 #ruina h3 { font:700 22px var(--academic-font); color:var(--heading-color); margin:28px 0 12px; }
 #ruina .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:18px 32px; background:var(--stripe); padding:20px; border-radius:10px; }
 #ruina label, #ruina .bar { font-size:15px; font-weight:600; }
-#ruina output, #ruina .bar strong { float:right; padding:0; color:var(--accent); font:inherit; }
-#ruina input { width:100%; accent-color:var(--accent); cursor:pointer; height:24px; }
+#ruina .bar strong { float:right; padding:0; color:var(--accent); font:inherit; }
+#ruina .setting { display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:6px 10px; align-items:center; }
+#ruina .setting label { margin:0; }
+#ruina .setting small { grid-column:1/-1; color:var(--text-color); }
+#ruina .setting small:empty { display:none; }
+#ruina input[type=number] { width:100%; padding:6px; font-size:16px; font-weight:600; text-align:right; color:var(--accent); background:var(--page-background); border:1px solid var(--accent); border-radius:6px; }
+#ruina input[type=number]:invalid { border-color:#d76136; }
+#ruina button:disabled { opacity:.55; cursor:not-allowed; }
+#ruina input[type=range] { grid-column:1/-1; width:100%; accent-color:var(--accent); cursor:pointer; height:24px; }
 #ruina .actions { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
 #ruina button { border:1px solid var(--accent); color:var(--accent); background:transparent; border-radius:7px; padding:10px 16px; font-size:15px; font-weight:600; }
 #ruina #simulate { background:var(--profile-blue); color:white; }
